@@ -1,7 +1,7 @@
 # Submission Bundle Manifest
 
 - Paper: `P1`
-- Built at (UTC): `2026-03-30T11:50:37+00:00`
+- Built at (UTC): `2026-03-30T22:20:51+00:00`
 - Bundle path: `papers/paper1/submission_bundle`
 - Primary target journal: `Vision Research`
 - Current final-audit status: `ready with minor human inputs`
@@ -17,6 +17,9 @@
 - `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md` -> `audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
 - `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md` -> `audit/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`
 - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md` -> `audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+- `papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md` -> `audit/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md`
+- `papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md` -> `audit/P1_VISUAL_EDITORIAL_DECISION_v1.md`
+- `figures/p1_v2/P1_v2_inventory.json` -> `audit/P1_v2_inventory.json`
 - `data/contracts/p1_manuscript_submission_status_v1.json` -> `audit/p1_manuscript_submission_status_v1.json`
 - `papers/paper1/manuscript/P1_ABSTRACT.md` -> `editorial_inputs/P1_ABSTRACT.md`
 - `papers/paper1/manuscript/P1_COVER_LETTER.md` -> `editorial_inputs/P1_COVER_LETTER.md`
@@ -27,6 +30,10 @@
 - `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md` -> `editorial_inputs/P1_PORTAL_UPLOAD_MAP.md`
 - `papers/paper1/manuscript/P1_TITLE_PAGE.md` -> `editorial_inputs/P1_TITLE_PAGE.md`
 - `papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md` -> `editorial_inputs/P1_UPLOAD_ORDER_CHECKLIST.md`
+- `figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg` -> `journal_figures/P1_v2_Fig01_Backbone_Model.svg`
+- `figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg` -> `journal_figures/P1_v2_Fig02_Observation_Provenance_Control.svg`
+- `figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg` -> `journal_figures/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg`
+- `figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg` -> `journal_figures/P1_v2_Fig04_Companion_And_Availability_Boundary.svg`
 - `papers/paper1/p1_v2/P1_v2_main.pdf` -> `main_submission/P1_v2_main.pdf`
 - `release/p1_ancillary_pack/p1_ancillary_manifest.json` -> `release_manifests/p1_ancillary_manifest.json`
 - `release/p1_v2_arxiv/p1_v2_arxiv_manifest.json` -> `release_manifests/p1_v2_arxiv_manifest.json`
@@ -48,4 +55,4 @@
 - Run `preflight_submission_bundle.py` to detect unresolved editorial blockers.
 - The presence of copied files does not imply external-submission readiness.
 - This target-neutral bundle intentionally keeps the full arXiv source tree and the full ancillary contents outside `submission_bundle/`; only their frozen manifests are copied here.
-- The active P1_v2 manuscript currently embeds appendix material directly and does not depend on separate standalone figure uploads.
+- The active P1_v2 manuscript embeds appendix material directly, while the current point6 freeze adds four separate vector figure-upload assets under `journal_figures/`.

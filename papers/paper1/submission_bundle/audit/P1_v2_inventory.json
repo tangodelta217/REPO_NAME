@@ -1,0 +1,95 @@
+{
+  "contract_version": "p1-v2-figure-inventory-v1",
+  "generated_by": "scripts/generate_p1_figures.py",
+  "output_dir": "figures/p1_v2",
+  "paper_source": "papers/paper1/p1_v2/P1_v2_main.tex",
+  "assets": [
+    {
+      "asset_id": "P1_v2_Fig01_Backbone_Model",
+      "kind": "figure",
+      "surface_role": "journal_upload_figure_asset",
+      "filename": "P1_v2_Fig01_Backbone_Model.svg",
+      "caption_doc_id": "Fig 1",
+      "sources": [
+        "papers/paper1/p1_v2/sections/03_canonical_state_space.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig02_Observation_Provenance_Control",
+      "kind": "figure",
+      "surface_role": "journal_upload_figure_asset",
+      "filename": "P1_v2_Fig02_Observation_Provenance_Control.svg",
+      "caption_doc_id": "Fig 2",
+      "sources": [
+        "papers/paper1/p1_v2/sections/04_observation_treatment_semantics.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig03_Regimes_And_Inferential_Boundary",
+      "kind": "figure",
+      "surface_role": "journal_upload_figure_asset",
+      "filename": "P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+      "caption_doc_id": "Fig 3",
+      "sources": [
+        "papers/paper1/p1_v2/sections/05_inferential_boundary.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig04_Companion_And_Availability_Boundary",
+      "kind": "figure",
+      "surface_role": "journal_upload_figure_asset",
+      "filename": "P1_v2_Fig04_Companion_And_Availability_Boundary.svg",
+      "caption_doc_id": "Fig 4",
+      "sources": [
+        "papers/paper1/p1_v2/sections/09_software_companion.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table01_Truth_Hierarchy_Claims_Boundary",
+      "kind": "table",
+      "surface_role": "manuscript_embedded_table_source",
+      "filename": "P1_v2_Table01_Truth_Hierarchy_Claims_Boundary.md",
+      "caption_doc_id": "Table 1",
+      "sources": [
+        "papers/paper1/p1_v2/sections/08_discussion.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table02_Limitations_And_Falsifiers",
+      "kind": "table",
+      "surface_role": "manuscript_embedded_table_source",
+      "filename": "P1_v2_Table02_Limitations_And_Falsifiers.md",
+      "caption_doc_id": "Table 2",
+      "sources": [
+        "papers/paper1/p1_v2/sections/08_discussion.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table03_Availability_And_Companion_Boundary",
+      "kind": "table",
+      "surface_role": "manuscript_embedded_table_source",
+      "filename": "P1_v2_Table03_Availability_And_Companion_Boundary.md",
+      "caption_doc_id": "Table 3",
+      "sources": [
+        "papers/paper1/p1_v2/sections/09_software_companion.tex",
+        "docs/research/P1_CAPTIONS_v2.md"
+      ]
+    }
+  ],
+  "repo_only_items": [
+    {
+      "asset_id": "P1_v2_Fig00_Clinical_Problem_And_Scope",
+      "status": "not_selected_for_point6_visual_freeze"
+    },
+    {
+      "asset_id": "P1_v2_Table04_Frozen_Operating_Point_Summary",
+      "status": "not_selected_for_point6_visual_freeze"
+    }
+  ]
+}

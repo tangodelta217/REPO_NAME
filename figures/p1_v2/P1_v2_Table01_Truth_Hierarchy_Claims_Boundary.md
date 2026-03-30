@@ -1,6 +1,6 @@
-| truth_status | claim_ids | controlled reading |
+| truth tier | what stays in scope | interpretation to avoid |
 |---|---|---|
-| `established_evidence` | `P1_AL_PRIMARY_SER_SECONDARY`, `P1_ORTHOK_DIRECT_OPTICAL_CHANNEL` | Can remain in main text as supported backbone claims. |
-| `working_hypothesis` | `P1_LOW_DIMENSIONAL_MECHANISTIC_FORMULATION_UNDER_SPARSE_DATA` | Keep as explicitly falsifiable and not clinically validated. |
-| `design_choice` | `P1_CORE_DETERMINISTIC_THREE_STATE_SYSTEM`, `P1_PROVENANCE_AWARE_OBSERVATION`, `P1_SET_VALUED_INFERENCE_UNDER_NON_UNIQUENESS`, `P1_ABSTENTION_WHEN_SUPPORT_IS_INADEQUATE`, `P1_MULTIMODAL_AS_RESTRICTION_NOT_DYNAMICS` | Describe as frozen modeling decision with runtime enforcement, not external biological truth. |
-| `enforced_no_claim` | `P1_NO_CLINICAL_READINESS`, `P1_NO_CAUSAL_RANKING`, `P1_NO_THERAPEUTIC_SUPERIORITY`, `P1_NO_UNIVERSAL_TRANSPORTABILITY` | Keep as hard editorial boundary tied to posture, contracts, and tests. |
+| Evidence established | Axial length remains the primary structural endpoint; SER/SE remains the required secondary output; the ortho-k optical/corneal channel remains distinct from structure. | Refractive change alone demonstrates structural slowing or therapeutic success. |
+| Working hypothesis | A low-dimensional deterministic formulation may remain useful under sparse longitudinal follow-up if falsifiers stay visible. | The present paper already validates the formulation across real cohorts. |
+| Design choice | The current release freezes the three-state backbone, provenance-aware observation, set-valued inference, abstention, and multimodal restriction. | These choices are universal biological truths or externally validated requirements. |
+| Outside the present claim surface | Clinical decision support, causal ranking, therapeutic superiority, universal transportability, and public-archive-complete release remain outside the paper. | The work is a validated twin, a deployable product, or a final public release. |

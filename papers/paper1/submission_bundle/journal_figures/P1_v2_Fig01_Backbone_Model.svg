@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 1. Canonical deterministic backbone</title>
+  <desc id="desc">Publication-ready conceptual figure for Paper 1 v2.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#24405c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .panel { fill: #fffdf8; stroke: #24405c; stroke-width: 2.2; }
+    .panel-accent { fill: #eef4ea; stroke: #46613d; stroke-width: 2.2; }
+    .panel-boundary { fill: #fff3e6; stroke: #9a5c17; stroke-width: 2.2; }
+    .footer { fill: #e8eef3; stroke: #61758a; stroke-width: 2.0; }
+    .tag { fill: #24405c; stroke: #24405c; stroke-width: 1.4; }
+    .title { font: 700 25px 'Georgia', 'Times New Roman', serif; fill: #16202a; }
+    .subtitle { font: 600 15px 'Georgia', 'Times New Roman', serif; fill: #44515d; }
+    .panel-title { font: 700 15px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #16202a; }
+    .body { font: 500 13px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #1f2a33; }
+    .tag-text { font: 700 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #fdfcf8; }
+    .arrow { stroke: #24405c; stroke-width: 2.3; }
+  </style>
+  <rect class="bg" x="0" y="0" width="960" height="450" />
+  <text class="title" x="40" y="48">Figure 1. Canonical deterministic backbone</text>
+  <text class="subtitle" x="40" y="76">A compact reading of the three-state monthly core and its interpretive boundary.</text>
+  <rect class="panel-accent" x="40" y="118" width="250" height="198" rx="16" ry="16" />
+  <rect class="tag" x="58" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="75" y="156" text-anchor="middle">A</text>
+  <text class="panel-title" x="106" y="157">Latent state</text>
+  <text class="body" x="64" y="190"><tspan x="64" dy="0">x_t = [L_t, C_t,</tspan><tspan x="64" dy="17">N_t]^T</tspan><tspan x="64" dy="17">L_t axial length [mm]</tspan><tspan x="64" dy="17">C_t fast inhibitory</tspan><tspan x="64" dy="17">term [mm/month]</tspan><tspan x="64" dy="17">N_t non-axial</tspan><tspan x="64" dy="17">refractive component</tspan><tspan x="64" dy="17">[D]</tspan></text> <rect class="panel" x="336" y="118" width="272" height="198" rx="16" ry="16" />
+  <rect class="tag" x="354" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="371" y="156" text-anchor="middle">B</text>
+  <text class="panel-title" x="402" y="157">Deterministic monthly update</text>
+  <text class="body" x="360" y="190"><tspan x="360" dy="0">L_{t+1} = L_t + (g_em +</tspan><tspan x="360" dy="17">mu_t - C_t)</tspan><tspan x="360" dy="17">C_{t+1} = rho_C C_t +</tspan><tspan x="360" dy="17">(1-rho_C)(q_eff(L_t-</tspan><tspan x="360" dy="17">L_em) + xi beta_C^T u_t)</tspan><tspan x="360" dy="17">N_{t+1} = rho_N N_t +</tspan><tspan x="360" dy="17">(1-rho_N)n_ref + kappa_N</tspan><tspan x="360" dy="17">beta_N^T u_t</tspan></text> <line class="arrow" x1="290" y1="217" x2="336" y2="217" marker-end="url(#arrowhead)" /> <rect class="panel-boundary" x="654" y="118" width="266" height="198" rx="16" ry="16" />
+  <rect class="tag" x="672" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="689" y="156" text-anchor="middle">C</text>
+  <text class="panel-title" x="720" y="157">Interpretive boundary</text>
+  <text class="body" x="678" y="190"><tspan x="678" dy="0">AL remains the primary</tspan><tspan x="678" dy="17">structural endpoint.</tspan><tspan x="678" dy="17">SER/SE remains the</tspan><tspan x="678" dy="17">required secondary</tspan><tspan x="678" dy="17">output.</tspan><tspan x="678" dy="17">No extra latent states</tspan><tspan x="678" dy="17">or free process noise</tspan><tspan x="678" dy="17">are introduced.</tspan><tspan x="678" dy="17">The ortho-k</tspan><tspan x="678" dy="17">optical/corneal channel</tspan><tspan x="678" dy="17">remains distinct from</tspan><tspan x="678" dy="17">structure.</tspan></text> <line class="arrow" x1="608" y1="217" x2="654" y2="217" marker-end="url(#arrowhead)" /> <rect class="footer" x="40" y="346" width="880" height="76" rx="16" ry="16" /> <text class="body" x="60" y="376"><tspan x="60" dy="0">Hard guard: g_em(a_t) + mu_t - C_t &gt;= 0. This figure is a conceptual model-definition surface; it is not a</tspan><tspan x="60" dy="17">validation plot or treatment comparison.</tspan></text>
+</svg>

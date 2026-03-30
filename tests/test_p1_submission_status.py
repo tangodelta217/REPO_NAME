@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point5_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point6_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -34,6 +34,10 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point5_
     assert payload["arxiv_source_bundle_clean"] is True
     assert payload["ancillary_selection_frozen"] is True
     assert payload["point5_ready"] is True
+    assert payload["publication_ready_visuals_completed"] is True
+    assert payload["figure_table_visual_freeze_completed"] is True
+    assert payload["residual_visual_blockers"] == []
+    assert payload["point6_ready"] is True
     assert payload["main_text_repo_facing_residuals"] == [
         "Myopia Digital Twin",
         "version 0.1.0",
@@ -101,8 +105,17 @@ def test_p1_submission_bundle_builder_emits_curated_package() -> None:
     assert "main_submission/P1_v2_main.pdf" in manifest_text
     assert "editorial_inputs/P1_PORTAL_UPLOAD_MAP.md" in manifest_text
     assert "audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md" in manifest_text
+    assert "audit/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md" in manifest_text
+    assert "audit/P1_VISUAL_EDITORIAL_DECISION_v1.md" in manifest_text
+    assert "audit/P1_v2_inventory.json" in manifest_text
+    assert "journal_figures/P1_v2_Fig01_Backbone_Model.svg" in manifest_text
+    assert "journal_figures/P1_v2_Fig04_Companion_And_Availability_Boundary.svg" in manifest_text
     assert "release_manifests/p1_v2_arxiv_manifest.json" in manifest_text
     assert "release_manifests/p1_ancillary_manifest.json" in manifest_text
     assert "main_submission/P1_v2_main.pdf <- papers/paper1/p1_v2/P1_v2_main.pdf" in file_list_text
+    assert (
+        "journal_figures/P1_v2_Fig01_Backbone_Model.svg <- "
+        "figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg"
+    ) in file_list_text
     assert not (REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "P1_MASTER.md").exists()
     assert not (REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "common").exists()

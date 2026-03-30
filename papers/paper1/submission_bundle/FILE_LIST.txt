@@ -1,6 +1,9 @@
 audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md <- papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md
 audit/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md <- papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md
 audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md <- papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md
+audit/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md <- papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md
+audit/P1_VISUAL_EDITORIAL_DECISION_v1.md <- papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md
+audit/P1_v2_inventory.json <- figures/p1_v2/P1_v2_inventory.json
 audit/p1_manuscript_submission_status_v1.json <- data/contracts/p1_manuscript_submission_status_v1.json
 editorial_inputs/P1_ABSTRACT.md <- papers/paper1/manuscript/P1_ABSTRACT.md
 editorial_inputs/P1_COVER_LETTER.md <- papers/paper1/manuscript/P1_COVER_LETTER.md
@@ -12,6 +15,10 @@ editorial_inputs/P1_JOURNAL_ADAPTATION.md <- papers/paper1/submission/P1_JOURNAL
 editorial_inputs/P1_PORTAL_UPLOAD_MAP.md <- papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md
 editorial_inputs/P1_TITLE_PAGE.md <- papers/paper1/manuscript/P1_TITLE_PAGE.md
 editorial_inputs/P1_UPLOAD_ORDER_CHECKLIST.md <- papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md
+journal_figures/P1_v2_Fig01_Backbone_Model.svg <- figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg
+journal_figures/P1_v2_Fig02_Observation_Provenance_Control.svg <- figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg
+journal_figures/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg <- figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg
+journal_figures/P1_v2_Fig04_Companion_And_Availability_Boundary.svg <- figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg
 main_submission/P1_v2_main.pdf <- papers/paper1/p1_v2/P1_v2_main.pdf
 release_manifests/p1_ancillary_manifest.json <- release/p1_ancillary_pack/p1_ancillary_manifest.json
 release_manifests/p1_v2_arxiv_manifest.json <- release/p1_v2_arxiv/p1_v2_arxiv_manifest.json

@@ -1,37 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="485" viewBox="0 0 960 485" role="img" aria-labelledby="title desc">
-  <title id="title">P1 v2 Figure 3</title>
-  <desc id="desc">Repo-governed conceptual asset for Paper 1 v2.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="462" viewBox="0 0 960 462" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 3. Regimes and inferential boundary</title>
+  <desc id="desc">Publication-ready conceptual figure for Paper 1 v2.</desc>
   <defs>
     <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
-      <polygon points="0 0, 10 4, 0 8" fill="#1b4332"/>
+      <polygon points="0 0, 10 4, 0 8" fill="#24405c"/>
     </marker>
   </defs>
   <style>
-    .bg { fill: #f7f5ef; }
-    .box { fill: #fffdf6; stroke: #16324f; stroke-width: 2; }
-    .accent { fill: #eef5e7; stroke: #355834; stroke-width: 2; }
-    .warn { fill: #fff4e6; stroke: #9c5b00; stroke-width: 2; }
-    .muted { fill: #edf2f7; stroke: #4a5568; stroke-width: 2; }
-    .title { font: 700 26px 'Georgia', 'Times New Roman', serif; fill: #111827; }
-    .subtitle { font: 600 16px 'Georgia', 'Times New Roman', serif; fill: #374151; }
-    .label { font: 500 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #111827; }
-    .small { font: 500 12px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #374151; }
-    .arrow { stroke: #1b4332; stroke-width: 2.5; }
+    .bg { fill: #f7f3eb; }
+    .panel { fill: #fffdf8; stroke: #24405c; stroke-width: 2.2; }
+    .panel-accent { fill: #eef4ea; stroke: #46613d; stroke-width: 2.2; }
+    .panel-boundary { fill: #fff3e6; stroke: #9a5c17; stroke-width: 2.2; }
+    .footer { fill: #e8eef3; stroke: #61758a; stroke-width: 2.0; }
+    .tag { fill: #24405c; stroke: #24405c; stroke-width: 1.4; }
+    .title { font: 700 25px 'Georgia', 'Times New Roman', serif; fill: #16202a; }
+    .subtitle { font: 600 15px 'Georgia', 'Times New Roman', serif; fill: #44515d; }
+    .panel-title { font: 700 15px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #16202a; }
+    .body { font: 500 13px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #1f2a33; }
+    .tag-text { font: 700 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #fdfcf8; }
+    .arrow { stroke: #24405c; stroke-width: 2.3; }
   </style>
-  <rect class="bg" x="0" y="0" width="960" height="485" />
-  <text class="title" x="40" y="46">P1 v2 Figure 3. Regimes A/B/C/D and Inferential Boundary</text>
-  <text class="subtitle" x="40" y="74">The ladder is a ceiling on interpretation, not a validation ladder or causal hierarchy.</text>
-  <rect class="box" x="40" y="120" width="190" height="190" rx="14" ry="14" />
-  <text class="label" x="58" y="150"><tspan x="58" dy="0">Regime A</tspan><tspan x="58" dy="16">SER only</tspan><tspan x="58" dy="16"></tspan><tspan x="58" dy="16">No direct structural</tspan><tspan x="58" dy="16">anchor</tspan><tspan x="58" dy="16">No individual q_eff</tspan><tspan x="58" dy="16">/ mu_0 / xi claim</tspan></text>
-  <rect class="box" x="255" y="120" width="190" height="190" rx="14" ry="14" />
-  <text class="label" x="273" y="150"><tspan x="273" dy="0">Regime B</tspan><tspan x="273" dy="16">SER + K</tspan><tspan x="273" dy="16"></tspan><tspan x="273" dy="16">Better refractive</tspan><tspan x="273" dy="16">decomposition</tspan><tspan x="273" dy="16">Still not AL-</tspan><tspan x="273" dy="16">equivalent</tspan></text>
-  <rect class="accent" x="470" y="120" width="190" height="190" rx="14" ry="14" />
-  <text class="label" x="488" y="150"><tspan x="488" dy="0">Regime C</tspan><tspan x="488" dy="16">SER + AL</tspan><tspan x="488" dy="16"></tspan><tspan x="488" dy="16">Structural state</tspan><tspan x="488" dy="16">contracts</tspan><tspan x="488" dy="16">q_eff and net drive</tspan><tspan x="488" dy="16">may be supported</tspan></text>
-  <rect class="accent" x="685" y="120" width="220" height="190" rx="14" ry="14" />
-  <text class="label" x="703" y="150"><tspan x="703" dy="0">Regime D</tspan><tspan x="703" dy="16">SER + AL + treatment</tspan><tspan x="703" dy="16">history</tspan><tspan x="703" dy="16"></tspan><tspan x="703" dy="16">xi only with informative</tspan><tspan x="703" dy="16">exposure variation and</tspan><tspan x="703" dy="16">closed provenance</tspan></text>
-  <line class="arrow" x1="230" y1="214" x2="255" y2="214" marker-end="url(#arrowhead)" />
-  <line class="arrow" x1="445" y1="214" x2="470" y2="214" marker-end="url(#arrowhead)" />
-  <line class="arrow" x1="660" y1="214" x2="685" y2="214" marker-end="url(#arrowhead)" />
-  <rect class="warn" x="40" y="350" width="870" height="95" rx="14" ry="14" />
-  <text class="label" x="58" y="384"><tspan x="58" dy="0">Across all regimes: set-valued inference and abstention remain valid outputs. Counterfactual outputs are</tspan><tspan x="58" dy="16">model-conditioned and non-causal. A higher regime does not imply clinical readiness, therapeutic</tspan><tspan x="58" dy="16">superiority, or universal transportability.</tspan></text>
+  <rect class="bg" x="0" y="0" width="960" height="462" />
+  <text class="title" x="40" y="48">Figure 3. Regimes and inferential boundary</text>
+  <text class="subtitle" x="40" y="76">Regimes A-D summarize what the current observation surface can and cannot support.</text>
+  <rect class="panel" x="40" y="118" width="190" height="200" rx="16" ry="16" />
+  <rect class="tag" x="58" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="75" y="156" text-anchor="middle">A</text>
+  <text class="panel-title" x="106" y="157">Regime A</text>
+  <text class="body" x="64" y="190"><tspan x="64" dy="0">SER only.</tspan><tspan x="64" dy="17">No direct</tspan><tspan x="64" dy="17">structural anchor.</tspan><tspan x="64" dy="17">No individual</tspan><tspan x="64" dy="17">q_eff, mu_0, or xi</tspan><tspan x="64" dy="17">claim.</tspan></text> <line class="arrow" x1="230" y1="218" x2="255" y2="218" marker-end="url(#arrowhead)" /> <rect class="panel" x="255" y="118" width="190" height="200" rx="16" ry="16" />
+  <rect class="tag" x="273" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="290" y="156" text-anchor="middle">B</text>
+  <text class="panel-title" x="321" y="157">Regime B</text>
+  <text class="body" x="279" y="190"><tspan x="279" dy="0">SER plus K.</tspan><tspan x="279" dy="17">Better refractive</tspan><tspan x="279" dy="17">decomposition.</tspan><tspan x="279" dy="17">Still not axial-</tspan><tspan x="279" dy="17">length equivalent.</tspan></text> <line class="arrow" x1="445" y1="218" x2="470" y2="218" marker-end="url(#arrowhead)" /> <rect class="panel-accent" x="470" y="118" width="190" height="200" rx="16" ry="16" />
+  <rect class="tag" x="488" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="505" y="156" text-anchor="middle">C</text>
+  <text class="panel-title" x="536" y="157">Regime C</text>
+  <text class="body" x="494" y="190"><tspan x="494" dy="0">SER plus AL.</tspan><tspan x="494" dy="17">Structural state</tspan><tspan x="494" dy="17">contracts tighten.</tspan><tspan x="494" dy="17">q_eff and net</tspan><tspan x="494" dy="17">drive may become</tspan><tspan x="494" dy="17">supportable.</tspan></text> <line class="arrow" x1="660" y1="218" x2="685" y2="218" marker-end="url(#arrowhead)" /> <rect class="panel-accent" x="685" y="118" width="220" height="200" rx="16" ry="16" />
+  <rect class="tag" x="703" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="720" y="156" text-anchor="middle">D</text>
+  <text class="panel-title" x="751" y="157">Regime D</text>
+  <text class="body" x="709" y="190"><tspan x="709" dy="0">SER, AL, and</tspan><tspan x="709" dy="17">treatment history.</tspan><tspan x="709" dy="17">xi only with</tspan><tspan x="709" dy="17">informative exposure</tspan><tspan x="709" dy="17">variation and closed</tspan><tspan x="709" dy="17">provenance.</tspan></text> <rect class="footer" x="40" y="348" width="880" height="92" rx="16" ry="16" /> <text class="body" x="60" y="380"><tspan x="60" dy="0">Across all regimes, set-valued inference and abstention remain valid outputs. Regime labels define</tspan><tspan x="60" dy="17">inferential ceilings; they are not validation tiers, therapeutic hierarchies, or causal ladders.</tspan></text>
 </svg>

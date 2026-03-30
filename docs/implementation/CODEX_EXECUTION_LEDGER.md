@@ -544,3 +544,75 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `GO_NEXT_PROMPT`
 - `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
 - `rationale`: point5 is now closed honestly inside the repo: the final package classification, assembly decision, source bundle, ancillary pack, manifests, status contract, and validation surfaces are synchronized, while the remaining work is explicit human submission-side closure rather than further packaging ambiguity.
+
+### step_id: S0053_P115_P1_PUBLICATION_READY_VISUAL_FREEZE
+
+- `prompt_goal`: close P1 point6 by making the Paper 1 figure/table surface publication-ready without changing science, proofs, equations, bibliography, or claim boundary.
+- `scope_boundary`: visual-editorial work only across `figures/p1_v2/`, Paper 1 figure/table planning and inventory docs, manuscript-facing table captions in the live `P1_v2` sections, submission naming/upload docs, the P1 submission-status contract, the submission-bundle builder, and targeted figure/status tests.
+- `blockers_found`:
+  - the active `figures/p1_v2/` exports and the Paper 1 figure/table docs were not aligned on the same frozen asset set, naming convention, or role split between journal-upload figures and manuscript-embedded tables.
+  - the point5 submission surfaces still treated Paper 1 as if it had no frozen standalone figure-upload assets.
+  - the status test suite still stopped at point5 and therefore did not assert the visual-freeze contract fields or the new `journal_figures/` bundle contents.
+- `opportunistic_improvements_done`:
+  - regenerated the vector figures from a single shared visual system so line weight, typography, panel tags, palette, and caption anchors are consistent across the active Paper 1 uploads.
+  - renamed the availability-facing figure and table outputs to publication-facing titles that separate availability/companion posture from repository-internal artifact language.
+  - taught the submission-bundle builder to ship the four frozen SVG figure uploads alongside the visual-audit and visual-decision records.
+- `deferred_items`:
+  - do not embed the standalone SVG figures into `P1_v2_main.tex` in this prompt; the paper remains table-driven in the manuscript while the figures are frozen as journal-upload assets.
+  - do not reopen journal targeting, portal-side upload choices, DOI/license/public-URL closure, or any human declaration workflow; those remain outside point6.
+  - do not chase non-blocking TeX box diagnostics because point6 requires clean compilation and unbroken references, not a typography refactor of the manuscript body.
+- `files_changed`:
+  - `scripts/generate_p1_figures.py`
+  - `figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg`
+  - `figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg`
+  - `figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg`
+  - `figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg`
+  - `figures/p1_v2/P1_v2_Table01_Truth_Hierarchy_Claims_Boundary.md`
+  - `figures/p1_v2/P1_v2_Table02_Limitations_And_Falsifiers.md`
+  - `figures/p1_v2/P1_v2_Table03_Availability_And_Companion_Boundary.md`
+  - `figures/p1_v2/P1_v2_inventory.json`
+  - `docs/research/P1_CAPTIONS_v2.md`
+  - `docs/research/P1_FIGURE_TABLE_PLAN_v2.md`
+  - `papers/paper1/figures/P1_CAPTIONS.md`
+  - `papers/paper1/figures/P1_FIGURE_INVENTORY.md`
+  - `papers/paper1/figures/P1_TABLE_INVENTORY.md`
+  - `papers/paper1/figures/P1_PRODUCTION_SPECS.md`
+  - `papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md`
+  - `papers/paper1/p1_v2/sections/08_discussion.tex`
+  - `papers/paper1/p1_v2/sections/09_software_companion.tex`
+  - `papers/paper1/p1_v2/sections/11_appendix_artifacts.tex`
+  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+  - `papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md`
+  - `papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md`
+  - `papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md`
+  - `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md`
+  - `papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md`
+  - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+  - `papers/paper1/manuscript/P1_TITLE_PAGE.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `papers/common/tools/build_submission_bundle.py`
+  - `papers/paper1/submission_bundle/00README.md`
+  - `papers/paper1/submission_bundle/MANIFEST.md`
+  - `papers/paper1/submission_bundle/FILE_LIST.txt`
+  - `papers/paper1/submission_bundle/audit/*`
+  - `papers/paper1/submission_bundle/editorial_inputs/*`
+  - `papers/paper1/submission_bundle/journal_figures/*`
+  - `papers/paper1/submission_bundle/main_submission/P1_v2_main.pdf`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `tests/test_p1_figure_inventory.py`
+  - `tests/test_p1_v2_discussion_sections.py`
+  - `tests/test_p1_submission_status.py`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `python scripts/generate_p1_figures.py`
+  - `python papers/common/tools/build_submission_bundle.py p1`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `pytest -q tests/test_p1_figure_inventory.py tests/test_p1_v2_appendices.py tests/test_p1_v2_discussion_sections.py tests/test_p1_submission_status.py`
+  - `rg -n "undefined|Warning|LaTeX Warning|Reference|Citation" papers/paper1/p1_v2/P1_v2_main.log`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; scope stayed visual-editorial, no equations/proofs/bibliography or claim-boundary science changed, captions and inventories are synchronized with the active asset set, the submission bundle now carries the frozen figure-upload assets explicitly, the manuscript compiles cleanly with no broken-reference/citation hits in the log scan, and the point6 contract/tests now assert the frozen visual state.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
+- `rationale`: point6 is now closed: the active Paper 1 figures and tables follow one publication-facing visual system, captions are tightened without scientific drift, naming and upload surfaces are frozen, the manuscript and bundle rebuild cleanly, and the remaining work is human submission decision/portal assembly rather than further visual cleanup.

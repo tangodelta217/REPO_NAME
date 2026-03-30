@@ -23,7 +23,8 @@ Operational checklist for moving the frozen `P1` package into an external portal
 
 - [ ] Main manuscript upload asset is `papers/paper1/p1_v2/P1_v2_main.pdf`.
 - [ ] Appendix material remains embedded in the main manuscript asset.
-- [ ] No separate figure or table upload assets are being inferred from historical planning docs.
+- [ ] The frozen journal-upload figure assets are the four SVG files under `figures/p1_v2/`.
+- [ ] Tables remain embedded in the manuscript unless a portal explicitly requires separate handling.
 
 ### 3. Confirm human-gated editorial fields
 

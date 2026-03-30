@@ -2,86 +2,58 @@
 
 ## Purpose
 
-Record the final manuscript-surface and package-surface change posture for the `P1` closeout passes tied to points 1 through 5.
+Record the final manuscript-surface, package-surface, and visual-surface change posture for `P1` points 1 through 6.
 
 This changelog is editorial only.
 It does not reopen science, bibliography content, equations, or proof claims.
 
 ## Evidence Established
 
-- The active manuscript source now contains the status line:
-  - `final human review completed; bibliography hardened; proof-status and repo-facing-language decisions frozen; submission package, arXiv source bundle, and ancillary selection frozen; not yet for external submission pending final human declaration and portal-entry confirmation`
-- The current source line is aligned with:
-  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
-  - `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
-  - `data/contracts/p1_manuscript_submission_status_v1.json`
-- The target-neutral submission bundle, arXiv source bundle, and ancillary companion pack are now separate frozen surfaces rather than one mixed editorial directory.
-- The package still does not claim DOI assignment, license freeze, canonical public repository URL freeze, or public software release completion.
+- Points 1 through 5 remain closed.
+- Point6 now closes the publication-ready visual surface:
+  - `4` vector figure uploads
+  - `3` manuscript-facing tables
+  - tightened captions
+  - frozen naming and inventory surfaces
+- The live manuscript content remains scientifically unchanged.
 
 ## Working Hypothesis
 
-- No scientific manuscript rewrite is needed after point5.
-- The remaining risk is human submission metadata and declaration closure, not manuscript or package drift.
+- The remaining blockers to external submission are no longer visual-design blockers.
+- The current package should now move only through human declaration and portal-entry closure, not through further figure/table redesign.
 
 ## Design Decision
 
-- Freeze `P1_v2` as the active manuscript surface.
-- Freeze `papers/paper1/submission_bundle/` as the target-neutral editorial package.
-- Freeze `release/p1_v2_arxiv/` as the clean source-compilation package.
-- Freeze `release/p1_ancillary_pack/` as the bounded governed companion pack.
-- Keep `external_submission_ready = false` until the remaining human-gated fields are confirmed.
+- Keep figure improvements modest and consistency-first.
+- Preserve vector export.
+- Reframe the availability/governance visual surface into publication-facing language rather than repo-facing labels.
+- Keep tables explicitly separated by editorial role: truth hierarchy, falsifiers, availability posture.
 
 ## Speculation
 
-- A later human-approved prompt may promote the package to a portal-ready external submission state without changing the scientific manuscript.
-- Any such promotion should be treated as a separate event from the point5 package freeze.
+- A later venue-specific prompt may still decide exact upload ordering or portal-side renaming, but it should not need to reopen the visual system itself.
 
 ## Changes Applied In This Pass
 
-### Package Audit And Assembly
-
-- Added `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`.
-- Added `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`.
-- Rebuilt `papers/paper1/submission_bundle/` as a curated package with:
-  - the compiled `P1_v2_main.pdf`
-  - portal-facing editorial inputs
-  - audit/status surfaces
-  - the frozen arXiv and ancillary manifests
-
-### Portal-Facing Surfaces
-
-- Rewrote `P1_PORTAL_UPLOAD_MAP.md` so it reflects the active `P1_v2` package rather than earlier planning surfaces.
-- Rewrote `P1_FINAL_FILE_NAMING_PLAN.md` to freeze current package names and to avoid inventing nonexistent figure/table uploads.
-- Rewrote `P1_UPLOAD_ORDER_CHECKLIST.md` so it reflects the actual main submission, arXiv bundle, and ancillary split.
-- Updated `papers/paper1/manuscript/P1_TITLE_PAGE.md` counts so they match the active `P1_v2` package rather than historical figure-planning notes.
-
-### Manuscript Synchronization
-
-- Updated the live manuscript status line in `papers/paper1/p1_v2/P1_v2_main.tex`.
-- Updated `papers/paper1/submission/P1_STATUS_LINE_OPTIONS_v1.md` so the active recommendation matches point5 closure.
-
-### Ancillary And Source Cleanup
-
-- Tightened the ancillary selection by excluding operational pilot starter/opening packets that were broader than the bounded Paper 1 companion purpose.
-- Updated `scripts/build_p1_ancillary_pack.py` to rebuild from a clean directory and avoid stale-file carryover.
-- Rebuilt the ancillary pack and arXiv source package so both manifests match the active manuscript/package state.
+- Added `papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md`.
+- Added `papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md`.
+- Rewrote `scripts/generate_p1_figures.py` and regenerated `figures/p1_v2/`.
+- Tightened `docs/research/P1_CAPTIONS_v2.md` and `papers/paper1/figures/P1_CAPTIONS.md`.
+- Rebased `papers/paper1/figures/` inventories, production specs, and assembly plan onto the active `4`-figure, `3`-table surface.
+- Updated upload/naming docs so the figure assets are now frozen journal-upload files rather than hypothetical future exports.
+- Tightened manuscript-facing captions in:
+  - `papers/paper1/p1_v2/sections/08_discussion.tex`
+  - `papers/paper1/p1_v2/sections/09_software_companion.tex`
+  - `papers/paper1/p1_v2/sections/11_appendix_artifacts.tex`
 
 ## Explicit Non-Changes
 
 - No equations changed.
 - No proofs changed.
-- No bibliography content changed.
-- No new standalone figure assets were invented.
-- No DOI, canonical public repository URL, software-license freeze, archive completion, validated software, clinical readiness, or external submission readiness claim was introduced.
-
-## Residual External Blockers Preserved
-
-- final corresponding-author signature
-- final funding and COI wording
-- final AI-use route selection
-- final data/code availability route selection
-- portal-entry confirmation of submission-side fields
+- No bibliography changed.
+- No scientific claims changed.
+- No availability honesty or blocked-claim language was weakened.
 
 ## Result
 
-This pass closes point5 honestly: the final submission package, ancillary selection, and source bundle are frozen and synchronized, while `external_submission_ready` remains false pending the remaining human-gated submission actions.
+Point6 is closed honestly: the active figure/table set is publication-ready and synchronized across source assets, captions, inventories, upload naming, and status surfaces.

@@ -1,6 +1,6 @@
 {
   "contract_version": "p1-manuscript-submission-status-v1",
-  "evaluated_on": "2026-03-30",
+  "evaluated_on": "2026-03-31",
   "paper_id": "P1",
   "manuscript_id": "P1_v2",
   "journal_target": "Vision Research",
@@ -12,7 +12,7 @@
     "submission_blocked"
   ],
   "status": "submission_freeze_candidate",
-  "status_reason": "Points 1 through 5 are now closed inside the repo: the live P1_v2 manuscript remains human-reviewed, bibliographically hardened, proof-status frozen, repo-facing language cleaned, and the final target-neutral submission bundle, arXiv source bundle, and ancillary selection are frozen and synchronized. External submission still remains blocked because final corresponding-author signoff, final declaration values, final availability-route selection, and portal-entry confirmation remain human-gated tasks outside the repo-side package assembly.",
+  "status_reason": "Points 1 through 6 are now closed inside the repo: the live P1_v2 manuscript remains human-reviewed, bibliographically hardened, proof-status frozen, repo-facing language cleaned, submission-packaged, and visually frozen with a publication-ready figure/table surface. External submission still remains blocked because final corresponding-author signoff, final declaration values, final availability-route selection, and portal-entry confirmation remain human-gated tasks outside the repo-side scientific, packaging, and visual closure.",
   "human_review_completed": true,
   "submission_freeze_status": "candidate_frozen",
   "repo_local_human_review_ready": true,
@@ -33,6 +33,10 @@
   "arxiv_source_bundle_clean": true,
   "ancillary_selection_frozen": true,
   "point5_ready": true,
+  "publication_ready_visuals_completed": true,
+  "figure_table_visual_freeze_completed": true,
+  "residual_visual_blockers": [],
+  "point6_ready": true,
   "external_submission_ready": false,
   "external_submission_blockers": [
     "final_corresponding_author_signature_pending",
@@ -51,6 +55,14 @@
   "manuscript_surface": {
     "compiled_pdf_present": true,
     "compiled_pdf_path": "papers/paper1/p1_v2/P1_v2_main.pdf",
+    "journal_upload_figure_assets_frozen": true,
+    "journal_upload_figure_asset_paths": [
+      "figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg",
+      "figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg",
+      "figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+      "figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg"
+    ],
+    "figure_inventory_path": "figures/p1_v2/P1_v2_inventory.json",
     "arxiv_source_bundle_present": true,
     "arxiv_source_bundle_path": "release/p1_v2_arxiv/source_bundle/P1_v2_main.tex",
     "arxiv_manifest_path": "release/p1_v2_arxiv/p1_v2_arxiv_manifest.json",
@@ -59,12 +71,12 @@
     "submission_bundle_present": true,
     "submission_bundle_manifest_path": "papers/paper1/submission_bundle/MANIFEST.md",
     "submission_bundle_file_list_path": "papers/paper1/submission_bundle/FILE_LIST.txt",
-    "submission_preflight_result": "pass_point5_scope"
+    "submission_preflight_result": "pass_point6_scope"
   },
   "machine_evidence": {
     "preflight_command": "python papers/common/tools/preflight_submission_bundle.py p1",
-    "preflight_exit_code": 0,
     "bundle_build_command": "python papers/common/tools/build_submission_bundle.py p1",
+    "figure_build_command": "python scripts/generate_p1_figures.py",
     "arxiv_build_command": "python scripts/build_p1_arxiv_package.py --output-dir release/p1_v2_arxiv",
     "ancillary_build_command": "python scripts/build_p1_ancillary_pack.py --output-dir release/p1_ancillary_pack"
   },
@@ -73,39 +85,6 @@
     "final_disclosure_values_pending",
     "final_data_code_availability_route_pending",
     "portal_entry_confirmation_pending"
-  ],
-  "open_blockers_detail": [
-    {
-      "blocker_id": "final_corresponding_author_signature_pending",
-      "summary": "The cover letter still carries a pending corresponding-author signature placeholder.",
-      "evidence": [
-        "papers/paper1/manuscript/P1_COVER_LETTER.md"
-      ]
-    },
-    {
-      "blocker_id": "final_disclosure_values_pending",
-      "summary": "Funding, conflict-of-interest, and AI-use wording remain human-gated and must not be invented from the current repo state.",
-      "evidence": [
-        "papers/paper1/submission/P1_DISCLOSURES.md",
-        "papers/paper1/manuscript/P1_TITLE_PAGE.md"
-      ]
-    },
-    {
-      "blocker_id": "final_data_code_availability_route_pending",
-      "summary": "The final code/data availability route still requires human confirmation of repository URL, release tag, archive identifier if any, and access posture.",
-      "evidence": [
-        "papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md",
-        "papers/paper1/submission/P1_DISCLOSURES.md"
-      ]
-    },
-    {
-      "blocker_id": "portal_entry_confirmation_pending",
-      "summary": "Portal-side field requirements and ancillary-upload use still need explicit human confirmation.",
-      "evidence": [
-        "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
-        "papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md"
-      ]
-    }
   ],
   "public_release_boundary_snapshot": {
     "archive_readiness_status": "metadata_ready_not_archivable",
@@ -124,14 +103,15 @@
     "A target-neutral editorial submission bundle now exists and is frozen.",
     "A clean arXiv source bundle now exists and is frozen.",
     "A bounded ancillary companion pack now exists and is frozen.",
+    "A publication-ready visual set now exists as four vector figure uploads plus three manuscript-facing tables.",
     "Archive/public software release facts remain unresolved and must stay unclaimed."
   ],
   "working_hypothesis": [
-    "The current repo state can move to an external submission package after the remaining human declaration and portal-entry tasks are resolved, without reopening the scientific manuscript."
+    "The current repo state can move to an external submission package after the remaining human declaration and portal-entry tasks are resolved, without reopening the scientific manuscript or the visual system."
   ],
   "design_decision": [
-    "Treat point5 as a package-freeze event rather than as automatic external-submission readiness.",
-    "Keep the target-neutral submission bundle, arXiv source bundle, and ancillary pack as distinct frozen surfaces.",
+    "Treat point5 as the package-freeze event and point6 as the figure/table visual-freeze event rather than as automatic external-submission readiness.",
+    "Keep the target-neutral submission bundle, arXiv source bundle, ancillary pack, and journal-upload figure set as distinct frozen surfaces.",
     "Keep external submission blocked until human declarations and portal-entry confirmation are explicit."
   ],
   "speculation": [
@@ -140,14 +120,23 @@
   "supporting_artifacts": [
     "papers/paper1/p1_v2/P1_v2_main.tex",
     "papers/paper1/p1_v2/P1_v2_main.pdf",
-    "papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md",
-    "papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md",
+    "figures/p1_v2/P1_v2_inventory.json",
+    "figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg",
+    "figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg",
+    "figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+    "figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg",
+    "papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md",
+    "papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md",
     "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
     "papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md",
-    "papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md",
     "papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+    "docs/research/P1_CAPTIONS_v2.md",
+    "docs/research/P1_FIGURE_TABLE_PLAN_v2.md",
     "docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md",
     "docs/research/P1_V2_FINAL_CHANGELOG.md",
+    "papers/paper1/figures/P1_FIGURE_INVENTORY.md",
+    "papers/paper1/figures/P1_TABLE_INVENTORY.md",
+    "papers/paper1/figures/P1_PRODUCTION_SPECS.md",
     "papers/paper1/submission_bundle/MANIFEST.md",
     "papers/paper1/submission_bundle/FILE_LIST.txt",
     "release/p1_v2_arxiv/p1_v2_arxiv_manifest.json",
@@ -155,6 +144,6 @@
     "data/contracts/archive_readiness_status_v1.json",
     "data/contracts/public_release_candidate_status_v1.json"
   ],
-  "last_verified_by_prompt": "P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY",
+  "last_verified_by_prompt": "P115_P1_PUBLICATION_READY_VISUAL_FREEZE",
   "next_recommended_action": "P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY"
 }

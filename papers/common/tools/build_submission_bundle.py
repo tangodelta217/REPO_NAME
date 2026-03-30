@@ -66,9 +66,44 @@ PAPER_CONFIGS = {
                 "audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md",
             ),
             ArtifactSpec(
+                "papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md",
+                True,
+                "audit/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md",
+                True,
+                "audit/P1_VISUAL_EDITORIAL_DECISION_v1.md",
+            ),
+            ArtifactSpec(
                 "papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
                 True,
                 "audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+            ),
+            ArtifactSpec(
+                "figures/p1_v2/P1_v2_inventory.json",
+                True,
+                "audit/P1_v2_inventory.json",
+            ),
+            ArtifactSpec(
+                "figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg",
+                True,
+                "journal_figures/P1_v2_Fig01_Backbone_Model.svg",
+            ),
+            ArtifactSpec(
+                "figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg",
+                True,
+                "journal_figures/P1_v2_Fig02_Observation_Provenance_Control.svg",
+            ),
+            ArtifactSpec(
+                "figures/p1_v2/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+                True,
+                "journal_figures/P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+            ),
+            ArtifactSpec(
+                "figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg",
+                True,
+                "journal_figures/P1_v2_Fig04_Companion_And_Availability_Boundary.svg",
             ),
             ArtifactSpec(
                 "data/contracts/p1_manuscript_submission_status_v1.json",
@@ -252,7 +287,7 @@ def write_manifest(
         lines.extend(
             [
                 "- This target-neutral bundle intentionally keeps the full arXiv source tree and the full ancillary contents outside `submission_bundle/`; only their frozen manifests are copied here.",
-                "- The active P1_v2 manuscript currently embeds appendix material directly and does not depend on separate standalone figure uploads.",
+                "- The active P1_v2 manuscript embeds appendix material directly, while the current point6 freeze adds four separate vector figure-upload assets under `journal_figures/`.",
             ]
         )
 
@@ -287,6 +322,7 @@ def write_bundle_readme(bundle_dir: Path, paper_key: str, copied: list[tuple[str
             "## Notes",
             "",
             "- `main_submission/` contains the compiled manuscript asset frozen for editorial packaging.",
+            "- `journal_figures/` contains the frozen vector figure uploads for the active P1_v2 package.",
             "- `editorial_inputs/` contains portal-facing text surfaces that still require human confirmation where noted.",
             "- `audit/` contains the package audit, assembly decision, changelog, and machine-readable status contract.",
             "- `release_manifests/` links this bundle to the separately frozen arXiv source package and ancillary pack.",

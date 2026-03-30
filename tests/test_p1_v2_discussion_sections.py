@@ -25,9 +25,9 @@ def test_p1_v2_discussion_section_tracks_truth_status_and_external_blockers() ->
         "the public software release posture remains blocked",
         "absence of a frozen software license",
         "canonical public repository url",
-        "truth-status framework for the main claims of this manuscript",
+        "truth-status hierarchy for the main claims of this manuscript",
         "clinical decision support, causal treatment ranking, therapeutic superiority, universal transportability, doi-backed public software release, and validated multimodal translation remain outside the present paper",
-        "claims boundary and falsifier alignment for this manuscript",
+        "scientific limitations and falsifiers relevant to the present formulation",
     ):
         assert required in text
 
@@ -44,6 +44,6 @@ def test_p1_v2_software_companion_section_keeps_availability_boundary_honest() -
         "clinical decision support remains blocked",
         "research-only and non-causal",
         "no image parsing, no sidecar-to-parameter inference, no validated translator claim",
-        "software companion and availability boundary for this manuscript",
+        "availability and companion boundary for the governed software materials",
     ):
         assert required in text

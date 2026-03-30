@@ -2,17 +2,16 @@
 
 ## Usage
 
-- Working inventory for the current manuscript package.
-- Main-text tables only unless a supplement is later required.
+- Frozen table inventory for the active `P1_v2` package.
+- These source files support manuscript-facing tables already embedded in the LaTeX manuscript.
 
-| table_id | status | section anchor | table purpose | main message | source basis | manuscript risk note | owner |
-|---|---|---|---|---|---|---|---|
-| Table 1 | `planned` | `Canonical state-space specification` | define states, outputs, controls, and key parameters | AL is primary, SE is secondary, and the canonical state/control semantics are explicit | `spec/MATH_MODEL_v1.md`; `P1_MASTER.md` | avoid drifting into full spec duplication | `TBD` |
-| Table 2 | `planned` | `Population layer as frozen operating point` | summarize what is frozen and how it should be read | the population layer is a frozen operating point, not an external norm | `spec/POPULATION_LAYER_v1.md`; `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md` | avoid presenting values as normative population truths | `TBD` |
-| Table 3 | `planned` | `Claims permitted / claims not permitted` | show the manuscript truth hierarchy | established evidence, working hypothesis, design decision, and speculation must remain distinct | `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md`; `P1_MASTER.md` | keep wording conservative and non-promotional | `TBD` |
-| Table 4 | `planned` | `Limitations and falsifiers` | make limitations and falsifiers explicit | Paper 1 is a bounded foundational paper with explicit failure modes | `docs/research/PAPER_1_THEORY.md`; `spec/INFERENCE_SPEC_v1.md` | avoid turning falsifiers into new empirical analysis | `TBD` |
+| table_id | status | asset_id | table type | surface role |
+|---|---|---|---|---|
+| Table 1 | `publication_ready` | `P1_v2_Table01_Truth_Hierarchy_Claims_Boundary` | `truth hierarchy / claim boundary` | `manuscript_embedded_table_source` |
+| Table 2 | `publication_ready` | `P1_v2_Table02_Limitations_And_Falsifiers` | `scientific falsifiers / limitations` | `manuscript_embedded_table_source` |
+| Table 3 | `publication_ready` | `P1_v2_Table03_Availability_And_Companion_Boundary` | `availability / companion posture` | `manuscript_embedded_table_source` |
 
 ## Notes
 
-- Tables should be concise and manuscript-facing.
-- If a table summarizes claims, keep the truth hierarchy visible and use manuscript-safe wording.
+- No fourth table is frozen for point6.
+- The active table set is manuscript-facing and not a repo inventory dump.

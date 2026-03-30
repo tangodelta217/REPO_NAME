@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 2. Observation, provenance, and control semantics</title>
+  <desc id="desc">Publication-ready conceptual figure for Paper 1 v2.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#24405c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f3eb; }
+    .panel { fill: #fffdf8; stroke: #24405c; stroke-width: 2.2; }
+    .panel-accent { fill: #eef4ea; stroke: #46613d; stroke-width: 2.2; }
+    .panel-boundary { fill: #fff3e6; stroke: #9a5c17; stroke-width: 2.2; }
+    .footer { fill: #e8eef3; stroke: #61758a; stroke-width: 2.0; }
+    .tag { fill: #24405c; stroke: #24405c; stroke-width: 1.4; }
+    .title { font: 700 25px 'Georgia', 'Times New Roman', serif; fill: #16202a; }
+    .subtitle { font: 600 15px 'Georgia', 'Times New Roman', serif; fill: #44515d; }
+    .panel-title { font: 700 15px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #16202a; }
+    .body { font: 500 13px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #1f2a33; }
+    .tag-text { font: 700 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #fdfcf8; }
+    .arrow { stroke: #24405c; stroke-width: 2.3; }
+  </style>
+  <rect class="bg" x="0" y="0" width="960" height="448" />
+  <text class="title" x="40" y="48">Figure 2. Observation, provenance, and control semantics</text>
+  <text class="subtitle" x="40" y="76">Visit-level measurements, provenance, and treatment exposure remain separate from the latent state.</text>
+  <rect class="panel-accent" x="40" y="118" width="250" height="186" rx="16" ry="16" />
+  <rect class="tag" x="58" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="75" y="156" text-anchor="middle">A</text>
+  <text class="panel-title" x="106" y="157">Latent state</text>
+  <text class="body" x="64" y="190"><tspan x="64" dy="0">Structure and</tspan><tspan x="64" dy="17">refractive offset</tspan><tspan x="64" dy="17">remain internal to</tspan><tspan x="64" dy="17">x_t.</tspan><tspan x="64" dy="17">State is not identical</tspan><tspan x="64" dy="17">to visit-level</tspan><tspan x="64" dy="17">observation.</tspan></text> <rect class="panel" x="336" y="118" width="272" height="186" rx="16" ry="16" />
+  <rect class="tag" x="354" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="371" y="156" text-anchor="middle">B</text>
+  <text class="panel-title" x="402" y="157">Observations with provenance</text>
+  <text class="body" x="360" y="190"><tspan x="360" dy="0">Axial length anchor</tspan><tspan x="360" dy="17">SER with cycloplegia</tspan><tspan x="360" dy="17">when available</tspan><tspan x="360" dy="17">Device lineage and</tspan><tspan x="360" dy="17">measurement order</tspan><tspan x="360" dy="17">Washout or contamination</tspan><tspan x="360" dy="17">gating</tspan></text> <line class="arrow" x1="290" y1="211" x2="336" y2="211" marker-end="url(#arrowhead)" /> <rect class="panel-boundary" x="654" y="118" width="266" height="186" rx="16" ry="16" />
+  <rect class="tag" x="672" y="136" width="34" height="28" rx="16" ry="16" />
+  <text class="tag-text" x="689" y="156" text-anchor="middle">C</text>
+  <text class="panel-title" x="720" y="157">Controls and ortho-k branch</text>
+  <text class="body" x="678" y="190"><tspan x="678" dy="0">Effective exposure u_t</tspan><tspan x="678" dy="17">drives interpretation.</tspan><tspan x="678" dy="17">Counterfactual outputs</tspan><tspan x="678" dy="17">remain model-</tspan><tspan x="678" dy="17">conditioned.</tspan><tspan x="678" dy="17">The beta_N branch keeps</tspan><tspan x="678" dy="17">direct optical/corneal</tspan><tspan x="678" dy="17">effects separate.</tspan><tspan x="678" dy="17">Refractive change is not</tspan><tspan x="678" dy="17">automatically structural</tspan><tspan x="678" dy="17">slowing.</tspan></text> <line class="arrow" x1="608" y1="211" x2="654" y2="211" marker-end="url(#arrowhead)" /> <rect class="footer" x="40" y="332" width="880" height="92" rx="16" ry="16" /> <text class="body" x="60" y="364"><tspan x="60" dy="0">When provenance is degraded, the correct reading is low-confidence output, restricted canonicality, or</tspan><tspan x="60" dy="17">abstention; never silent harmonization or silent upgrade.</tspan></text>
+</svg>
