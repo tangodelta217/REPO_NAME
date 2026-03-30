@@ -41,7 +41,7 @@ def test_p1_v2_scenario_and_multimodal_section_tracks_boundaries() -> None:
         "`gray_zone`",
         "`abstain`",
         "counterfactual outputs hold child parameters fixed and change only control histories",
-        "`research_only` auxiliary surfaces",
+        "research-only auxiliary surfaces",
         "they do not parse images",
         "they do not infer fitted core parameters from sidecars",
         "`restriction_hints`",

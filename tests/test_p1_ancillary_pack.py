@@ -36,6 +36,8 @@ def test_p1_artifact_index_covers_required_companion_surfaces() -> None:
         assert required in included
     assert "PUBLIC_RELEASE_CANDIDATE_PACKET" in excluded
     assert "LEGACY_RC1_MANIFEST" in excluded
+    assert "PILOT_SITE_STARTER_PACKET" in excluded
+    assert "PILOT_SITE_OPENING_CHECKLIST" in excluded
     assert "clinical_decision_support" in payload["blocked_claims"]
 
 

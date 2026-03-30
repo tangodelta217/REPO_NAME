@@ -32,6 +32,8 @@ def build_p1_artifact_index() -> dict[str, Any]:
 def build_p1_ancillary_pack(output_dir: str | Path = DEFAULT_OUTPUT_DIR) -> Path:
     index = build_p1_artifact_index()
     target_dir = Path(output_dir)
+    if target_dir.exists():
+        shutil.rmtree(target_dir)
     contents_dir = target_dir / "contents"
     contents_dir.mkdir(parents=True, exist_ok=True)
 

@@ -47,18 +47,19 @@ def test_p1_arxiv_builder_emits_clean_source_and_ancillary_bundle(tmp_path: Path
     assert manifest["compile_report"]["compile_pass_count"] == 2
     assert "P1_v2_main.tex" in manifest["source_inventory"]
     assert "sections/10_appendix_proofs.tex" in manifest["source_inventory"]
-    assert "anc/docs/research/P1_ARTIFACT_PACK_v1.md" in manifest["resolved_ancillary_reference_paths"]
-    assert "anc/data/contracts/p1_claim_crosswalk_v1.json" in manifest["resolved_ancillary_reference_paths"]
-    assert "anc/release/p1_ancillary_pack" in manifest["resolved_ancillary_reference_paths"]
+    assert "anc/docs/research/P1_PROOF_APPENDIX_v1.md" in manifest["resolved_ancillary_reference_paths"]
+    assert "anc/papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex" in manifest["resolved_ancillary_reference_paths"]
+    assert "anc/spec/MATH_MODEL_v2.md" in manifest["resolved_ancillary_reference_paths"]
     assert "P1_v2_main.pdf" in manifest["cleaned_build_artifacts"]
 
     assert (tmp_path / "source_bundle" / "P1_v2_main.tex").exists()
     assert (tmp_path / "source_bundle" / "sections" / "11_appendix_artifacts.tex").exists()
-    assert (tmp_path / "source_bundle" / "anc" / "docs" / "research" / "P1_ARTIFACT_PACK_v1.md").exists()
-    assert (tmp_path / "source_bundle" / "anc" / "data" / "contracts" / "archive_readiness_status_v1.json").exists()
+    assert (tmp_path / "source_bundle" / "anc" / "docs" / "research" / "P1_PROOF_APPENDIX_v1.md").exists()
     assert (tmp_path / "source_bundle" / "anc" / "spec" / "MATH_MODEL_v2.md").exists()
-    assert (tmp_path / "source_bundle" / "anc" / "tests" / "test_multimodal_translator_eval.py").exists()
-    assert (tmp_path / "source_bundle" / "anc" / "release" / "p1_ancillary_pack" / "p1_ancillary_manifest.json").exists()
+    assert (tmp_path / "source_bundle" / "anc" / "spec" / "INFERENCE_SPEC_v2.md").exists()
+    assert (
+        tmp_path / "source_bundle" / "anc" / "papers" / "paper1" / "manuscript" / "P1_PROOF_APPENDIX_v1.tex"
+    ).exists()
 
     forbidden_suffixes = {".aux", ".log", ".out", ".pdf", ".pyc"}
     for path in (tmp_path / "source_bundle").rglob("*"):
@@ -85,9 +86,9 @@ def test_p1_arxiv_package_keeps_main_text_and_ancillary_reference_paths_in_sync(
     manifest = json.loads((tmp_path / "p1_v2_arxiv_manifest.json").read_text(encoding="utf-8"))
 
     assert "docs/research/P1_PROOF_APPENDIX_v1.md" in manifest["ancillary_reference_tokens"]
-    assert "release/p1_ancillary_pack/" in manifest["ancillary_reference_tokens"]
+    assert "papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex" in manifest["ancillary_reference_tokens"]
     assert "spec/MATH_MODEL_v2.md" in manifest["ancillary_reference_tokens"]
-    assert "tests/test_release_posture_status.py" in manifest["ancillary_reference_tokens"]
+    assert "spec/INFERENCE_SPEC_v2.md" in manifest["ancillary_reference_tokens"]
     assert not [
         ref for ref in manifest["resolved_ancillary_reference_paths"] if ref.endswith(".pdf")
     ]

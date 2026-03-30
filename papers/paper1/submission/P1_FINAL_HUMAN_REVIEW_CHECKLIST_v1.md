@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Freeze the repo-local point1 human-review packet and keep it synchronized through point3 proof-status closeout, without claiming external submission readiness.
+Freeze the repo-local point1 human-review packet and keep it synchronized through point5 package freeze, without claiming external submission readiness.
 
 ## Current Decision Snapshot
 
@@ -14,11 +14,11 @@ Freeze the repo-local point1 human-review packet and keep it synchronized throug
 - `external_submission_ready`: `false`
 - `proof_surface_editorially_frozen`: `true`
 - `proof_status_decision_closed`: `true`
-- `current_source_status_line`: `Manuscript status: final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly.`
+- `current_source_status_line`: `Manuscript status: final human review completed; bibliography hardened; proof-status and repo-facing-language decisions frozen; submission package, arXiv source bundle, and ancillary selection frozen; not yet for external submission pending final human declaration and portal-entry confirmation.`
 
 ## Evidence Established
 
-- [x] `papers/paper1/p1_v2/P1_v2_main.tex` now states that final human review is completed and that the manuscript is a submission-freeze candidate.
+- [x] `papers/paper1/p1_v2/P1_v2_main.tex` now states that final human review is completed and that the manuscript package is frozen without claiming external submission readiness.
 - [x] `papers/paper1/p1_v2/sections/10_appendix_proofs.tex` now carries an explicit point3 editorial freeze note that keeps Proposition 3 and Proposition 5 as `proof sketch` and Proposition 6 as `operational conjecture`.
 - [x] `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` records the final proposition-by-proposition proof-status decision.
 - [x] `papers/paper1/p1_v2/P1_v2_main.pdf` exists in the repo.
@@ -30,13 +30,13 @@ Freeze the repo-local point1 human-review packet and keep it synchronized throug
 
 ## Working Hypothesis
 
-- The current manuscript source is stable enough to remain frozen while later editorial submission assembly is handled separately.
+- The current manuscript source is stable enough to remain frozen while later human declaration and portal-entry work is handled separately.
 - The remaining path from `candidate_frozen` to `external_submission_ready` is editorial and operational, not scientific.
 
 ## Design Decision
 
 - Treat point1 as closed once the manuscript surface is human-reviewed and the submission-freeze packet is coherent.
-- Keep final editorial submission assembly explicitly outside point1.
+- Keep final human declaration and portal-entry confirmation explicitly outside point1.
 - Separate manuscript-freeze completion from software archive/public-release readiness.
 - Freeze the mixed proof-status surface honestly rather than promoting sketches or conjectures to stronger theorem language.
 

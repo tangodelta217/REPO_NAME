@@ -1,7 +1,7 @@
 # Submission Bundle Manifest
 
 - Paper: `P1`
-- Built at (UTC): `2026-03-30T01:47:12+00:00`
+- Built at (UTC): `2026-03-30T11:50:37+00:00`
 - Bundle path: `papers/paper1/submission_bundle`
 - Primary target journal: `Vision Research`
 - Current final-audit status: `ready with minor human inputs`
@@ -14,39 +14,26 @@
 
 ## Copied required artifacts
 
-- `papers/paper1/manuscript/P1_ABSTRACT.md` -> `P1_ABSTRACT.md`
-- `papers/paper1/figures/P1_CAPTIONS.md` -> `P1_CAPTIONS.md`
-- `papers/paper1/manuscript/P1_COVER_LETTER.md` -> `P1_COVER_LETTER.md`
-- `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md` -> `P1_DATA_CODE_AVAILABILITY_DRAFT.md`
-- `papers/paper1/submission/P1_DISCLOSURES.md` -> `P1_DISCLOSURES.md`
-- `papers/paper1/figures/P1_FIGURE_INVENTORY.md` -> `P1_FIGURE_INVENTORY.md`
-- `papers/paper1/figures/P1_FIGURE_TABLE_SELECTION.md` -> `P1_FIGURE_TABLE_SELECTION.md`
-- `papers/paper1/submission/P1_JOURNAL_ADAPTATION.md` -> `P1_JOURNAL_ADAPTATION.md`
-- `papers/paper1/manuscript/P1_MASTER.md` -> `P1_MASTER.md`
-- `papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md` -> `P1_SUBMISSION_ASSEMBLY_PLAN.md`
-- `papers/paper1/figures/P1_TABLE_INVENTORY.md` -> `P1_TABLE_INVENTORY.md`
-- `papers/paper1/manuscript/P1_TITLE_PAGE.md` -> `P1_TITLE_PAGE.md`
-- `papers/paper1/README.md` -> `README.md`
-- `papers/common/AI_USE_DISCLOSURE.md` -> `common/AI_USE_DISCLOSURE.md`
-- `papers/common/FINAL_SUBMISSION_AUDIT.md` -> `common/FINAL_SUBMISSION_AUDIT.md`
-- `papers/common/JOURNAL_TARGET_MATRIX.md` -> `common/JOURNAL_TARGET_MATRIX.md`
-- `papers/common/SUBMISSION_MASTER_CHECKLIST.md` -> `common/SUBMISSION_MASTER_CHECKLIST.md`
+- `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md` -> `audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
+- `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md` -> `audit/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`
+- `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md` -> `audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+- `data/contracts/p1_manuscript_submission_status_v1.json` -> `audit/p1_manuscript_submission_status_v1.json`
+- `papers/paper1/manuscript/P1_ABSTRACT.md` -> `editorial_inputs/P1_ABSTRACT.md`
+- `papers/paper1/manuscript/P1_COVER_LETTER.md` -> `editorial_inputs/P1_COVER_LETTER.md`
+- `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md` -> `editorial_inputs/P1_DATA_CODE_AVAILABILITY_DRAFT.md`
+- `papers/paper1/submission/P1_DISCLOSURES.md` -> `editorial_inputs/P1_DISCLOSURES.md`
+- `papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md` -> `editorial_inputs/P1_FINAL_FILE_NAMING_PLAN.md`
+- `papers/paper1/submission/P1_JOURNAL_ADAPTATION.md` -> `editorial_inputs/P1_JOURNAL_ADAPTATION.md`
+- `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md` -> `editorial_inputs/P1_PORTAL_UPLOAD_MAP.md`
+- `papers/paper1/manuscript/P1_TITLE_PAGE.md` -> `editorial_inputs/P1_TITLE_PAGE.md`
+- `papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md` -> `editorial_inputs/P1_UPLOAD_ORDER_CHECKLIST.md`
+- `papers/paper1/p1_v2/P1_v2_main.pdf` -> `main_submission/P1_v2_main.pdf`
+- `release/p1_ancillary_pack/p1_ancillary_manifest.json` -> `release_manifests/p1_ancillary_manifest.json`
+- `release/p1_v2_arxiv/p1_v2_arxiv_manifest.json` -> `release_manifests/p1_v2_arxiv_manifest.json`
 
 ## Copied optional artifacts
 
-- `papers/paper1/sources/P1_CLAIM_TO_SOURCE_MAP.md` -> `P1_CLAIM_TO_SOURCE_MAP.md`
-- `papers/paper1/manuscript/P1_GRAPHICAL_ABSTRACT_NOTES.md` -> `P1_GRAPHICAL_ABSTRACT_NOTES.md`
-- `papers/paper1/submission/P1_HUMAN_INPUTS_FORM.md` -> `P1_HUMAN_INPUTS_FORM.md`
-- `papers/paper1/sources/P1_REFERENCE_GAP_AUDIT.md` -> `P1_REFERENCE_GAP_AUDIT.md`
-- `papers/paper1/sources/P1_REFERENCE_STYLE_NOTES.md` -> `P1_REFERENCE_STYLE_NOTES.md`
-- `papers/paper1/submission/P1_RESPONSE_TO_REVIEWERS_SEED.md` -> `P1_RESPONSE_TO_REVIEWERS_SEED.md`
-- `papers/paper1/sources/P1_SOURCE_MAP.md` -> `P1_SOURCE_MAP.md`
-- `papers/common/CROSS_PAPER_BOUNDARY_CHECK.md` -> `common/CROSS_PAPER_BOUNDARY_CHECK.md`
-- `papers/common/CROSS_PAPER_TERMINOLOGY.md` -> `common/CROSS_PAPER_TERMINOLOGY.md`
-- `papers/common/FIGURE_STYLE_GUIDE.md` -> `common/FIGURE_STYLE_GUIDE.md`
-- `papers/common/HUMAN_INPUTS_PACKET.md` -> `common/HUMAN_INPUTS_PACKET.md`
-- `papers/common/REFERENCE_POLICY.md` -> `common/REFERENCE_POLICY.md`
-- `papers/common/REPO_RELEASE_AND_AVAILABILITY_PACKET.md` -> `common/REPO_RELEASE_AND_AVAILABILITY_PACKET.md`
+- `papers/paper1/manuscript/P1_HIGHLIGHTS.md` -> `editorial_inputs/P1_HIGHLIGHTS.md`
 
 ## Missing required artifacts
 
@@ -60,3 +47,5 @@
 
 - Run `preflight_submission_bundle.py` to detect unresolved editorial blockers.
 - The presence of copied files does not imply external-submission readiness.
+- This target-neutral bundle intentionally keeps the full arXiv source tree and the full ancillary contents outside `submission_bundle/`; only their frozen manifests are copied here.
+- The active P1_v2 manuscript currently embeds appendix material directly and does not depend on separate standalone figure uploads.

@@ -1,74 +1,60 @@
 # P1 Portal Upload Map
 
-## Scope
+## Purpose
 
-Internal journal-facing upload map for `Paper 1` under the current primary target `Vision Research`.
+Freeze the operable portal-facing map for the `P1_v2` submission package without confusing it with public software release or archive closure.
 
-This file is editorial only.
-It does not change manuscript claims, scientific boundary, or upload readiness by itself.
+## Evidence Established
 
-## Status key
+- The active manuscript asset is `papers/paper1/p1_v2/P1_v2_main.pdf`.
+- The active source manuscript is `papers/paper1/p1_v2/P1_v2_main.tex`.
+- The active manuscript embeds its appendices directly and does not currently depend on separate standalone figure uploads.
+- The repo-local package still contains human-gated declaration fields and portal-entry confirmations.
 
-- `ready in repo`
-- `needs human final check`
-- `missing final asset`
+## Working Hypothesis
 
-## Upload package map
+- The cleanest upload map is to treat `P1_v2_main.pdf` as the main manuscript upload asset and to treat title-page, cover-letter, disclosures, and availability wording as editorial inputs rather than as scientific surfaces.
 
-| portal package block | local source of truth | current status | portal action | notes |
+## Design Decision
+
+- `main text = compiled manuscript PDF`
+- `appendices = embedded in the compiled manuscript`
+- `source bundle = separate arXiv-facing package`
+- `ancillary = separate governed companion pack`
+
+## Status Key
+
+- `frozen in repo`
+- `human confirmation still required`
+- `not a current upload asset`
+
+## Upload Map
+
+| portal package block | local source of truth | current status | portal action | note |
 |---|---|---|---|---|
-| `main manuscript file` | `papers/paper1/manuscript/P1_MASTER.md` | `missing final asset` | assemble a final uploadable manuscript file from the current manuscript source | The manuscript content exists, but no final portal upload file is present in the repo. Do not reframe it as a method paper or validation study during assembly. |
-| `title page` | `papers/paper1/manuscript/P1_TITLE_PAGE.md` | `needs human final check` | transfer title-page metadata only after confirming author block, affiliations, corresponding author, and declarations | Journal target, article type, title, short title, keywords, counts, and running head are present. Author metadata and several declarations remain unresolved locally. |
-| `abstract` | `papers/paper1/manuscript/P1_ABSTRACT.md` | `ready in repo` | copy into the portal abstract field or the final manuscript abstract block | The abstract is unstructured and locally recorded at `182` words, which fits the current `Vision Research` target note. |
-| `highlights if requested by portal` | `papers/paper1/manuscript/P1_HIGHLIGHTS.md` | `ready in repo` | upload only if the journal workflow asks for highlights | Repo-local highlights now exist and are bounded to the current manuscript framing. |
-| `cover letter` | `papers/paper1/manuscript/P1_COVER_LETTER.md` | `needs human final check` | upload or paste after confirming final signer identity and signature block | Scientific framing is correct for `Vision Research`. The corresponding-author signature is still pending locally. |
-| `declarations` | `papers/paper1/submission/P1_DISCLOSURES.md` | `needs human final check` | transfer declaration text only after confirming unresolved human fields | Funding, COI, acknowledgements, repository details, and final AI-use route remain open in the current repo state. |
-| `data availability` | `papers/paper1/submission/P1_DISCLOSURES.md`; `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md`; `papers/common/DATA_AVAILABILITY_STATEMENT_STUBS.md` | `needs human final check` | select one final availability route and transfer it in journal-conformant wording | Repo-local stubs now exist, but repository URL, release tag, and access posture remain unresolved locally. Do not imply public release by default. |
-| `code availability` | `papers/paper1/submission/P1_DISCLOSURES.md`; `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md` | `needs human final check` | select one final code-availability route and transfer it in journal-conformant wording | Use the same release/access posture as the final availability statement unless a justified distinction is confirmed. |
-| `patient and public involvement statement if requested by portal` | `papers/common/PATIENT_PUBLIC_INVOLVEMENT_STATEMENT_STUBS.md` | `needs human final check` | use only if the portal or journal requests a PPI statement for this manuscript type | No explicit PPI route is closed locally; final yes/no wording remains a human confirmation task. |
-| `AI disclosure` | `papers/paper1/submission/P1_DISCLOSURES.md`; `papers/common/AI_USE_DISCLOSURE.md` | `needs human final check` | insert the final yes/no AI-use statement where the journal workflow requires it | Repo-local stubs now exist, but the current journal note still requires human confirmation of use versus non-use and final placement. |
-| `ethics statement if requested by portal` | `papers/paper1/submission/P1_DISCLOSURES.md` | `needs human final check` | use only if the portal explicitly requests ethics wording for this manuscript type | The current local statement is suitable as a draft, but portal use remains manual. |
-| `figure files` | `papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md`; `papers/paper1/figures/P1_FIGURE_TABLE_SELECTION.md`; `papers/paper1/figures/P1_CAPTIONS.md`; `papers/paper1/figures/P1_PRODUCTION_SPECS.md` | `missing final asset` | export and name final figure files before upload | The planned main-text set is `Fig 1` through `Fig 4`. Production specs now exist for all planned figures, but all entries still show `ready to export = no` and `ready to submit = no`, and no staged figure asset is present locally. |
-| `table files` | `papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md`; `papers/paper1/figures/P1_FIGURE_TABLE_SELECTION.md`; `papers/paper1/figures/P1_CAPTIONS.md`; `papers/paper1/figures/P1_PRODUCTION_SPECS.md` | `missing final asset` | export and name final table files before upload | The planned main-text set is `Table 1` through `Table 4`. Production specs now exist for all planned tables, but all entries still show `ready to export = no` and `ready to submit = no`, and no staged table asset is present locally. |
-| `supplementary files if used` | `papers/paper1/manuscript/P1_TECHNICAL_SUPPLEMENT.md`; `papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md`; `papers/common/SUBMISSION_MASTER_CHECKLIST.md` | `needs human final check` | decide at the portal whether the technical supplement is uploaded as supplementary material for the current journal package | A technical supplement exists locally and is now cited from the main text, but no external supplementary route is committed yet. Do not assume upload without an explicit human decision. |
+| `main manuscript file` | `papers/paper1/p1_v2/P1_v2_main.pdf` | `frozen in repo` | upload as the main manuscript asset | This is the active compiled manuscript surface for the current package. |
+| `title page metadata` | `papers/paper1/manuscript/P1_TITLE_PAGE.md` | `human confirmation still required` | transfer metadata after final author/declaration confirmation | Title, authors, affiliations, and counts are frozen locally, but final declaration fields still need human confirmation. |
+| `abstract field if portal requires direct entry` | `papers/paper1/manuscript/P1_ABSTRACT.md` | `frozen in repo` | paste or transfer directly | The abstract surface is frozen in the current package. |
+| `cover letter` | `papers/paper1/manuscript/P1_COVER_LETTER.md` | `human confirmation still required` | upload or paste after signer confirmation | The letter is editorially frozen, but the corresponding-author signature remains pending. |
+| `declarations` | `papers/paper1/submission/P1_DISCLOSURES.md` | `human confirmation still required` | transfer after funding/COI/AI route confirmation | Do not invent final declaration values from the repo. |
+| `data/code availability` | `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md` | `human confirmation still required` | choose one final route and transfer it | Repository URL, release tag, archive identifier, and access posture remain unresolved. |
+| `appendix material` | embedded in `papers/paper1/p1_v2/P1_v2_main.pdf` | `frozen in repo` | do not upload separately unless a portal explicitly requires it | Appendix A, B, and C are already inside the compiled manuscript. |
+| `proof appendix extended companion` | `release/p1_ancillary_pack/` | `not a current upload asset` | use only if an ancillary/supplementary route is explicitly chosen | The main manuscript already contains the bounded proof appendix surface it needs. |
+| `standalone figure files` | none in active `P1_v2` source | `not a current upload asset` | do not manufacture figure uploads from old planning docs | The live manuscript currently contains no `\includegraphics`. |
+| `standalone table files` | none in active `P1_v2` source | `not a current upload asset` | do not export separate table files unless a later human decision changes the package | Tables are embedded directly in the manuscript source. |
+| `arXiv source package` | `release/p1_v2_arxiv/` | `frozen in repo` | keep separate from the target-neutral portal bundle | This is the clean source-compilation package, not the main submission upload bundle. |
+| `ancillary companion pack` | `release/p1_ancillary_pack/` | `frozen in repo` | upload only if the portal allows or requests ancillary companion material | The pack is bounded and manifest-driven. |
 
-## Manual checks at submission portal
+## Manual Checks Still Required
 
-- Confirm whether the portal requires separate upload of:
-  - title page
-  - cover letter
-  - declarations
-  - data availability statement
-  - AI-use disclosure
-- Confirm whether the portal requests any field not explicitly documented in the current repo.
-- If the portal requests an undocumented field, treat it as `manual check at submission portal`; do not infer a value from nearby text.
+- corresponding-author signature
+- final funding wording
+- final conflict-of-interest wording
+- final AI-use route
+- final data/code availability route
+- portal-side confirmation of whether ancillary upload is allowed or needed
+- any portal field that is not already frozen locally
 
-## Current repo-facing readiness summary
+## Speculation
 
-- `ready in repo`:
-  - abstract source text
-  - highlights file
-  - journal-facing framing and target alignment
-  - figure/table production specs for the planned main-text set
-  - technical supplement draft
-- `needs human final check`:
-  - title page metadata
-  - cover-letter signoff
-  - declarations
-  - availability / code-access wording
-  - PPI yes/no route if requested
-  - AI-use yes/no route
-  - supplementary decision
-- `missing final asset`:
-  - final uploadable manuscript file
-  - final figure files
-  - final table files
-
-## Boundary reminder
-
-Nothing in this upload map should be used to push `Paper 1` toward:
-
-- a validation study;
-- a clinical tool paper;
-- a causal paper;
-- a therapeutic-ranking paper.
+- A later venue-specific upload may rename files or require field-by-field pasting, but that should not change the frozen repo-side package classification above.

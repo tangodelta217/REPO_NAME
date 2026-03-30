@@ -1,6 +1,6 @@
 {
   "contract_version": "p1-artifact-index-v1",
-  "evaluated_on": "2026-03-29",
+  "evaluated_on": "2026-03-30",
   "paper_id": "P1",
   "pack_purpose": "arxiv_ready_companion_or_ancillary_bundle",
   "release_scope": "internal_research_v1_non_clinical",
@@ -128,18 +128,6 @@
       "reason": "Measurement/device qualification boundary relevant to observational semantics."
     },
     {
-      "artifact_id": "PILOT_SITE_STARTER_PACKET",
-      "category": "pilot_policy",
-      "path": "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
-      "reason": "Deidentified pilot packet boundary for research intake semantics."
-    },
-    {
-      "artifact_id": "PILOT_SITE_OPENING_CHECKLIST",
-      "category": "pilot_policy",
-      "path": "docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md",
-      "reason": "Site-opening audit semantics relevant to pilot-boundary claims."
-    },
-    {
       "artifact_id": "CANONICAL_PILOT_FREEZE_POLICY",
       "category": "pilot_policy",
       "path": "docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md",
@@ -224,6 +212,18 @@
       "category": "paper2_results",
       "path": "artifacts/paper2/*",
       "exclusion_reason": "Paper 1 needs Paper 2 governance contracts, not full synthetic benchmark outputs."
+    },
+    {
+      "artifact_id": "PILOT_SITE_STARTER_PACKET",
+      "category": "pilot_policy_operational_detail",
+      "path": "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
+      "exclusion_reason": "Operational pilot intake detail is broader than the frozen Paper 1 companion scope and is not needed once device qualification and freeze policy remain included."
+    },
+    {
+      "artifact_id": "PILOT_SITE_OPENING_CHECKLIST",
+      "category": "pilot_policy_operational_detail",
+      "path": "docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md",
+      "exclusion_reason": "Operational site-opening detail is kept repo-local because the bounded Paper 1 ancillary pack only needs the measurement/device and freeze-policy surfaces."
     }
   ],
   "blocked_claims": [
@@ -242,6 +242,6 @@
     "paper2_contracts_included_for_governance_not_for_clinical_evidence",
     "multimodal_surfaces_remain_research_only_and_non_causal"
   ],
-  "last_verified_by_prompt": "P031_P1_ANCILLARY_PACK",
-  "next_recommended_action": "P032_P1_CLAIM_ARTIFACT_TEST_CROSSWALK"
+  "last_verified_by_prompt": "P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY",
+  "next_recommended_action": "P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY"
 }

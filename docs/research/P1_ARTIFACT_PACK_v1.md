@@ -45,6 +45,7 @@ It does not invent:
 - Included artifacts are copied verbatim into `release/p1_ancillary_pack/contents/` by default.
 - Excluded artifacts are recorded explicitly in the index with reasons.
 - The pack includes governance and policy references from Paper 2 only where they constrain public claims or packaging discipline. It does not include full Paper 2 output bundles.
+- The pack keeps the bounded pilot-policy surfaces that matter for measurement and freeze semantics, while operational site-opening packets remain repo-only.
 - The absence of `docs/research/P1_*` files beyond `PAPER_1_THEORY.md` is explicit; the operative Paper 1 freeze surfaces live under `docs/paper1/` and `preprints/arxiv_p1/`.
 
 ## What Enters The Pack
@@ -61,6 +62,11 @@ At minimum, the pack includes or copies:
 - multimodal gate v2 and multimodal translator evaluation protocol
 - release-check scripts that support reproducibility of repo posture
 
+Concretely, the bounded pilot-policy inclusion is:
+
+- `SITE_DEVICE_QUALIFICATION`
+- `CANONICAL_PILOT_FREEZE_POLICY`
+
 ## What Stays Out
 
 The index excludes, with explicit reasons:
@@ -68,6 +74,7 @@ The index excludes, with explicit reasons:
 - the main manuscript source itself when it is a primary submission asset rather than ancillary
 - historical Paper 1 internal audits and freeze-gap notes that are no longer needed as companion reader material
 - public software release-candidate packet artifacts, because those belong to software-release packaging rather than Paper 1 companion scope
+- operational pilot starter/opening packets that do not add manuscript-facing claim-boundary value once the retained pilot-policy surfaces are present
 - legacy rc1 manifests
 - full Paper 2 result bundles or benchmark outputs, because Paper 1 only needs the governance/packaging contract surface
 

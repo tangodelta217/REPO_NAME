@@ -2,110 +2,86 @@
 
 ## Purpose
 
-Record the final manuscript-surface change posture for the submission-freeze passes tied to `P1` points 1 through 4.
+Record the final manuscript-surface and package-surface change posture for the `P1` closeout passes tied to points 1 through 5.
 
 This changelog is editorial only.
-It does not reopen science, bibliography content, figures, or proof claims.
+It does not reopen science, bibliography content, equations, or proof claims.
 
 ## Evidence Established
 
 - The active manuscript source now contains the status line:
-  - `final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly`
+  - `final human review completed; bibliography hardened; proof-status and repo-facing-language decisions frozen; submission package, arXiv source bundle, and ancillary selection frozen; not yet for external submission pending final human declaration and portal-entry confirmation`
 - The current source line is aligned with:
   - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
-  - `data/contracts/archive_readiness_status_v1.json`
-  - `data/contracts/public_release_candidate_status_v1.json`
-- The proof-status surfaces now agree on the final editorial reading:
-  - Proposition 1: `proved`
-  - Proposition 2: `proved`
-  - Proposition 3: `proof sketch`
-  - Proposition 4: `proved`
-  - Proposition 5: `proof sketch`
-  - Proposition 6: `operational conjecture`
-- The repo still preserves later editorial blockers after points 1 to 4, but they are documented as out of scope rather than left as in-scope unresolved point blockers.
-- The main text no longer depends on JSON names, test files, repository paths, or context-of-use codes in order to communicate the scientific contribution and non-claim boundary.
+  - `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+- The target-neutral submission bundle, arXiv source bundle, and ancillary companion pack are now separate frozen surfaces rather than one mixed editorial directory.
+- The package still does not claim DOI assignment, license freeze, canonical public repository URL freeze, or public software release completion.
 
 ## Working Hypothesis
 
-- No scientific manuscript rewrite is needed to close the point3 proof-status editorial decision.
-- The main remaining risk is overclaim in submission-facing packaging, not drift in the scientific prose itself.
-- Repository-specific audit detail should remain bounded to appendix and ancillary surfaces rather than re-expanding into the narrative main text.
+- No scientific manuscript rewrite is needed after point5.
+- The remaining risk is human submission metadata and declaration closure, not manuscript or package drift.
 
 ## Design Decision
 
-- Update only the editorial status line in `papers/paper1/p1_v2/P1_v2_main.tex`.
-- Record point1 as closed while keeping later editorial assembly explicitly out of scope.
-- Put all remaining work into freeze/checklist/status artifacts rather than into scientific prose.
-- Freeze the proof-status hierarchy explicitly rather than promoting proof sketches or conjectures.
-- Keep the main text paper-facing, keep Appendix B and Appendix C as bounded audit bridges, and delegate full repository specificity to governed companion materials.
+- Freeze `P1_v2` as the active manuscript surface.
+- Freeze `papers/paper1/submission_bundle/` as the target-neutral editorial package.
+- Freeze `release/p1_v2_arxiv/` as the clean source-compilation package.
+- Freeze `release/p1_ancillary_pack/` as the bounded governed companion pack.
+- Keep `external_submission_ready = false` until the remaining human-gated fields are confirmed.
 
 ## Speculation
 
-- A later human-approved prompt may decide to change the manuscript status line after the remaining editorial blockers are closed.
-- Any such change should be treated as a new editorial event, not silently folded into this pass.
+- A later human-approved prompt may promote the package to a portal-ready external submission state without changing the scientific manuscript.
+- Any such promotion should be treated as a separate event from the point5 package freeze.
 
 ## Changes Applied In This Pass
 
-### Point 1 Closeout Actions
+### Package Audit And Assembly
+
+- Added `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`.
+- Added `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`.
+- Rebuilt `papers/paper1/submission_bundle/` as a curated package with:
+  - the compiled `P1_v2_main.pdf`
+  - portal-facing editorial inputs
+  - audit/status surfaces
+  - the frozen arXiv and ancillary manifests
+
+### Portal-Facing Surfaces
+
+- Rewrote `P1_PORTAL_UPLOAD_MAP.md` so it reflects the active `P1_v2` package rather than earlier planning surfaces.
+- Rewrote `P1_FINAL_FILE_NAMING_PLAN.md` to freeze current package names and to avoid inventing nonexistent figure/table uploads.
+- Rewrote `P1_UPLOAD_ORDER_CHECKLIST.md` so it reflects the actual main submission, arXiv bundle, and ancillary split.
+- Updated `papers/paper1/manuscript/P1_TITLE_PAGE.md` counts so they match the active `P1_v2` package rather than historical figure-planning notes.
+
+### Manuscript Synchronization
 
 - Updated the live manuscript status line in `papers/paper1/p1_v2/P1_v2_main.tex`.
-- Converted the point1 checklist from `human review still open` to `human review completed`.
-- Normalized the freeze record to explicit `candidate_frozen` semantics.
-- Normalized the machine-readable status contract to explicit `human_review_completed = true`.
-- Reclassified bibliography hardening, figure/table export, submission assembly, and archive/public-release items as out of scope after point1 closeout.
-- Aligned the submission preflight logic and checklist statuses with the point1-vs-point2 boundary.
+- Updated `papers/paper1/submission/P1_STATUS_LINE_OPTIONS_v1.md` so the active recommendation matches point5 closure.
 
-### Point 3 Closeout Actions
+### Ancillary And Source Cleanup
 
-- Added `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` as the canonical proposition-by-proposition editorial decision surface.
-- Added an explicit point3 editorial freeze sentence to `papers/paper1/p1_v2/sections/10_appendix_proofs.tex`.
-- Synchronized `papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex` and `docs/research/P1_PROOF_APPENDIX_v1.md` to preserve the same non-inflated proof-status labels.
-- Normalized the status contract and readiness/checklist surfaces to mark the proof appendix as editorially frozen and the proof-status decision as closed.
-
-### Point 4 Closeout Actions
-
-- Added `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md` as the explicit classification surface for repository-facing manuscript language.
-- Added `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md` as the frozen editorial decision for what stays in main text, appendix, and ancillary materials.
-- Rewrote the main narrative so archive/public-release posture, clinical/deployment boundaries, and companion-material scope are expressed in manuscript-facing scientific language rather than repository inventory language.
-- Kept Appendix B as a short artifact/availability annex with bounded audit labels and rewrote Appendix C as a compact claim-to-audit summary without raw test-file or repository-path inventories.
-- Updated the machine-readable submission-status contract and readiness checklist so point 4 is explicitly tracked as closed without changing the submission-freeze or public-release boundary.
-
-### New Freeze / Submission-Support Artifacts
-
-- Added `papers/paper1/submission/P1_FINAL_HUMAN_REVIEW_CHECKLIST_v1.md`
-- Added `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
-- Added `papers/paper1/submission/P1_SUBMISSION_FREEZE_RECORD_v1.md`
-- Added `papers/paper1/submission/P1_STATUS_LINE_OPTIONS_v1.md`
-- Added `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md`
-- Added `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md`
-- Added `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md`
-- Added `data/contracts/p1_manuscript_submission_status_v1.json`
-- Added `docs/implementation/P1_POINT1_CLOSEOUT_PLAN.md`
+- Tightened the ancillary selection by excluding operational pilot starter/opening packets that were broader than the bounded Paper 1 companion purpose.
+- Updated `scripts/build_p1_ancillary_pack.py` to rebuild from a clean directory and avoid stale-file carryover.
+- Rebuilt the ancillary pack and arXiv source package so both manifests match the active manuscript/package state.
 
 ## Explicit Non-Changes
 
 - No equations changed.
-- No truth-status promotion was applied.
-- No bibliography entries were added, removed, reformatted, or hardened in this point3 pass.
-- No figures were edited or exported.
-- No proposition was promoted above its previously justified formal level.
-- No claim of DOI, canonical public URL, software-license freeze, archive completion, validated software, clinical readiness, or external submission readiness was introduced.
-- No repository-path, JSON-name, or test-file detail was allowed to remain in the main narrative unless it served a bounded audit function.
+- No proofs changed.
+- No bibliography content changed.
+- No new standalone figure assets were invented.
+- No DOI, canonical public repository URL, software-license freeze, archive completion, validated software, clinical readiness, or external submission readiness claim was introduced.
 
-## Out-of-Scope Blockers Preserved
+## Residual External Blockers Preserved
 
-- final editorial submission assembly
-- final exported figure/table assets
-- final submission-facing declaration values
-- final portal upload package
-- archive/public-release closure
-
-## Status-Line Recommendation
-
-- `keep_current_source_line = true`
-- Recommended live wording for the current repo state:
-  - `final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly`
+- final corresponding-author signature
+- final funding and COI wording
+- final AI-use route selection
+- final data/code availability route selection
+- portal-entry confirmation of submission-side fields
 
 ## Result
 
-This pass leaves points 1, 2, 3, and 4 closed for the manuscript and freeze packet without changing the scientific claim boundary.
+This pass closes point5 honestly: the final submission package, ancillary selection, and source bundle are frozen and synchronized, while `external_submission_ready` remains false pending the remaining human-gated submission actions.

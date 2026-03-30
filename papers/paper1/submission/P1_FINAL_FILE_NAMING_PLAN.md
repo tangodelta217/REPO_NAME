@@ -1,92 +1,72 @@
 # P1 Final File Naming Plan
 
-## Scope
+## Purpose
 
-Internal naming convention proposal for the final `Paper 1` upload package under the current `Vision Research` target.
+Freeze the final repo-side naming plan for the point5 submission package.
 
-This file proposes filename stems only.
-It does not confirm that the final assets already exist.
+This plan distinguishes:
 
-## Naming rules
+- target-neutral submission assets
+- arXiv source assets
+- ancillary companion assets
 
-- Keep `P1` as the paper prefix in all filenames.
-- Keep the paper title out of the filename body except where a short descriptive slug is useful.
-- Use zero-padded numbering for figures and tables.
-- Keep one naming family per asset class.
-- Use the extension required by the final export workflow or portal.
+## Evidence Established
 
-## Extension placeholders
+- The active compiled manuscript asset is `P1_v2_main.pdf`.
+- The active source asset for source-package purposes is `P1_v2_main.tex`.
+- No standalone figure or table upload files are frozen in the current `P1_v2` package.
 
-Use one of these placeholder patterns until the actual export format is confirmed:
+## Design Decision
 
-- `<manuscript-ext>`
-- `<text-ext>`
-- `<figure-ext>`
-- `<table-ext>`
-- `<supp-ext>`
+- Keep the repo-frozen filenames as the canonical local names.
+- Allow portal-side renaming only as a thin presentation layer.
+- Do not invent standalone figure/table filenames for assets that are not part of the current package.
 
-Examples:
+## Frozen Local Names
 
-- `docx`, `pdf`, `tex` only if that export is actually chosen
-- do not hard-code an extension in this plan before the export workflow is confirmed
+### Main submission package
 
-## Proposed filename stems
+- `P1_v2_main.pdf`
+- `P1_TITLE_PAGE.md`
+- `P1_ABSTRACT.md`
+- `P1_COVER_LETTER.md`
+- `P1_DISCLOSURES.md`
+- `P1_DATA_CODE_AVAILABILITY_DRAFT.md`
+- `P1_PORTAL_UPLOAD_MAP.md`
+- `P1_UPLOAD_ORDER_CHECKLIST.md`
 
-### Main manuscript
+### arXiv-facing source package
 
-- `P1_VR_Main_Manuscript.<manuscript-ext>`
+- `P1_v2_main.tex`
+- `p1_v2_arxiv_manifest.json`
 
-### Title page
+### ancillary companion pack
 
-- `P1_VR_Title_Page.<text-ext>`
+- `p1_ancillary_manifest.json`
 
-### Cover letter
+## Optional Portal-Side Presentation Names
 
-- `P1_VR_Cover_Letter.<text-ext>`
+Use only if a journal portal prefers presentation-oriented filenames:
 
-### Abstract if exported separately
+- `P1_VR_Main_Manuscript.pdf`
+- `P1_VR_Title_Page.md`
+- `P1_VR_Abstract.md`
+- `P1_VR_Cover_Letter.md`
+- `P1_VR_Declarations.md`
+- `P1_VR_Data_Code_Availability.md`
 
-- `P1_VR_Abstract.<text-ext>`
+These presentation names are optional.
+They do not replace the frozen repo-local names.
 
-Only use a separate abstract file if the portal or workflow actually requires one.
+## Explicit Non-Names
 
-### Figures
+Do not create or freeze names for:
 
-- `P1_Fig01_Clinical_Problem_And_Scope.<figure-ext>`
-- `P1_Fig02_Canonical_State_Space_Backbone.<figure-ext>`
-- `P1_Fig03_Observation_And_Control_Semantics.<figure-ext>`
-- `P1_Fig04_Inference_And_Counterfactual_Boundary.<figure-ext>`
+- standalone figure uploads
+- standalone table uploads
+- supplementary files not explicitly selected
+- DOI/archive artifacts not yet frozen
 
-### Tables
+## Speculation
 
-- `P1_Table01_Canonical_State_Outputs_Controls.<table-ext>`
-- `P1_Table02_Frozen_Operating_Point.<table-ext>`
-- `P1_Table03_Claims_Boundary_Truth_Hierarchy.<table-ext>`
-- `P1_Table04_Limitations_And_Falsifiers.<table-ext>`
-
-### Supplementary only if later committed
-
-- `P1_Supp01_<short_slug>.<supp-ext>`
-- `P1_Supp02_<short_slug>.<supp-ext>`
-
-Do not create supplementary filenames unless actual supplementary assets are committed.
-
-## Current status by asset class
-
-- manuscript upload asset: `not yet assembled`
-- title-page upload asset: `not yet assembled as a final upload file`
-- cover-letter upload asset: `not yet assembled as a final upload file`
-- figure assets: `not yet exported`
-- table assets: `not yet exported`
-- supplementary assets: `not committed`
-
-## Manual check at submission portal
-
-- If the portal enforces a filename pattern not documented locally, treat that as a manual portal check.
-- If the portal rejects punctuation or uppercase letters, adapt the stems conservatively at upload time without changing the underlying asset mapping.
-- Do not rename files in a way that changes figure or table numbering.
-
-## Boundary reminder
-
-Filename choices must remain neutral.
-Do not encode validation, clinical, causal, or efficacy language into final filenames.
+- If a concrete portal rejects `.md` helper filenames, the human upload step may convert or paste those editorial inputs without changing the frozen package mapping.

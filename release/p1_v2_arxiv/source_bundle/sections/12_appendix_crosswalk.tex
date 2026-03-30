@@ -1,7 +1,7 @@
 \section{Claim-Artifact Crosswalk Summary}
 \label{app:crosswalk}
 
-This appendix gives a compact crosswalk summary for readers who need the mapping between core claims, runtime enforcement, and supporting artifacts without consulting the full ancillary pack. The complete version remains \texttt{docs/research/P1_CLAIM_ARTIFACT_TEST_CROSSWALK_v1.md} and \texttt{data/contracts/p1_claim_crosswalk_v1.json}.
+This appendix gives a compact crosswalk summary for readers who need the mapping between core claims, governed companion surfaces, and audit routes without consulting the full ancillary pack. The complete claim-to-artifact-to-check mapping remains in the governed companion materials.
 
 \subsection*{Compact summary}
 
@@ -10,26 +10,26 @@ This appendix gives a compact crosswalk summary for readers who need the mapping
 \scriptsize
 \begin{tabularx}{\textwidth}{P{0.26\textwidth} P{0.17\textwidth} P{0.25\textwidth} P{0.22\textwidth}}
 \toprule
-\textbf{Claim or boundary} & \textbf{Truth status} & \textbf{Primary repo anchors} & \textbf{Primary enforcement/tests} \\
+\textbf{Claim or boundary} & \textbf{Truth status} & \textbf{Primary governed surface} & \textbf{Audit route} \\
 \midrule
-AL primary / SER secondary & established evidence & \texttt{COUNTERFACTUAL_OUTPUT_POLICY_v1}, reporting contract, minimal model & \texttt{tests/test_counterfactual_outputs.py}, \texttt{tests/test_minimal_model.py} \\
+AL primary / SER secondary & established evidence & model definition, output specification, and governed crosswalk surfaces & main text plus governed companion checks \\
 \addlinespace
-Ortho-k direct optical/corneal channel & established evidence & minimal model, output contract, symbol surfaces & \texttt{tests/test_minimal_model.py}, \texttt{tests/test_counterfactual_outputs.py} \\
+Ortho-k direct optical/corneal channel & established evidence & state-space and output decomposition surfaces & main text plus governed companion checks \\
 \addlinespace
-Deterministic three-state system & design decision & canonical runtime and manuscript backbone & \texttt{tests/test_minimal_model.py}, \texttt{tests/test_p1_v2_backbone_sections.py} \\
+Deterministic three-state system & design decision & canonical formulation and proof appendix & main text plus companion crosswalk \\
 \addlinespace
-Provenance-aware observation & design decision & observation operator, QC rules, device/pilot policy & \texttt{tests/test_provenance_aware_observation.py}, \texttt{tests/test_observation_operator.py} \\
+Provenance-aware observation & design decision & observation semantics and site/device governance & main text plus governed observational checks \\
 \addlinespace
-Set-valued inference and abstention & design decision & set-valued inference notes, abstention and robust ranking surfaces & \texttt{tests/test_set_valued_inference.py}, \texttt{tests/test_counterfactual_outputs.py}, \texttt{tests/test_robust_ranking.py} \\
+Set-valued inference and abstention & design decision & inferential boundary, proof appendix, and companion audit surfaces & main text plus governed inferential checks \\
 \addlinespace
-Multimodal restriction, not dynamics & design decision & multimodal restriction, translator gate, raw translators, evaluation protocol & \texttt{tests/test_multimodal_restriction.py}, \texttt{tests/test_multimodal_raw_translators.py}, \texttt{tests/test_multimodal_translator_eval.py} \\
+Multimodal restriction, not dynamics & design decision & multimodal boundary and translator-governance surfaces & main text plus governed boundary checks \\
 \addlinespace
-Clinical readiness / causal ranking / therapeutic superiority / universal transportability & blocked or outside claim surface & release posture, context-of-use registry, credibility pack, public RC and archive-readiness contracts & \texttt{tests/test_release_posture_status.py}, \texttt{tests/test_public_release_candidate_packet.py}, \texttt{tests/test_archive_readiness.py} \\
+Clinical readiness / causal ranking / therapeutic superiority / universal transportability & blocked or outside claim surface & availability posture, context-of-use boundary, and credibility evidence surfaces & Appendix~\ref{app:artifacts} plus governed non-claim checks \\
 \bottomrule
 \end{tabularx}
-\caption{Compact claim-artifact-test crosswalk for \texttt{P1_v2}. The full machine-readable crosswalk remains external to the main manuscript.}
+\caption{Compact claim-to-audit crosswalk for this manuscript. The full governed crosswalk remains external to the main manuscript.}
 \end{table}
 
 \subsection*{Use note}
 
-This is intentionally a short appendix version. The extended crosswalk, including residual risks and manuscript language to keep or avoid, remains in the ancillary pack and governed docs rather than being duplicated verbatim here.
+This is intentionally a short appendix version. The extended crosswalk, including repository-specific anchors, executable checks, residual risks, and manuscript language to keep or avoid, remains in the ancillary pack and governed companion materials rather than being duplicated verbatim here.

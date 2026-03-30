@@ -1,101 +1,60 @@
 # P1 Upload Order Checklist
 
-## Scope
+## Purpose
 
-Operational upload-order checklist for `Paper 1` under the current `Vision Research` target.
+Operational checklist for moving the frozen `P1` package into an external portal without confusing that step with archive or public-release completion.
 
-This checklist is for internal use before portal upload.
-It is not confirmation that upload is already complete.
+## Evidence Established
+
+- The frozen manuscript asset is `papers/paper1/p1_v2/P1_v2_main.pdf`.
+- The target-neutral editorial bundle is `papers/paper1/submission_bundle/`.
+- The clean source bundle is `release/p1_v2_arxiv/`.
+- The ancillary companion pack is `release/p1_ancillary_pack/`.
 
 ## Sequence
 
-### 1. Freeze the source package
+### 1. Confirm the frozen package
 
-- [ ] Confirm that the active source files are the current `papers/paper1/` artifacts, not stale local copies.
-- [ ] Confirm that the current target remains `Vision Research`.
-- [ ] Confirm that the manuscript is still being packaged as a `theoretical / computational paper with a falsifiable mathematical contribution`.
+- [ ] Use `papers/paper1/submission_bundle/` as the target-neutral editorial package.
+- [ ] Use `release/p1_v2_arxiv/` only for source-package delivery.
+- [ ] Use `release/p1_ancillary_pack/` only if ancillary upload is explicitly allowed or requested.
 
-### 2. Confirm the manuscript-facing text package
+### 2. Confirm the manuscript asset
 
-- [ ] Main manuscript source is [P1_MASTER.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_MASTER.md).
-- [ ] Title page source is [P1_TITLE_PAGE.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_TITLE_PAGE.md).
-- [ ] Abstract source is [P1_ABSTRACT.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_ABSTRACT.md).
-- [ ] Cover letter source is [P1_COVER_LETTER.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_COVER_LETTER.md).
-- [ ] Technical supplement source is [P1_TECHNICAL_SUPPLEMENT.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_TECHNICAL_SUPPLEMENT.md) if the supplementary route is used.
+- [ ] Main manuscript upload asset is `papers/paper1/p1_v2/P1_v2_main.pdf`.
+- [ ] Appendix material remains embedded in the main manuscript asset.
+- [ ] No separate figure or table upload assets are being inferred from historical planning docs.
 
-### 3. Run the final source-content checks
+### 3. Confirm human-gated editorial fields
 
-- [ ] Abstract length is still `<=250` words in local source.
-- [ ] Title, abstract, and cover letter still align on `theoretical / computational paper with a falsifiable mathematical contribution`.
-- [ ] No wording has drifted toward `validation study`, `clinical tool`, `decision support`, or `causal effect`.
-- [ ] Intended use / non-use remains visible.
+- [ ] Corresponding-author signature is finalized.
+- [ ] Funding wording is finalized.
+- [ ] COI wording is finalized.
+- [ ] AI-use route is finalized.
+- [ ] Data/code availability route is finalized.
+- [ ] Any portal-only metadata field is confirmed manually rather than guessed.
 
-### 4. Run the author and declaration checks
+### 4. Confirm portal-side upload choices
 
-- [ ] Author list is consistent across title page and portal metadata.
-- [ ] Affiliations are consistent across title page and portal metadata.
-- [ ] Corresponding-author name, email, and address are consistent across title page, cover letter, and portal metadata.
-- [ ] Funding wording is consistent across title page, disclosures, and portal metadata.
-- [ ] COI wording is consistent across title page, disclosures, and portal metadata.
-- [ ] Acknowledgements are either present consistently or intentionally omitted consistently.
+- [ ] Decide whether title page metadata is pasted directly or uploaded separately.
+- [ ] Decide whether the cover letter is uploaded separately.
+- [ ] Decide whether ancillary material is uploaded, linked, or omitted for this venue.
+- [ ] Do not upload the arXiv source bundle where the portal expects only a manuscript PDF.
 
-### 5. Run the availability and AI checks
+### 5. Final honesty checks
 
-- [ ] Data availability wording is finalized and consistent across disclosures and any portal field.
-- [ ] Code availability wording is finalized and consistent across disclosures and any portal field.
-- [ ] Repository URL, release tag, and access posture are consistent everywhere they appear.
-- [ ] AI disclosure route is finalized as either `use` or `no use`.
-- [ ] AI disclosure wording is consistent with `papers/common/AI_USE_DISCLOSURE.md`.
-- [ ] If AI tools were used, the declaration is placed where the current journal note requires it.
+- [ ] Do not claim DOI assignment.
+- [ ] Do not claim public archive completion.
+- [ ] Do not claim frozen software license if none is frozen.
+- [ ] Do not claim a canonical public repository URL if none is frozen.
+- [ ] Do not reframe the paper as validation, clinical decision support, or causal treatment evidence.
 
-### 6. Run the file-assembly checks
+## Stop Conditions
 
-- [ ] Final manuscript upload file exists.
-- [ ] Final title-page file exists if the portal requires separate upload.
-- [ ] Final cover-letter file exists if the portal requires separate upload.
-- [ ] Final figure files exist for all selected main-text figures.
-- [ ] Final table files exist for all selected main-text tables.
-- [ ] Captions remain manuscript-safe after layout and export.
-- [ ] File names match the current naming plan.
+Stop and do not mark external submission ready if any of the following still holds:
 
-### 7. Run the figure/table presence checks
-
-- [ ] `Fig 1` through `Fig 4` are present if the current main-text set is unchanged.
-- [ ] `Table 1` through `Table 4` are present if the current main-text set is unchanged.
-- [ ] No figure or table has been added beyond the current assembly plan without explicit editorial review.
-- [ ] No conceptual figure has been visually reframed as empirical evidence.
-
-### 8. Run the supplementary decision check
-
-- [ ] Supplementary upload is either explicitly `no` or explicitly defined with actual files.
-- [ ] No supplementary placeholder is being used as a promise of a file that does not exist.
-- [ ] If the supplementary route is `yes`, the current source is [P1_TECHNICAL_SUPPLEMENT.md](/home/tangodelta/Escritorio/Myopia%20Digital%20Twin/papers/paper1/manuscript/P1_TECHNICAL_SUPPLEMENT.md).
-- [ ] If supplementary files are used, they are named consistently with the final naming plan.
-
-### 9. Final portal checks
-
-- [ ] Portal article type is confirmed as `Research article`.
-- [ ] Any field not documented locally is handled as `manual check at submission portal`.
-- [ ] No undocumented portal field has been guessed from nearby text.
-- [ ] Final upload package still matches the non-validation and non-causal boundary of `Paper 1`.
-
-## Current known manual checks
-
-- author metadata consistency
-- cover-letter signer identity
-- funding and COI closure
-- repository URL / release tag / access posture
-- AI-use yes/no finalization
-- final figure/table export presence
-- supplementary yes/no finalization
-
-## Stop conditions
-
-Do not treat `P1` as upload-ready if any of the following is still true:
-
-- author metadata is unresolved;
-- funding or COI wording is unresolved;
-- availability wording is unresolved;
-- AI-use route is unresolved;
-- final figure/table assets do not exist;
-- the package has drifted toward validation-study or clinical-tool framing.
+- the corresponding-author signature is pending
+- funding or COI wording is unresolved
+- AI-use route is unresolved
+- availability route is unresolved
+- the portal requests a field that is not yet human-confirmed

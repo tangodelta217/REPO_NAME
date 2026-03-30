@@ -1,11 +1,11 @@
 {
   "contract_version": "p1-ancillary-manifest-v1",
-  "built_at": "2026-03-29T15:37:04Z",
+  "built_at": "2026-03-30T11:49:16Z",
   "paper_id": "P1",
   "pack_purpose": "arxiv_ready_companion_or_ancillary_bundle",
   "source_index_path": "data/contracts/p1_artifact_index_v1.json",
-  "included_artifact_count": 29,
-  "excluded_artifact_count": 7,
+  "included_artifact_count": 27,
+  "excluded_artifact_count": 9,
   "copied_artifacts": [
     {
       "artifact_id": "P1_THEORY_BACKBONE",
@@ -128,18 +128,6 @@
       "copied_to": "contents/docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md"
     },
     {
-      "artifact_id": "PILOT_SITE_STARTER_PACKET",
-      "category": "pilot_policy",
-      "source_path": "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
-      "copied_to": "contents/docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md"
-    },
-    {
-      "artifact_id": "PILOT_SITE_OPENING_CHECKLIST",
-      "category": "pilot_policy",
-      "source_path": "docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md",
-      "copied_to": "contents/docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md"
-    },
-    {
       "artifact_id": "CANONICAL_PILOT_FREEZE_POLICY",
       "category": "pilot_policy",
       "source_path": "docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md",
@@ -224,6 +212,18 @@
       "category": "paper2_results",
       "path": "artifacts/paper2/*",
       "exclusion_reason": "Paper 1 needs Paper 2 governance contracts, not full synthetic benchmark outputs."
+    },
+    {
+      "artifact_id": "PILOT_SITE_STARTER_PACKET",
+      "category": "pilot_policy_operational_detail",
+      "path": "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
+      "exclusion_reason": "Operational pilot intake detail is broader than the frozen Paper 1 companion scope and is not needed once device qualification and freeze policy remain included."
+    },
+    {
+      "artifact_id": "PILOT_SITE_OPENING_CHECKLIST",
+      "category": "pilot_policy_operational_detail",
+      "path": "docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md",
+      "exclusion_reason": "Operational site-opening detail is kept repo-local because the bounded Paper 1 ancillary pack only needs the measurement/device and freeze-policy surfaces."
     }
   ],
   "blocked_claims": [

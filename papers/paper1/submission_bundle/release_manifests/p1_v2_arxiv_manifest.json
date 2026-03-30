@@ -1,0 +1,93 @@
+{
+  "contract_version": "p1-arxiv-package-v1",
+  "built_at": "2026-03-30T11:49:17Z",
+  "package_root": "release/p1_v2_arxiv",
+  "source_bundle": "source_bundle",
+  "main_tex": "source_bundle/P1_v2_main.tex",
+  "ancillary_root": "source_bundle/anc",
+  "compile_report": {
+    "compiler": "pdflatex",
+    "compile_pass_count": 2,
+    "runs": [
+      {
+        "command": [
+          "pdflatex",
+          "-interaction=nonstopmode",
+          "-halt-on-error",
+          "P1_v2_main.tex"
+        ],
+        "returncode": 0,
+        "stdout_tail": "pub\nlic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am\nsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts\n/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm\ni8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>\n</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/s\nhare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex\nlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/t\nexmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-di\nst/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fon\nts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/typ\ne1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-s\nuper/sfrm1095.pfb>\nOutput written on P1_v2_main.pdf (19 pages, 269394 bytes).\nTranscript written on P1_v2_main.log.\n",
+        "stderr_tail": ""
+      },
+      {
+        "command": [
+          "pdflatex",
+          "-interaction=nonstopmode",
+          "-halt-on-error",
+          "P1_v2_main.tex"
+        ],
+        "returncode": 0,
+        "stdout_tail": "pub\nlic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am\nsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts\n/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm\ni8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>\n</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/s\nhare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex\nlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/t\nexmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-di\nst/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fon\nts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/typ\ne1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-s\nuper/sfrm1095.pfb>\nOutput written on P1_v2_main.pdf (19 pages, 270117 bytes).\nTranscript written on P1_v2_main.log.\n",
+        "stderr_tail": ""
+      }
+    ],
+    "status": "success"
+  },
+  "source_inventory": [
+    "P1_v2_main.tex",
+    "sections/01_abstract.tex",
+    "sections/02_introduction_scope.tex",
+    "sections/03_canonical_state_space.tex",
+    "sections/04_observation_treatment_semantics.tex",
+    "sections/05_inferential_boundary.tex",
+    "sections/06_scenarios_multimodal_boundary.tex",
+    "sections/07_falsifiability_limitations.tex",
+    "sections/08_discussion.tex",
+    "sections/09_software_companion.tex",
+    "sections/10_appendix_proofs.tex",
+    "sections/11_appendix_artifacts.tex",
+    "sections/12_appendix_crosswalk.tex",
+    "sections/13_references.tex"
+  ],
+  "ancillary_inventory": [
+    "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+    "docs/research/P1_PROOF_APPENDIX_v1.md",
+    "papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex",
+    "spec/INFERENCE_SPEC_v2.md",
+    "spec/MATH_MODEL_v2.md",
+    "spec/POPULATION_LAYER_v1.md"
+  ],
+  "ancillary_reference_tokens": [
+    "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+    "docs/research/P1_PROOF_APPENDIX_v1.md",
+    "papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex",
+    "spec/INFERENCE_SPEC_v2.md",
+    "spec/MATH_MODEL_v2.md",
+    "spec/POPULATION_LAYER_v1.md"
+  ],
+  "resolved_ancillary_reference_paths": [
+    "anc/docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+    "anc/docs/research/P1_PROOF_APPENDIX_v1.md",
+    "anc/papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex",
+    "anc/spec/INFERENCE_SPEC_v2.md",
+    "anc/spec/MATH_MODEL_v2.md",
+    "anc/spec/POPULATION_LAYER_v1.md"
+  ],
+  "cleaned_build_artifacts": [
+    "P1_v2_main.aux",
+    "P1_v2_main.log",
+    "P1_v2_main.out",
+    "P1_v2_main.pdf"
+  ],
+  "forbidden_patterns_checked": [
+    "*.aux",
+    "*.log",
+    "*.out",
+    "*.pdf",
+    "*.pyc",
+    "*.synctex.gz",
+    "__pycache__"
+  ],
+  "package_status": "arxiv_ready_source_with_ancillary"
+}

@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point4_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point5_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -29,6 +29,11 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point4_
     assert payload["proof_residual_blockers"] == []
     assert payload["repo_facing_language_editorially_cleaned"] is True
     assert payload["point4_ready"] is True
+    assert payload["final_editorial_submission_assembly_completed"] is True
+    assert payload["submission_package_frozen"] is True
+    assert payload["arxiv_source_bundle_clean"] is True
+    assert payload["ancillary_selection_frozen"] is True
+    assert payload["point5_ready"] is True
     assert payload["main_text_repo_facing_residuals"] == [
         "Myopia Digital Twin",
         "version 0.1.0",
@@ -42,8 +47,12 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point4_
     assert payload["public_release_boundary_snapshot"]["public_release_candidate_status"] == (
         "release_candidate_blocked"
     )
-
-    assert payload["open_blockers"] == ["final_editorial_submission_assembly_pending"]
+    assert payload["open_blockers"] == [
+        "final_corresponding_author_signature_pending",
+        "final_disclosure_values_pending",
+        "final_data_code_availability_route_pending",
+        "portal_entry_confirmation_pending",
+    ]
 
 
 def test_p1_submission_status_contract_stays_aligned_with_current_source_and_artifacts() -> None:
@@ -70,3 +79,30 @@ def test_p1_point1_preflight_passes_for_current_freeze_scope() -> None:
 
     assert completed.returncode == 0, completed.stderr or completed.stdout
     assert "Result: PASS for P1" in completed.stdout
+
+
+def test_p1_submission_bundle_builder_emits_curated_package() -> None:
+    completed = subprocess.run(
+        [sys.executable, "papers/common/tools/build_submission_bundle.py", "p1"],
+        cwd=REPO_ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert completed.returncode == 0, completed.stderr or completed.stdout
+    manifest_text = (REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "MANIFEST.md").read_text(
+        encoding="utf-8"
+    )
+    file_list_text = (
+        REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "FILE_LIST.txt"
+    ).read_text(encoding="utf-8")
+
+    assert "main_submission/P1_v2_main.pdf" in manifest_text
+    assert "editorial_inputs/P1_PORTAL_UPLOAD_MAP.md" in manifest_text
+    assert "audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md" in manifest_text
+    assert "release_manifests/p1_v2_arxiv_manifest.json" in manifest_text
+    assert "release_manifests/p1_ancillary_manifest.json" in manifest_text
+    assert "main_submission/P1_v2_main.pdf <- papers/paper1/p1_v2/P1_v2_main.pdf" in file_list_text
+    assert not (REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "P1_MASTER.md").exists()
+    assert not (REPO_ROOT / "papers" / "paper1" / "submission_bundle" / "common").exists()

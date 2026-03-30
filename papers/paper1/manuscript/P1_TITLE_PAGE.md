@@ -47,10 +47,10 @@
 
 - Abstract word count: `182`
 - Main text word count: `3455`
-- Figures: `4 planned main-text figures`
-- Tables: `4 planned main-text tables`
-- Supplementary items: `1 technical supplement draft committed locally; external upload route still pending human decision`
-- References: `23 drafting-spine references in P1_MASTER.md`
+- Figures: `0 standalone figure uploads in the active P1_v2 package`
+- Tables: `3 main-text tables plus 2 appendix tables in the active P1_v2 package`
+- Supplementary items: `no supplementary upload is frozen in the point5 package; ancillary remains a separate governed companion route`
+- References: `compiled P1_v2 reference list frozen in the live manuscript source`
 
 ## Statements to complete later
 
@@ -66,4 +66,4 @@
 - Keep the journal-facing title and declarations aligned with `Vision Research`.
 - Do not label the paper as a validation study, clinical trial report, or causal inference study.
 - Repo-local highlights now exist in `papers/paper1/manuscript/P1_HIGHLIGHTS.md`.
-- The technical supplement is now cited from the main manuscript.
+- The point5 package is anchored to the active `P1_v2` manuscript rather than to earlier figure-planning or supplement-planning surfaces.

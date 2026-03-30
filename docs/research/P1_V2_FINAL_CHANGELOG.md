@@ -2,122 +2,90 @@
 
 ## Purpose
 
-This document freezes the final editorial and consistency work applied to `P1_v2`
-through point4 repo-facing language cleanup.
+This document freezes the final editorial and packaging work applied to `P1_v2`
+through point5 final submission-package assembly.
 
 It is not a scientific changelog for the model.
-It records manuscript-surface closure only.
+It records manuscript-surface and package-surface closure only.
 
 ## Scope of This Pass
 
-- tone and clarity cleanup only;
-- no reopening of equations, priors, inference policy, or claim surface;
-- no new validation, archive, DOI, license, or clinical-readiness facts;
-- no new sections beyond manuscript-supporting checklist/changelog material;
-- no new external references unless they are explicitly cited in the live manuscript source and independently verified.
+- tone and clarity cleanup only
+- no reopening of equations, priors, inference policy, or claim surface
+- no new validation, archive, DOI, license, or clinical-readiness facts
+- no new external references unless they are explicitly cited in the live manuscript source and independently verified
+- no conversion of submission packaging into public-release packaging
 
-## Final Editorial Adjustments
+## Final Editorial And Packaging Adjustments
 
-### Front Matter
+### Manuscript Status Surface
 
-- The title page manuscript-status line was tightened from a generic `working source`
-  label to:
-  - `final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly`
-- This keeps the manuscript honest while reflecting that point1 and point2 are now closed without promoting external submission readiness.
+- The live manuscript status line now states:
+  - `final human review completed; bibliography hardened; proof-status and repo-facing-language decisions frozen; submission package, arXiv source bundle, and ancillary selection frozen; not yet for external submission pending final human declaration and portal-entry confirmation`
+- This closes the repo-side package assembly without promoting `external_submission_ready`.
 
-### Bibliography Hardening
+### Submission Package Freeze
 
-- Added inline citations only where the live manuscript makes external literature claims that require support.
-- Replaced the placeholder references note with a formal `thebibliography` block in `papers/paper1/p1_v2/sections/13_references.tex`.
-- Created the canonical bibliographic source files:
-  - `papers/paper1/sources/P1_REFERENCES_MASTER.bib`
-  - `papers/paper1/sources/P1_REFERENCES_RESOLVED_v1.json`
-  - `papers/paper1/sources/P1_CITATION_CROSSWALK_v1.csv`
-  - `papers/paper1/sources/P1_BIB_HARDENING_AUDIT_v1.md`
-- Updated the source spine and style notes so they reflect the live manuscript rather than a hypothetical future bibliography pass.
+- Added `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`.
+- Added `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`.
+- Rebuilt `papers/paper1/submission_bundle/` as a curated target-neutral package centered on:
+  - `P1_v2_main.pdf`
+  - portal-facing editorial inputs
+  - audit/status surfaces
+  - frozen manifests for the arXiv bundle and ancillary pack
+- Removed the prior submission-bundle posture where historical planning docs dominated the package.
 
-### Proof Appendix
+### Portal-Facing Editorial Surfaces
 
-- The Proposition 4 feasible-set display was reformatted to avoid overflow in the
-  compiled PDF and to keep the set-valued inference statement legible.
-- Proposition 6 heading wording was simplified typographically while preserving the
-  same truth label:
-  - `operational conjecture`
+- Rewrote `P1_PORTAL_UPLOAD_MAP.md` so it now tracks the active `P1_v2` package rather than the older `P1_MASTER.md` manuscript path.
+- Rewrote `P1_FINAL_FILE_NAMING_PLAN.md` so it freezes actual current package names and explicitly avoids inventing standalone figure/table names.
+- Rewrote `P1_UPLOAD_ORDER_CHECKLIST.md` so it reflects the real package boundary:
+  - main manuscript PDF
+  - separate arXiv source bundle
+  - separate ancillary companion pack
 
-### Proof Status Editorial Freeze
+### Ancillary Pack Freeze
 
-- Added an explicit editorial-freeze sentence to Appendix A so the live manuscript now states that:
-  - Proposition 1, Proposition 2, and Proposition 4 remain `proved`;
-  - Proposition 3 and Proposition 5 remain `proof sketch`;
-  - Proposition 6 remains `operational conjecture`.
-- Added `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` as the governed closeout record for the proposition-by-proposition decision.
-- Preserved the asymmetry intentionally: point3 closes by freezing unequal proof levels honestly, not by promoting every proposition to theorem status.
+- Tightened `data/contracts/p1_artifact_index_v1.json` so the ancillary pack keeps bounded pilot-policy surfaces and excludes operational starter/opening packets.
+- Rebuilt `release/p1_ancillary_pack/` from a clean directory to prevent stale-file carryover.
+- Kept the ancillary pack research-only, non-clinical, and non-causal.
 
-### Repo-Facing Language Editorial Cleanup
+### arXiv Source Bundle Freeze
 
-- Rewrote the priority main-text sections so the scientific narrative no longer depends on repository paths, JSON filenames, status-contract names, or test inventories.
-- Recast companion, availability, and release wording into paper-facing prose:
-  - `archive-readiness posture remains incomplete`
-  - `public software release remains blocked`
-  - `clinical decision support remains blocked`
-- Preserved auditability by keeping Appendix B as a short availability annex with bounded audit labels while moving raw repository specificity out of the manuscript prose and into governed companion materials.
-- Rewrote Appendix C from a path-and-test inventory into a compact claim-to-audit summary.
-- Added explicit submission-support artifacts for this decision:
-  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md`
-  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md`
-
-### Crosswalk Appendix
-
-- The compact crosswalk table was reduced to a tighter presentation so the appendix
-  now compiles without the prior float-size warning.
-- No crosswalk semantics were changed.
-
-### Manuscript Consistency
-
-- Appendix references remain aligned:
-  - `Appendix~\ref{app:proofs}`
-  - `Appendix~\ref{app:artifacts}`
-  - `Appendix~\ref{app:crosswalk}`
-- Availability wording still matches:
-  - `public_release_candidate_status_v1.json`
-  - `archive_readiness_status_v1.json`
-- Multimodal wording still matches:
-  - `authorized_research_only`
-  - `research_only`
-  - `non_causal`
-  - no image parsing
-  - no sidecar-to-parameter inference
+- Rebuilt `release/p1_v2_arxiv/` from the live manuscript state after the point5 status-line synchronization.
+- Kept the source bundle clean of build artifacts and synchronized to the active manuscript text.
 
 ## What Did Not Change
 
-- deterministic three-state backbone;
-- provenance-aware observation semantics;
-- set-valued inference and abstention semantics;
-- orthokeratology direct optical/corneal channel reading;
-- multimodal as restriction, not dynamics;
-- blocked claims for clinical decision support, validated multimodal translation,
-  therapeutic superiority, causal ranking, and archive/public-release closure.
-- the honesty of the availability boundary, which still does not claim DOI, archive completion, canonical public repository URL freeze, or software-license closure.
+- deterministic three-state backbone
+- provenance-aware observation semantics
+- set-valued inference and abstention semantics
+- orthokeratology direct optical/corneal channel reading
+- multimodal as restriction, not dynamics
+- blocked claims for clinical decision support, validated multimodal translation, therapeutic superiority, causal ranking, and archive/public-release closure
+- the honesty of the availability boundary, which still does not claim DOI, archive completion, canonical public repository URL freeze, or software-license closure
 
-## Compile Result
+## Compile And Validation Result
 
 - local stack: `pdflatex`
 - compile route: two-pass local build from `papers/paper1/p1_v2/`
-- output PDF:
-  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+- package validation:
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `pytest -q tests/test_p1_arxiv_package.py tests/test_p1_submission_status.py`
+  - `pytest -q tests/test_archive_readiness.py tests/test_public_release_candidate_packet.py`
 - current status:
-  - compile succeeds
-  - references resolve
-  - no `LaTeX Warning` entries remain in the final log
-- residual note:
-  - minor `Underfull/Overfull \hbox` diagnostics remain typographic only and do not
-    indicate scientific, contractual, or cross-reference drift
+  - local manuscript compile succeeds
+  - arXiv source package rebuild succeeds
+  - ancillary pack rebuild succeeds
+  - submission bundle rebuild succeeds
 
 ## Human Review Boundary
 
-Point1, point2, point3, and point4 are now closed.
-This pass still leaves later editorial/submission items such as:
+Points 1 through 5 are now closed inside the repo.
+This pass still leaves later human/external actions such as:
 
-- final editorial submission assembly;
-- platform-side upload actions;
-- archive/public-release facts that remain outside the manuscript closeout.
+- final corresponding-author signoff
+- final declaration values
+- final availability-route choice
+- portal-side field confirmation
+- actual external upload execution

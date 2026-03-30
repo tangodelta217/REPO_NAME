@@ -478,3 +478,69 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `GO_NEXT_PROMPT`
 - `next_prompt_id`: `P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY`
 - `rationale`: point4 is now closed: the main text reads as a scientific manuscript rather than a repository inventory, the appendices preserve bounded auditability, the governed ancillary materials retain full specificity, and the validated remaining work is later submission assembly rather than further main-text cleanup.
+
+### step_id: S0052_P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY
+
+- `prompt_goal`: close P1 point5 by freezing the final submission package, arXiv source bundle, and ancillary selection without inventing DOI/license/public-URL facts or promoting external submission readiness.
+- `scope_boundary`: editorial packaging only across `papers/paper1/submission/`, `papers/paper1/submission_bundle/`, `release/p1_v2_arxiv/`, `release/p1_ancillary_pack/`, adjacent P1 status/changelog docs, package builders, and targeted packaging tests; no equation changes, no proof changes, no bibliography changes, and no scientific claim-boundary changes.
+- `blockers_found`:
+  - the existing `papers/paper1/submission_bundle/` was still a mixed planning directory anchored to `P1_MASTER.md` rather than a frozen package centered on `P1_v2`.
+  - the portal/upload docs still assumed planned figure/table exports and supplementary paths that were not part of the active `P1_v2` package.
+  - `external_submission_ready` could not be promoted honestly because signature, disclosure values, availability route, and portal-entry confirmation remain human-gated.
+- `opportunistic_improvements_done`:
+  - tightened the ancillary pack by excluding operational pilot starter/opening packets that did not add claim-boundary value to the Paper 1 companion.
+  - updated the ancillary-pack builder to rebuild from a clean directory so stale files cannot survive into the frozen pack.
+  - removed the duplicate `hyperref` page-anchor warning from the live manuscript/source bundle so the local manuscript compile and arXiv builder both stay clean.
+- `deferred_items`:
+  - do not resolve corresponding-author signature, funding/COI wording, AI-use route, or final availability route in this prompt; those remain human-input tasks.
+  - do not invent DOI, frozen software license, canonical public repository URL, archive completion, or public software release facts.
+  - do not reopen scientific prose, equations, proofs, bibliography content, or any Paper 2 scope outside the bounded ancillary-governance surfaces already selected.
+- `files_changed`:
+  - `papers/common/tools/build_submission_bundle.py`
+  - `scripts/build_p1_ancillary_pack.py`
+  - `data/contracts/p1_artifact_index_v1.json`
+  - `docs/research/P1_ARTIFACT_PACK_v1.md`
+  - `papers/paper1/p1_v2/P1_v2_main.tex`
+  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+  - `papers/paper1/manuscript/P1_TITLE_PAGE.md`
+  - `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`
+  - `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
+  - `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md`
+  - `papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md`
+  - `papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md`
+  - `papers/paper1/submission/P1_STATUS_LINE_OPTIONS_v1.md`
+  - `papers/paper1/submission/P1_FINAL_HUMAN_REVIEW_CHECKLIST_v1.md`
+  - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `papers/paper1/submission_bundle/00README.md`
+  - `papers/paper1/submission_bundle/MANIFEST.md`
+  - `papers/paper1/submission_bundle/FILE_LIST.txt`
+  - `papers/paper1/submission_bundle/audit/*`
+  - `papers/paper1/submission_bundle/editorial_inputs/*`
+  - `papers/paper1/submission_bundle/main_submission/P1_v2_main.pdf`
+  - `papers/paper1/submission_bundle/release_manifests/*`
+  - `release/p1_v2_arxiv/p1_v2_arxiv_manifest.json`
+  - `release/p1_v2_arxiv/source_bundle/*`
+  - `release/p1_ancillary_pack/p1_ancillary_manifest.json`
+  - `release/p1_ancillary_pack/contents/*`
+  - `tests/test_p1_submission_status.py`
+  - `tests/test_p1_arxiv_package.py`
+  - `tests/test_p1_ancillary_pack.py`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && ! rg -n 'LaTeX Warning|pdfTeX warning' P1_v2_main.log`
+  - `python scripts/build_p1_ancillary_pack.py --output-dir release/p1_ancillary_pack`
+  - `python scripts/build_p1_arxiv_package.py --output-dir release/p1_v2_arxiv`
+  - `python papers/common/tools/build_submission_bundle.py p1`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `pytest -q tests/test_p1_arxiv_package.py tests/test_p1_submission_status.py`
+  - `pytest -q tests/test_archive_readiness.py tests/test_public_release_candidate_packet.py`
+  - `pytest -q tests/test_p1_ancillary_pack.py`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; scope stayed inside editorial packaging, no science/proofs/bibliography drift was introduced, the target-neutral submission bundle is now curated and reproducible, the arXiv bundle compiles cleanly and is free of forbidden build artifacts, the ancillary pack is bounded and manifest-driven, and `external_submission_ready` remains false for explicit human-gated reasons rather than repo-side ambiguity.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
+- `rationale`: point5 is now closed honestly inside the repo: the final package classification, assembly decision, source bundle, ancillary pack, manifests, status contract, and validation surfaces are synchronized, while the remaining work is explicit human submission-side closure rather than further packaging ambiguity.

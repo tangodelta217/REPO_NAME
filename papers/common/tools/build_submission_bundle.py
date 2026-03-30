@@ -16,6 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 class ArtifactSpec:
     source_rel: str
     required: bool
+    bundle_rel: str | None = None
 
 
 PAPER_CONFIGS = {
@@ -24,38 +25,69 @@ PAPER_CONFIGS = {
         "bundle_rel": "papers/paper1/submission_bundle",
         "adaptation_rel": "papers/paper1/submission/P1_JOURNAL_ADAPTATION.md",
         "required": [
-            ArtifactSpec("papers/common/AI_USE_DISCLOSURE.md", True),
-            ArtifactSpec("papers/common/JOURNAL_TARGET_MATRIX.md", True),
-            ArtifactSpec("papers/common/SUBMISSION_MASTER_CHECKLIST.md", True),
-            ArtifactSpec("papers/common/FINAL_SUBMISSION_AUDIT.md", True),
-            ArtifactSpec("papers/paper1/README.md", True),
-            ArtifactSpec("papers/paper1/manuscript/P1_MASTER.md", True),
-            ArtifactSpec("papers/paper1/manuscript/P1_ABSTRACT.md", True),
-            ArtifactSpec("papers/paper1/manuscript/P1_TITLE_PAGE.md", True),
-            ArtifactSpec("papers/paper1/manuscript/P1_COVER_LETTER.md", True),
-            ArtifactSpec("papers/paper1/figures/P1_CAPTIONS.md", True),
-            ArtifactSpec("papers/paper1/figures/P1_FIGURE_INVENTORY.md", True),
-            ArtifactSpec("papers/paper1/figures/P1_TABLE_INVENTORY.md", True),
-            ArtifactSpec("papers/paper1/figures/P1_FIGURE_TABLE_SELECTION.md", True),
-            ArtifactSpec("papers/paper1/figures/P1_SUBMISSION_ASSEMBLY_PLAN.md", True),
-            ArtifactSpec("papers/paper1/submission/P1_DISCLOSURES.md", True),
-            ArtifactSpec("papers/paper1/submission/P1_JOURNAL_ADAPTATION.md", True),
-            ArtifactSpec("papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md", True),
+            ArtifactSpec("papers/paper1/p1_v2/P1_v2_main.pdf", True, "main_submission/P1_v2_main.pdf"),
+            ArtifactSpec("papers/paper1/manuscript/P1_ABSTRACT.md", True, "editorial_inputs/P1_ABSTRACT.md"),
+            ArtifactSpec("papers/paper1/manuscript/P1_TITLE_PAGE.md", True, "editorial_inputs/P1_TITLE_PAGE.md"),
+            ArtifactSpec("papers/paper1/manuscript/P1_COVER_LETTER.md", True, "editorial_inputs/P1_COVER_LETTER.md"),
+            ArtifactSpec("papers/paper1/submission/P1_DISCLOSURES.md", True, "editorial_inputs/P1_DISCLOSURES.md"),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md",
+                True,
+                "editorial_inputs/P1_DATA_CODE_AVAILABILITY_DRAFT.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_JOURNAL_ADAPTATION.md",
+                True,
+                "editorial_inputs/P1_JOURNAL_ADAPTATION.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
+                True,
+                "editorial_inputs/P1_PORTAL_UPLOAD_MAP.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md",
+                True,
+                "editorial_inputs/P1_FINAL_FILE_NAMING_PLAN.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md",
+                True,
+                "editorial_inputs/P1_UPLOAD_ORDER_CHECKLIST.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md",
+                True,
+                "audit/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md",
+                True,
+                "audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+                True,
+                "audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+            ),
+            ArtifactSpec(
+                "data/contracts/p1_manuscript_submission_status_v1.json",
+                True,
+                "audit/p1_manuscript_submission_status_v1.json",
+            ),
+            ArtifactSpec(
+                "release/p1_v2_arxiv/p1_v2_arxiv_manifest.json",
+                True,
+                "release_manifests/p1_v2_arxiv_manifest.json",
+            ),
+            ArtifactSpec(
+                "release/p1_ancillary_pack/p1_ancillary_manifest.json",
+                True,
+                "release_manifests/p1_ancillary_manifest.json",
+            ),
         ],
         "optional": [
-            ArtifactSpec("papers/common/HUMAN_INPUTS_PACKET.md", False),
-            ArtifactSpec("papers/common/REPO_RELEASE_AND_AVAILABILITY_PACKET.md", False),
-            ArtifactSpec("papers/common/CROSS_PAPER_TERMINOLOGY.md", False),
-            ArtifactSpec("papers/common/CROSS_PAPER_BOUNDARY_CHECK.md", False),
-            ArtifactSpec("papers/common/REFERENCE_POLICY.md", False),
-            ArtifactSpec("papers/common/FIGURE_STYLE_GUIDE.md", False),
-            ArtifactSpec("papers/paper1/manuscript/P1_GRAPHICAL_ABSTRACT_NOTES.md", False),
-            ArtifactSpec("papers/paper1/sources/P1_SOURCE_MAP.md", False),
-            ArtifactSpec("papers/paper1/sources/P1_CLAIM_TO_SOURCE_MAP.md", False),
-            ArtifactSpec("papers/paper1/sources/P1_REFERENCE_GAP_AUDIT.md", False),
-            ArtifactSpec("papers/paper1/sources/P1_REFERENCE_STYLE_NOTES.md", False),
-            ArtifactSpec("papers/paper1/submission/P1_HUMAN_INPUTS_FORM.md", False),
-            ArtifactSpec("papers/paper1/submission/P1_RESPONSE_TO_REVIEWERS_SEED.md", False),
+            ArtifactSpec("papers/paper1/manuscript/P1_HIGHLIGHTS.md", False, "editorial_inputs/P1_HIGHLIGHTS.md"),
         ],
     },
     "p2": {
@@ -120,6 +152,12 @@ def derive_bundle_relative_path(source_rel: str) -> Path:
             return Path(parts[2])
         return Path(parts[3]).joinpath(*parts[4:])
     raise ValueError(f"Cannot derive bundle destination for {source_rel}")
+
+
+def artifact_destination(artifact: ArtifactSpec) -> Path:
+    if artifact.bundle_rel is not None:
+        return Path(artifact.bundle_rel)
+    return derive_bundle_relative_path(artifact.source_rel)
 
 
 def extract_backticked_value(file_path: Path, prefix: str) -> str:
@@ -210,6 +248,13 @@ def write_manifest(
             "- The presence of copied files does not imply external-submission readiness.",
         ]
     )
+    if paper_key == "p1":
+        lines.extend(
+            [
+                "- This target-neutral bundle intentionally keeps the full arXiv source tree and the full ancillary contents outside `submission_bundle/`; only their frozen manifests are copied here.",
+                "- The active P1_v2 manuscript currently embeds appendix material directly and does not depend on separate standalone figure uploads.",
+            ]
+        )
 
     (bundle_dir / "MANIFEST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -219,9 +264,42 @@ def write_file_list(bundle_dir: Path, copied: list[tuple[str, str]]) -> None:
     (bundle_dir / "FILE_LIST.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
 
 
+def write_bundle_readme(bundle_dir: Path, paper_key: str, copied: list[tuple[str, str]]) -> None:
+    headings = sorted({Path(dst).parts[0] for _, dst in copied if Path(dst).parts})
+    lines = [
+        "# Submission Bundle README",
+        "",
+        f"- paper: `{PAPER_CONFIGS[paper_key]['paper_label']}`",
+        f"- bundle path: `{bundle_dir.relative_to(REPO_ROOT)}`",
+        "",
+        "## Purpose",
+        "",
+        "This directory is the frozen target-neutral editorial submission bundle built from the current repo state.",
+        "It is not the public software-release packet and it is not the full arXiv source bundle.",
+        "",
+        "## Top-level directories",
+        "",
+    ]
+    lines.extend([f"- `{heading}/`" for heading in headings] or ["- none"])
+    lines.extend(
+        [
+            "",
+            "## Notes",
+            "",
+            "- `main_submission/` contains the compiled manuscript asset frozen for editorial packaging.",
+            "- `editorial_inputs/` contains portal-facing text surfaces that still require human confirmation where noted.",
+            "- `audit/` contains the package audit, assembly decision, changelog, and machine-readable status contract.",
+            "- `release_manifests/` links this bundle to the separately frozen arXiv source package and ancillary pack.",
+        ]
+    )
+    (bundle_dir / "00README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def build_bundle_for_paper(paper_key: str) -> int:
     config = PAPER_CONFIGS[paper_key]
     bundle_dir = REPO_ROOT / config["bundle_rel"]
+    if bundle_dir.exists():
+        shutil.rmtree(bundle_dir)
     bundle_dir.mkdir(parents=True, exist_ok=True)
 
     copied: list[tuple[str, str]] = []
@@ -237,7 +315,7 @@ def build_bundle_for_paper(paper_key: str) -> int:
                 missing_optional.append(artifact.source_rel)
             continue
 
-        bundle_rel = derive_bundle_relative_path(artifact.source_rel)
+        bundle_rel = artifact_destination(artifact)
         destination_path = bundle_dir / bundle_rel
         destination_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_path, destination_path)
@@ -248,6 +326,7 @@ def build_bundle_for_paper(paper_key: str) -> int:
     missing_optional.sort()
     write_manifest(bundle_dir, paper_key, copied, missing_required, missing_optional)
     write_file_list(bundle_dir, copied)
+    write_bundle_readme(bundle_dir, paper_key, copied)
 
     paper_label = config["paper_label"]
     print(f"[{paper_label}] bundle path: {bundle_dir.relative_to(REPO_ROOT)}")

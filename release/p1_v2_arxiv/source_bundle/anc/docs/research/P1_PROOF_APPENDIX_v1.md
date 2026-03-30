@@ -64,6 +64,12 @@ Integration note:
 | Prop. 5 | refractive-only ortho-k cannot identify structural slowing | `proof sketch` | explicit equivalence-class construction at the observation level |
 | Prop. 6 | multimodal restriction may contract feasible sets without changing dynamics | `operational conjecture` | retained as a bounded research conjecture only |
 
+Point3 editorial freeze decision:
+
+- keep Proposition 1, Proposition 2, and Proposition 4 at `proved`;
+- keep Proposition 3 and Proposition 5 at `proof sketch`, not as shorthand for closed general theorems;
+- keep Proposition 6 at `operational conjecture`, not as a theorem claim.
+
 ## Canonical notation
 
 The canonical state and update remain:
