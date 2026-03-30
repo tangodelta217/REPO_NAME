@@ -1,0 +1,126 @@
+{
+  "contract_version": "paper2-acceptance-v1",
+  "source_doc": "docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md",
+  "scientific_context_doc": "docs/research/PAPER_2_IDENTIFIABILITY.md",
+  "threshold_evidence_table": "docs/research/PAPER2_THRESHOLD_EVIDENCE_TABLE_v1.csv",
+  "implementation_governance_doc": "docs/implementation/PAPER2_THRESHOLD_GOVERNANCE_v1.md",
+  "threshold_policy": "missing_threshold_is_blocking",
+  "governance_note": "Fields such as established_evidence, working_hypothesis, design_choice, speculation, why_blocked, and what_pilot_data_would_unlock are documentary governance metadata. The harness semantics remain unchanged: only the comparator direction and numeric threshold values are evaluated.",
+  "experiment_config": {
+    "cohort_size": 2,
+    "seed": 17,
+    "forecast_visits": 2,
+    "visit_interval_months": 1,
+    "beta_c_library_key": "class_agnostic_default",
+    "measurement_noise_al_mm": 0.0,
+    "measurement_noise_se_D": 0.0,
+    "measurement_noise_keratometry_D": 0.0,
+    "grid_points": 3,
+    "horizon_months": 6
+  },
+  "thresholds": {
+    "parameter_recovery_error": {
+      "display_name": "parameter_recovery_error",
+      "max": null,
+      "scientific_status": "todo_blocking",
+      "note": "No numerical threshold is fixed yet; governance is documented in docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md.",
+      "established_evidence": "Practical parameter recovery matters for identifiability claims and is already evaluated by the harness.",
+      "working_hypothesis": "A maximum admissible error should exist, but it cannot be frozen before confronting the operating point with pilot-quality longitudinal data.",
+      "design_choice": "The harness evaluates this metric with a max comparator and keeps the threshold null until the pilot closes scientific support.",
+      "speculation": "Any universal numerical cap fixed now would be unsupported speculation.",
+      "why_blocked": "There is no pilot-backed evidence yet defining what recovery error remains compatible with a useful identifiability claim under real observational conditions.",
+      "what_pilot_data_would_unlock": "Protocolized pilot cohort with AL and cycloplegic SE per eye, closed observational provenance, longitudinal follow-up, and scientific review of regime-specific fit usefulness."
+    },
+    "al_forecast_mae_mm": {
+      "display_name": "AL_forecast_MAE_mm",
+      "max": null,
+      "scientific_status": "todo_blocking",
+      "note": "No numerical threshold is fixed yet; governance is documented in docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md.",
+      "established_evidence": "AL is the primary structural endpoint and the harness already computes forecast MAE in mm.",
+      "working_hypothesis": "A maximum admissible AL forecast error should be fixed only after real follow-up validation under site protocol.",
+      "design_choice": "The harness evaluates this metric with a max comparator and keeps the threshold null until the pilot closes scientific support.",
+      "speculation": "Any millimetric cutoff fixed now would be an invented number.",
+      "why_blocked": "Real pilot data are still missing to decide what structural forecast error is acceptable for Paper 2 claims.",
+      "what_pilot_data_would_unlock": "Protocol-consistent longitudinal AL follow-up with harmonized devices and enough retained cases per regime for out-of-sample validation."
+    },
+    "se_forecast_mae_D": {
+      "display_name": "SE_forecast_MAE_D",
+      "max": null,
+      "scientific_status": "todo_blocking",
+      "note": "No numerical threshold is fixed yet; governance is documented in docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md.",
+      "established_evidence": "SE is a required secondary output but can be confounded by cycloplegia quality and the direct optical channel of ortho-k.",
+      "working_hypothesis": "The acceptable SE error may need protocol-aware or regime-aware treatment rather than a single global cap.",
+      "design_choice": "The harness evaluates this metric with a max comparator and keeps the threshold null until the pilot closes scientific support.",
+      "speculation": "A single dioptric cutoff before pilot evidence would be speculation.",
+      "why_blocked": "Pilot evidence is still missing to separate acceptable refractive forecast error from observational contamination.",
+      "what_pilot_data_would_unlock": "Cycloplegic SE with explicit cycloplegia metadata, explicit ortho-k washout and contamination metadata, and same-visit AL for structural cross-checking."
+    },
+    "ranking_stability": {
+      "display_name": "ranking_stability",
+      "min": null,
+      "scientific_status": "todo_blocking",
+      "note": "No numerical threshold is fixed yet; governance is documented in docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md.",
+      "established_evidence": "Counterfactual ranking stability is central to scenario-comparison claims and is already computed by the harness.",
+      "working_hypothesis": "A minimum admissible stability should exist but cannot be fixed without seeing behavior under real clinical histories.",
+      "design_choice": "The harness evaluates this metric with a min comparator and keeps the threshold null until the pilot closes scientific support.",
+      "speculation": "Any universal minimum fixed now would be speculative.",
+      "why_blocked": "No pilot-backed evidence yet closes what instability makes scenario comparison non-publishable.",
+      "what_pilot_data_would_unlock": "Pilot cases with documented treatment histories including stable and switched exposures, real follow-up, and scientific review of structural scenario consistency."
+    },
+    "low_confidence_rate": {
+      "display_name": "low_confidence_rate",
+      "max": null,
+      "scientific_status": "todo_blocking",
+      "note": "No numerical threshold is fixed yet; governance is documented in docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md.",
+      "established_evidence": "Low-confidence flags are part of the result and depend on observability, regime, and protocol quality.",
+      "working_hypothesis": "An admissible maximum should be informed by the real regime mix and real protocol quality, not guessed a priori.",
+      "design_choice": "The harness evaluates this metric with a max comparator and keeps the threshold null until the pilot closes scientific support.",
+      "speculation": "A global maximum fixed before pilot evidence would be speculation.",
+      "why_blocked": "The real pilot distribution of low-confidence flags is still unknown.",
+      "what_pilot_data_would_unlock": "Pilot series with explicit regime classification, observability metadata, and measured prevalence of warnings and low-confidence outcomes under site protocol."
+    }
+  },
+  "snapshot": {
+    "snapshot_version": "paper2-regression-snapshot-v1",
+    "round_digits": 6,
+    "note": "Regression snapshot protects computational reproducibility only. It does not replace scientific threshold closure.",
+    "selected_cells": [
+      {
+        "regime": "A",
+        "observed_visits": 1,
+        "treatment_pattern": "stable",
+        "adherence_known": false
+      },
+      {
+        "regime": "B",
+        "observed_visits": 2,
+        "treatment_pattern": "stable",
+        "adherence_known": true
+      },
+      {
+        "regime": "C",
+        "observed_visits": 3,
+        "treatment_pattern": "stable",
+        "adherence_known": true
+      },
+      {
+        "regime": "D",
+        "observed_visits": 4,
+        "treatment_pattern": "stable",
+        "adherence_known": true
+      },
+      {
+        "regime": "D",
+        "observed_visits": 4,
+        "treatment_pattern": "switch",
+        "adherence_known": true
+      },
+      {
+        "regime": "D",
+        "observed_visits": 4,
+        "treatment_pattern": "switch",
+        "adherence_known": false
+      }
+    ]
+  }
+}

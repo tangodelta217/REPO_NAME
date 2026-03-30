@@ -1,0 +1,42 @@
+Ahora implementa el fitter individual restringido para los regímenes C y D.
+
+Fuente canónica:
+- spec/INFERENCE_SPEC_v1.md
+- spec/MATH_MODEL_v1.md
+- spec/POPULATION_LAYER_v1.md
+
+Objetivo:
+ajustar solo los parámetros realmente inferibles bajo datos escasos.
+
+Implementa:
+1. src/myopia_twin/inference/constrained_fit.py
+2. src/myopia_twin/inference/confidence.py
+3. tests/test_constrained_fit.py
+4. tests/test_low_confidence_flags.py
+
+Requisitos:
+- usar residual de observación robusto, no residual dinámico
+- imponer cajas fisiológicas y restricciones duras
+- soportar:
+  - régimen C: SE + AL
+  - régimen D: SE + AL + tratamiento
+- estimar solo cuando esté soportado:
+  - L0
+  - N0
+  - drive neto o mu0 restringido
+  - q_eff
+  - xi solo si hay variación terapéutica informativa
+- no estimar C0 libre
+- no liberar rho_C, rho_N ni beta por niño
+
+Quiero también:
+- un objeto de resultado con:
+  - fitted_params
+  - fit_quality
+  - identifiability_warnings
+  - low_confidence_reasons
+  - forecast_12_24_36m
+- tests con casos sintéticos recuperables y casos deliberadamente no identificables
+- documentación breve en docs/implementation/FITTER_NOTES.md
+
+Antes de escribir código, imprime el plan exacto de archivos a tocar. Luego implementa.

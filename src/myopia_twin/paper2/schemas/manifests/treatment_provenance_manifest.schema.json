@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.manifests.treatment_provenance_manifest.v1",
+  "schema_id": "paper2.treatment_provenance_manifest.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "treatment_provenance_manifest",
+  "contract_id": "paper2.treatment_provenance_manifest.v1",
+  "expected_contract_version": "paper2-treatment-provenance-v1",
+  "type": "object",
+  "required": ["contract_version", "cohort_freeze_identifier", "counts"],
+  "properties": {
+    "contract_version": {
+      "type": "string"
+    },
+    "cohort_freeze_identifier": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

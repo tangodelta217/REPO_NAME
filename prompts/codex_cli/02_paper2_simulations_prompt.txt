@@ -1,0 +1,47 @@
+Implementa el paquete de simulaciones de Paper 2 respetando exactamente el núcleo matemático congelado.
+
+Restricciones duras:
+- núcleo determinista solamente
+- sin GP, sin redes neuronales, sin ruido de proceso libre
+- usar como fuente de verdad:
+  - spec/MATH_MODEL_v1.md
+  - spec/INFERENCE_SPEC_v1.md
+  - spec/POPULATION_LAYER_v1.md
+- no inventar nuevos estados
+- no promover beta_C a eficacia clínica absoluta
+- orto-k debe conservar canal óptico directo
+
+Quiero que implementes:
+1. src/myopia_twin/synthetic/cohort.py
+   - generador reproducible de cohorte sintética
+   - edad, sexo opcional, OD/OS, visitas, tratamientos, adherencia
+2. src/myopia_twin/experiments/identifiability.py
+   - matriz experimental Paper 2
+   - regímenes A/B/C/D
+   - 1/2/3/4 visitas
+   - tratamiento estable vs switch
+   - adherencia conocida vs desconocida
+3. src/myopia_twin/experiments/counterfactual.py
+   - runner de escenarios contrafactuales
+   - ranking stability entre estrategias
+4. src/myopia_twin/cli/run_paper2.py
+   - CLI para correr experimentos y guardar resultados en JSON/CSV
+5. tests/
+   - test_synthetic_cohort.py
+   - test_identifiability_matrix.py
+   - test_counterfactual_ranking.py
+
+Outputs mínimos por experimento:
+- parameter recovery error
+- AL forecast MAE
+- SE forecast MAE
+- ranking stability
+- low-confidence flags
+
+Además:
+- actualiza README.md con instrucciones de uso
+- agrega ejemplos en examples/
+- ejecuta tests
+- muestra diff resumido y resumen final
+
+No cambies las specs; impleméntalas.

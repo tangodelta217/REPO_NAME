@@ -1,0 +1,25 @@
+{
+  "contract_version": "pilot-adverse-event-link-template-v1",
+  "study_subject_id": "SUBJ-TEMPLATE-002",
+  "site_id": "SITE-TEMPLATE-01",
+  "related_visit_id": "VISIT-TEMPLATE-OK-RECENT",
+  "adverse_event_context": {
+    "status": "reported_in_sidecar",
+    "event_ids": [
+      "AE-TEMPLATE-0001"
+    ]
+  },
+  "sidecar_minimum_record": {
+    "event_id": "AE-TEMPLATE-0001",
+    "event_date": "2026-08-01",
+    "event_type": "dry_eye",
+    "severity": "mild",
+    "serious_event": false,
+    "suspected_related_to": "orthokeratology",
+    "action_taken": "observation",
+    "referral_required": false,
+    "outcome_status": "recovering",
+    "narrative_deidentified": "Synthetic adverse-event linkage example for site onboarding.",
+    "reported_by_role": "parent"
+  }
+}

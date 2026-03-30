@@ -1,0 +1,129 @@
+{
+  "manifest_id": "clinical-rule-manifest-v1",
+  "manifest_version": "1.0.0",
+  "source_docs": [
+    "docs/clinical/CLINICAL_PROTOCOL_v1.md",
+    "docs/clinical/PILOT_MEASUREMENT_PROTOCOL_v1.md",
+    "docs/clinical/DEVICE_HARMONIZATION_SOP_v1.md",
+    "docs/clinical/ORTHO_K_WASHOUT_AND_STABILIZATION_RULE_v1.md",
+    "docs/clinical/PILOT_CRF_v1.md"
+  ],
+  "schema_enums": {
+    "refraction_classes": [
+      "canonical",
+      "noncanonical"
+    ],
+    "cycloplegia_statuses": [
+      "complete",
+      "partial",
+      "none",
+      "unknown"
+    ],
+    "canonical_deviation_reasons": [
+      "no_cycloplegia",
+      "partial_cycloplegia",
+      "post_ortho_k_without_washout",
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "time_of_day_missing",
+      "measurement_order_missing",
+      "operator_missing",
+      "protocol_deviation",
+      "unknown"
+    ],
+    "device_roles": [
+      "axial_length",
+      "refraction",
+      "keratometry"
+    ],
+    "harmonization_statuses": [
+      "canonical_same_stack",
+      "harmonized_cross_stack",
+      "mixed_unharmonized",
+      "unknown"
+    ],
+    "washout_statuses": [
+      "not_applicable",
+      "complete",
+      "incomplete",
+      "unknown"
+    ],
+    "optical_contamination_statuses": [
+      "none",
+      "possible",
+      "present",
+      "unknown"
+    ]
+  },
+  "device_provenance": {
+    "required_metadata_fields": [
+      "device_role",
+      "manufacturer",
+      "model",
+      "software_version",
+      "site_device_id",
+      "operator_code",
+      "measurement_order",
+      "time_of_day_local",
+      "harmonization_status"
+    ],
+    "role_coverage_flags": [
+      "refraction_device_role_missing",
+      "axial_length_device_role_missing",
+      "keratometry_device_role_missing"
+    ]
+  },
+  "quality_flags": {
+    "derived": [
+      "canonical_refraction",
+      "noncanonical_refraction",
+      "device_metadata_recorded",
+      "software_version_recorded",
+      "measurement_order_recorded",
+      "time_of_day_recorded",
+      "adherence_source_recorded",
+      "operator_recorded",
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "device_harmonization_required",
+      "ortho_k_optical_contamination",
+      "washout_incomplete",
+      "native_eye_not_recovered",
+      "missing_axial_length",
+      "missing_keratometry",
+      "partial_eye_coverage",
+      "cycloplegia_incomplete",
+      "refraction_device_role_missing",
+      "axial_length_device_role_missing",
+      "keratometry_device_role_missing"
+    ],
+    "blocking": [
+      "noncanonical_refraction",
+      "ortho_k_optical_contamination",
+      "washout_incomplete",
+      "native_eye_not_recovered",
+      "missing_axial_length",
+      "cycloplegia_incomplete",
+      "refraction_device_role_missing",
+      "axial_length_device_role_missing",
+      "keratometry_device_role_missing"
+    ],
+    "nonblocking": [
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "device_harmonization_required",
+      "missing_keratometry",
+      "partial_eye_coverage"
+    ]
+  },
+  "hard_rules": {
+    "canonical_refraction_requires_complete_cycloplegia": true,
+    "canonical_refraction_requires_eye_level_cycloplegia_flag_true": true,
+    "canonical_refraction_requires_null_deviation_reason": true,
+    "noncanonical_refraction_requires_explicit_deviation_reason": true,
+    "orthokeratology_treatment_requires_ortho_k_status": true,
+    "orthokeratology_treatment_requires_current_or_recent_use_true": true,
+    "canonical_refraction_with_recent_ortho_k_requires_complete_washout": true,
+    "canonical_refraction_with_recent_ortho_k_requires_no_optical_contamination": true
+  }
+}

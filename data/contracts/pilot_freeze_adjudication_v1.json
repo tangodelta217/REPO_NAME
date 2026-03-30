@@ -1,0 +1,75 @@
+{
+  "contract_version": "pilot-freeze-adjudication-v1",
+  "last_verified_by_prompt": "P028_CANONICAL_PILOT_FREEZE_ADJUDICATION_MOCK",
+  "scope": "deidentified_mock_canonical_pilot_freeze_adjudication",
+  "status_vocabulary": {
+    "no_freeze": "No mock adjudication is requested or the payload is intentionally not entering freeze review.",
+    "freeze_candidate": "The mock freeze is coherent enough to remain under review, but still carries partial or review-only closure and must not be treated as adjudicated.",
+    "adjudicated_mock_freeze": "The repo-level mock adjudication surface is clean enough for a deidentified, research-only mock freeze object. This is not a real pilot freeze or validated cohort.",
+    "blocked": "Critical site-opening, packet, provenance, cycloplegia, or ortho-k closure is missing."
+  },
+  "criteria": [
+    {
+      "criterion_id": "site_opening_status",
+      "description": "The linked site-opening workflow must already be auditable. `site_opening_blocked` blocks freeze; `site_opening_partial` downgrades to `freeze_candidate`."
+    },
+    {
+      "criterion_id": "device_qualification_and_harmonization_sufficient",
+      "description": "Same-stack qualified paths support mock adjudication. Review-only or harmonized-cross-stack paths remain candidate-only."
+    },
+    {
+      "criterion_id": "measurement_context_minimum",
+      "description": "At least baseline and followup templates exist, resolve to the same deidentified subject/site, and expose the canonical clinical pair `AL + cycloplegic refraction`."
+    },
+    {
+      "criterion_id": "cycloplegia_canonicality_minimum",
+      "description": "Baseline and followup visits must keep canonical refraction with `cycloplegia_status = complete` for clean mock adjudication."
+    },
+    {
+      "criterion_id": "ortho_k_recovery_washout_minimum",
+      "description": "If ortho-k is current or recent, unresolved washout or optical contamination blocks adjudication."
+    },
+    {
+      "criterion_id": "packet_completeness",
+      "description": "The starter packet must validate and keep the required sidecars for cycloplegia exceptions, ortho-k washout, and AE linkage."
+    },
+    {
+      "criterion_id": "provenance_sufficiency",
+      "description": "Required quality and provenance flags must remain serialized and site-opening should not be failing on lineage/protocol identity drift."
+    }
+  ],
+  "suitability_status_vocabulary": {
+    "not_applicable": "No freeze object is being adjudicated in this payload.",
+    "blocked": "The current payload is not suitable for this use.",
+    "candidate_only": "The payload may remain under bounded human review, but not as an adjudicated mock freeze.",
+    "mock_adjudicated_only": "The payload is suitable only as an adjudicated mock freeze for research-only repo workflows."
+  },
+  "suitability_rules": {
+    "no_freeze": {
+      "pilot_ingestion": "not_applicable",
+      "bounded_research_reporting": "not_applicable",
+      "multimodal_translator_research_only_attachment": "not_applicable"
+    },
+    "freeze_candidate": {
+      "pilot_ingestion": "candidate_only",
+      "bounded_research_reporting": "candidate_only",
+      "multimodal_translator_research_only_attachment": "blocked"
+    },
+    "adjudicated_mock_freeze": {
+      "pilot_ingestion": "mock_adjudicated_only",
+      "bounded_research_reporting": "mock_adjudicated_only",
+      "multimodal_translator_research_only_attachment": "mock_adjudicated_only"
+    },
+    "blocked": {
+      "pilot_ingestion": "blocked",
+      "bounded_research_reporting": "blocked",
+      "multimodal_translator_research_only_attachment": "blocked"
+    }
+  },
+  "research_boundary": [
+    "mock_freeze_is_not_real_pilot_adjudication",
+    "mock_freeze_is_not_validation_or_clinical_readiness",
+    "adjudicated_mock_freeze_does_not_change_COU_PILOT_DATA_INGESTION_from_partial",
+    "adjudicated_mock_freeze_may_only_support_research_only_non_causal_multimodal_attachment"
+  ]
+}

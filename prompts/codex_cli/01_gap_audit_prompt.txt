@@ -1,0 +1,38 @@
+Actúa como staff software engineer y scientific software architect.
+
+Contexto:
+Este repo implementa un gemelo digital determinista de progresión de miopía pediátrica. No debes cambiar la semántica científica congelada en las specs. Debes distinguir siempre entre evidencia establecida, hipótesis de trabajo y decisiones de diseño. No inventes performance clínica ni parámetros nuevos fuera de las cajas ya congeladas.
+
+Lee primero y usa como canon:
+- spec/MASTER_SPEC_v0.md
+- spec/MATH_MODEL_v1.md
+- spec/INFERENCE_SPEC_v1.md
+- spec/POPULATION_LAYER_v1.md
+- docs/adr/*.md
+- docs/research/PAPER_1_THEORY.md
+- docs/research/PAPER_2_IDENTIFIABILITY.md
+- data/schemas/patient_longitudinal.schema.json
+- README.md
+
+Objetivo:
+hacer una auditoría implementación-vs-spec y dejar un plan ejecutable para Sprint 1.
+
+Tareas:
+1. Resume qué partes del spec ya están implementadas en código.
+2. Lista gaps exactos entre spec y repo, priorizados por impacto.
+3. Identifica qué falta para:
+   - simulación sintética Paper 2
+   - ajuste individual restringido
+   - comparador contrafactual
+   - reporte mínimo
+4. Crea docs/implementation/SPRINT_01_GAP_AUDIT.md con:
+   - inventario de módulos
+   - tabla gap/riesgo/acción
+   - plan de trabajo en 5–8 pasos
+5. No cambies todavía ninguna ecuación ni parámetros congelados.
+6. No toques archivos fuera de docs/implementation/ en esta primera pasada.
+
+Al final, imprime:
+- resumen de hallazgos
+- archivos creados
+- propuesta de siguiente prompt

@@ -1,0 +1,91 @@
+{
+  "contract_version": "p1-v2-figure-inventory-v1",
+  "generated_by": "scripts/generate_p1_figures.py",
+  "output_dir": "figures/p1_v2",
+  "paper_source": "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+  "assets": [
+    {
+      "asset_id": "P1_v2_Fig01_Backbone_Model",
+      "kind": "figure",
+      "filename": "P1_v2_Fig01_Backbone_Model.svg",
+      "caption_doc_id": "Fig 1",
+      "sources": [
+        "spec/MATH_MODEL_v2.md",
+        "docs/research/P1_CLAIM_ARTIFACT_TEST_CROSSWALK_v1.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig02_Observation_Provenance_Control",
+      "kind": "figure",
+      "filename": "P1_v2_Fig02_Observation_Provenance_Control.svg",
+      "caption_doc_id": "Fig 2",
+      "sources": [
+        "docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md",
+        "docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md",
+        "docs/research/MULTIMODAL_RAW_TRANSLATORS_v1.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig03_Regimes_And_Inferential_Boundary",
+      "kind": "figure",
+      "filename": "P1_v2_Fig03_Regimes_And_Inferential_Boundary.svg",
+      "caption_doc_id": "Fig 3",
+      "sources": [
+        "spec/INFERENCE_SPEC_v2.md",
+        "docs/research/P1_PROOF_APPENDIX_v1.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Fig04_Companion_Artifact_Surface",
+      "kind": "figure",
+      "filename": "P1_v2_Fig04_Companion_Artifact_Surface.svg",
+      "caption_doc_id": "Fig 4",
+      "sources": [
+        "docs/research/P1_ARTIFACT_PACK_v1.md",
+        "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+        "data/contracts/multimodal_translator_gate_status_v2.json"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table01_Truth_Hierarchy_Claims_Boundary",
+      "kind": "table",
+      "filename": "P1_v2_Table01_Truth_Hierarchy_Claims_Boundary.md",
+      "caption_doc_id": "Table 1",
+      "sources": [
+        "data/contracts/p1_claim_crosswalk_v1.json",
+        "docs/research/P1_CLAIM_ARTIFACT_TEST_CROSSWALK_v1.md"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table02_Limitations_And_Falsifiers",
+      "kind": "table",
+      "filename": "P1_v2_Table02_Limitations_And_Falsifiers.md",
+      "caption_doc_id": "Table 2",
+      "sources": [
+        "docs/research/P1_PROOF_APPENDIX_v1.md",
+        "data/contracts/release_posture_status_v1.json"
+      ]
+    },
+    {
+      "asset_id": "P1_v2_Table03_Artifact_Aware_NonClaims_Enforcement",
+      "kind": "table",
+      "filename": "P1_v2_Table03_Artifact_Aware_NonClaims_Enforcement.md",
+      "caption_doc_id": "Table 3",
+      "sources": [
+        "data/contracts/context_of_use_registry_v1.json",
+        "data/contracts/multimodal_translator_gate_status_v2.json",
+        "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md"
+      ]
+    }
+  ],
+  "pending_items": [
+    {
+      "asset_id": "P1_v2_Fig00_Clinical_Problem_And_Scope",
+      "why_pending": "existing conceptual Fig 1 remains usable, but this prompt prioritized governed backbone/provenance/regime/artifact surfaces"
+    },
+    {
+      "asset_id": "P1_v2_Table04_Frozen_Operating_Point_Summary",
+      "why_pending": "the current prompt prioritized claim/no-claim and artifact-aware tables over duplicating population-layer specification in manuscript table form"
+    }
+  ]
+}

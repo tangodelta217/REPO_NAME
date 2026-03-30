@@ -1,0 +1,8 @@
+{
+  "adjudication_complete": true,
+  "bundle_id": "raw-pilot-demo-001",
+  "bundle_version": "example-v1",
+  "chronology_failure_detected": false,
+  "phi_contamination_detected": false,
+  "source_bundle_dir": "examples/raw_pilot_bundle_example"
+}

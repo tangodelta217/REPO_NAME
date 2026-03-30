@@ -1,0 +1,86 @@
+{
+  "contract_version": "pilot-site-opening-checklist-v1",
+  "last_verified_by_prompt": "P023_PILOT_SITE_OPENING_CHECKLIST_AND_MOCK_AUDIT",
+  "scope": "deidentified_pilot_site_opening_workflow_audit",
+  "verdict_rules": {
+    "site_opening_pass": "all criteria pass",
+    "site_opening_partial": "no blocked criteria and at least one partial criterion",
+    "site_opening_blocked": "at least one blocked criterion"
+  },
+  "required_device_roles": [
+    "axial_length",
+    "refraction",
+    "keratometry"
+  ],
+  "canonical_measurement_sequence": [
+    {
+      "device_role": "axial_length",
+      "expected_order": 1
+    },
+    {
+      "device_role": "refraction",
+      "expected_order": 2
+    },
+    {
+      "device_role": "keratometry",
+      "expected_order": 3
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "inventory_sufficient",
+      "severity_if_missing": "blocked",
+      "description": "The site inventory covers axial_length, refraction, and keratometry with non-blocked qualification states."
+    },
+    {
+      "criterion_id": "device_lineage_documented",
+      "severity_if_missing": "blocked",
+      "description": "Inventory, qualification, and packet device lineage agree on device_role, manufacturer, model, software_version, and site_device_id."
+    },
+    {
+      "criterion_id": "cycloplegia_protocol_documented",
+      "severity_if_missing": "blocked",
+      "description": "The packet documents cycloplegia closure for canonical templates and includes a documented_exception sidecar."
+    },
+    {
+      "criterion_id": "measurement_sequence_documented",
+      "severity_if_missing": "blocked",
+      "description": "Qualification and visit templates explicitly document the canonical AL -> refraction -> keratometry sequence."
+    },
+    {
+      "criterion_id": "ortho_k_washout_policy_available",
+      "severity_if_missing": "blocked",
+      "description": "The packet includes a washout/recovery template that covers incomplete and complete washout plus recovered_native_eye."
+    },
+    {
+      "criterion_id": "adherence_and_ae_fields_available",
+      "severity_if_missing": "blocked",
+      "description": "The packet supports adherence provenance fields and minimum adverse-event linkage fields."
+    },
+    {
+      "criterion_id": "quality_and_provenance_flags_supported",
+      "severity_if_missing": "blocked",
+      "description": "Canonical baseline/followup templates remain QC-valid and serialize the required quality/provenance flags."
+    },
+    {
+      "criterion_id": "site_harmonization_readiness",
+      "severity_if_missing": "blocked",
+      "partial_when": [
+        "qualified_after_software_review",
+        "provisional_review_only",
+        "harmonized_cross_stack"
+      ],
+      "description": "The site has no unresolved mixed-device block, but documented review-only or harmonized-cross-stack states degrade readiness to partial."
+    },
+    {
+      "criterion_id": "site_identity_consistent",
+      "severity_if_missing": "blocked",
+      "description": "All audit surfaces resolve to the same deidentified site identifier."
+    }
+  ],
+  "research_boundary": [
+    "site_opening_audit_is_operational_and_research_only",
+    "site_opening_pass_does_not_imply_clinical_readiness_or_irb_signoff",
+    "no_numeric_device_correction_is_applied_or_inferred"
+  ]
+}

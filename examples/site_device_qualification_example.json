@@ -1,0 +1,67 @@
+{
+  "contract_version": "site-device-qualification-v1",
+  "site_id": "SITE-MADRID-01",
+  "qualification_record_id": "QUAL-2026-0001",
+  "protocol_id": "pilot_measurement_protocol_v1",
+  "review_date": "2026-03-20",
+  "reviewer_role": "site_qc_lead",
+  "site_protocol_status": "complete",
+  "operator_training_status": "complete",
+  "canonical_measurement_sequence": [
+    {
+      "device_role": "axial_length",
+      "expected_order": 1
+    },
+    {
+      "device_role": "refraction",
+      "expected_order": 2
+    },
+    {
+      "device_role": "keratometry",
+      "expected_order": 3
+    }
+  ],
+  "qualified_devices": [
+    {
+      "device_role": "axial_length",
+      "manufacturer": "DemoCorp",
+      "model": "AXL-1000",
+      "software_version": "3.2.1",
+      "site_device_id": "AXL-MAD-01",
+      "qualification_status": "qualified_same_stack",
+      "calibration_date": "2026-03-01",
+      "serial_hash": "hash-axl-demo"
+    },
+    {
+      "device_role": "refraction",
+      "manufacturer": "DemoCorp",
+      "model": "REF-200",
+      "software_version": "5.0.0",
+      "site_device_id": "REF-MAD-03",
+      "qualification_status": "qualified_same_stack",
+      "calibration_date": "2026-02-28",
+      "serial_hash": "hash-ref-demo"
+    },
+    {
+      "device_role": "keratometry",
+      "manufacturer": "DemoCorp",
+      "model": "KER-300",
+      "software_version": "2.4.0",
+      "site_device_id": "KER-MAD-02",
+      "qualification_status": "qualified_after_software_review",
+      "calibration_date": "2026-03-02",
+      "serial_hash": "hash-ker-demo"
+    }
+  ],
+  "harmonization_records": [
+    {
+      "device_role": "keratometry",
+      "previous_site_device_id": "KER-MAD-01",
+      "current_site_device_id": "KER-MAD-02",
+      "harmonization_status": "harmonized_cross_stack",
+      "evidence_ref": "SITE-MADRID-01-HARM-2026-03",
+      "local_numeric_correction_available": false
+    }
+  ],
+  "notes_deidentified": "Synthetic qualification example. Cross-stack review is documented, but no numeric correction table exists."
+}

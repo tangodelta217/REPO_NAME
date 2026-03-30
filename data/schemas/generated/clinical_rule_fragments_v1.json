@@ -1,0 +1,104 @@
+{
+  "manifest_id": "clinical-rule-manifest-v1",
+  "manifest_path": "docs/clinical/CLINICAL_RULE_MANIFEST_v1.json",
+  "manifest_version": "1.0.0",
+  "patient_longitudinal": {
+    "canonical_deviation_reason_enum": [
+      null,
+      "no_cycloplegia",
+      "partial_cycloplegia",
+      "post_ortho_k_without_washout",
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "time_of_day_missing",
+      "measurement_order_missing",
+      "operator_missing",
+      "protocol_deviation",
+      "unknown"
+    ],
+    "device_role_enum": [
+      "axial_length",
+      "refraction",
+      "keratometry"
+    ],
+    "harmonization_status_enum": [
+      "canonical_same_stack",
+      "harmonized_cross_stack",
+      "mixed_unharmonized",
+      "unknown"
+    ],
+    "optical_contamination_status_enum": [
+      "none",
+      "possible",
+      "present",
+      "unknown"
+    ],
+    "washout_status_enum": [
+      "not_applicable",
+      "complete",
+      "incomplete",
+      "unknown"
+    ]
+  },
+  "pilot_visit": {
+    "canonical_deviation_reason_enum": [
+      null,
+      "no_cycloplegia",
+      "partial_cycloplegia",
+      "post_ortho_k_without_washout",
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "time_of_day_missing",
+      "measurement_order_missing",
+      "operator_missing",
+      "protocol_deviation",
+      "unknown"
+    ],
+    "device_role_enum": [
+      "axial_length",
+      "refraction",
+      "keratometry"
+    ],
+    "harmonization_status_enum": [
+      "canonical_same_stack",
+      "harmonized_cross_stack",
+      "mixed_unharmonized",
+      "unknown"
+    ],
+    "optical_contamination_status_enum": [
+      "none",
+      "possible",
+      "present",
+      "unknown"
+    ],
+    "quality_flags_enum": [
+      "canonical_refraction",
+      "noncanonical_refraction",
+      "device_metadata_recorded",
+      "software_version_recorded",
+      "measurement_order_recorded",
+      "time_of_day_recorded",
+      "adherence_source_recorded",
+      "operator_recorded",
+      "mixed_device_session",
+      "software_changed_since_previous_visit",
+      "device_harmonization_required",
+      "ortho_k_optical_contamination",
+      "washout_incomplete",
+      "native_eye_not_recovered",
+      "missing_axial_length",
+      "missing_keratometry",
+      "partial_eye_coverage",
+      "cycloplegia_incomplete",
+      "refraction_device_role_missing",
+      "axial_length_device_role_missing",
+      "keratometry_device_role_missing"
+    ],
+    "washout_status_enum": [
+      "not_applicable",
+      "complete",
+      "incomplete",
+      "unknown"
+    ]
+  }
+}

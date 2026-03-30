@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PilotAdverseEventRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study_subject_id",
+    "site_id",
+    "event_id",
+    "related_visit_id",
+    "event_date",
+    "event_type",
+    "severity",
+    "serious_event",
+    "suspected_related_to",
+    "action_taken",
+    "referral_required",
+    "outcome_status",
+    "narrative_deidentified"
+  ],
+  "properties": {
+    "study_subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "related_visit_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "corneal_staining",
+        "keratitis",
+        "conjunctivitis",
+        "allergic_reaction",
+        "dry_eye",
+        "pain",
+        "reduced_vision",
+        "photophobia",
+        "headache",
+        "dilation_reaction",
+        "other"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "mild",
+        "moderate",
+        "severe"
+      ]
+    },
+    "serious_event": {
+      "type": "boolean"
+    },
+    "suspected_related_to": {
+      "type": "string",
+      "enum": [
+        "none",
+        "atropine",
+        "orthokeratology",
+        "myopia_control_spectacles",
+        "multifocal_soft_cl",
+        "combination",
+        "dilation",
+        "measurement_process",
+        "unknown"
+      ]
+    },
+    "action_taken": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "treatment_paused",
+        "treatment_stopped",
+        "referred_site_clinician",
+        "referred_emergency",
+        "supportive_medication",
+        "other"
+      ]
+    },
+    "referral_required": {
+      "type": "boolean"
+    },
+    "outcome_status": {
+      "type": "string",
+      "enum": [
+        "recovered",
+        "recovering",
+        "ongoing",
+        "unknown"
+      ]
+    },
+    "narrative_deidentified": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reported_by_role": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "parent",
+        "participant",
+        "optometrist",
+        "ophthalmologist",
+        "study_coordinator",
+        "unknown"
+      ]
+    }
+  }
+}

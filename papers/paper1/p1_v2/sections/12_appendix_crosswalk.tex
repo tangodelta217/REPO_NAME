@@ -1,0 +1,35 @@
+\section{Claim-Artifact Crosswalk Summary}
+\label{app:crosswalk}
+
+This appendix gives a compact crosswalk summary for readers who need the mapping between core claims, runtime enforcement, and supporting artifacts without consulting the full ancillary pack. The complete version remains \texttt{docs/research/P1_CLAIM_ARTIFACT_TEST_CROSSWALK_v1.md} and \texttt{data/contracts/p1_claim_crosswalk_v1.json}.
+
+\subsection*{Compact summary}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{P{0.26\textwidth} P{0.17\textwidth} P{0.25\textwidth} P{0.22\textwidth}}
+\toprule
+\textbf{Claim or boundary} & \textbf{Truth status} & \textbf{Primary repo anchors} & \textbf{Primary enforcement/tests} \\
+\midrule
+AL primary / SER secondary & established evidence & \texttt{COUNTERFACTUAL_OUTPUT_POLICY_v1}, reporting contract, minimal model & \texttt{tests/test_counterfactual_outputs.py}, \texttt{tests/test_minimal_model.py} \\
+\addlinespace
+Ortho-k direct optical/corneal channel & established evidence & minimal model, output contract, symbol surfaces & \texttt{tests/test_minimal_model.py}, \texttt{tests/test_counterfactual_outputs.py} \\
+\addlinespace
+Deterministic three-state system & design decision & canonical runtime and manuscript backbone & \texttt{tests/test_minimal_model.py}, \texttt{tests/test_p1_v2_backbone_sections.py} \\
+\addlinespace
+Provenance-aware observation & design decision & observation operator, QC rules, device/pilot policy & \texttt{tests/test_provenance_aware_observation.py}, \texttt{tests/test_observation_operator.py} \\
+\addlinespace
+Set-valued inference and abstention & design decision & set-valued inference notes, abstention and robust ranking surfaces & \texttt{tests/test_set_valued_inference.py}, \texttt{tests/test_counterfactual_outputs.py}, \texttt{tests/test_robust_ranking.py} \\
+\addlinespace
+Multimodal restriction, not dynamics & design decision & multimodal restriction, translator gate, raw translators, evaluation protocol & \texttt{tests/test_multimodal_restriction.py}, \texttt{tests/test_multimodal_raw_translators.py}, \texttt{tests/test_multimodal_translator_eval.py} \\
+\addlinespace
+Clinical readiness / causal ranking / therapeutic superiority / universal transportability & blocked or outside claim surface & release posture, context-of-use registry, credibility pack, public RC and archive-readiness contracts & \texttt{tests/test_release_posture_status.py}, \texttt{tests/test_public_release_candidate_packet.py}, \texttt{tests/test_archive_readiness.py} \\
+\bottomrule
+\end{tabularx}
+\caption{Compact claim-artifact-test crosswalk for \texttt{P1_v2}. The full machine-readable crosswalk remains external to the main manuscript.}
+\end{table}
+
+\subsection*{Use note}
+
+This is intentionally a short appendix version. The extended crosswalk, including residual risks and manuscript language to keep or avoid, remains in the ancillary pack and governed docs rather than being duplicated verbatim here.

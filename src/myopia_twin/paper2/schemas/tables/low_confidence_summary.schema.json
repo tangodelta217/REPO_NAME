@@ -1,0 +1,24 @@
+{
+  "schema_id": "paper2.low_confidence_summary.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "low_confidence_summary",
+  "contract_id": "paper2.low_confidence_summary.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "sample_count",
+    "low_confidence_count",
+    "low_confidence_rate"
+  ],
+  "integer_columns": ["horizon_months", "sample_count", "low_confidence_count"],
+  "float_columns": ["low_confidence_rate", "bootstrap_mean_rate", "bootstrap_min_rate", "bootstrap_max_rate"],
+  "enum_columns": {
+    "analysis_track": ["operational", "scientific"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"]
+  },
+  "allow_extra_columns": true
+}

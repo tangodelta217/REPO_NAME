@@ -1,0 +1,134 @@
+{
+  "contract_version": "observation-operator-v1",
+  "overall_support_status": "supported",
+  "reason_codes": [],
+  "provenance": {
+    "protocol_id": "canonical_protocol",
+    "refraction_class": "canonical",
+    "cycloplegia_status": "complete",
+    "cycloplegia_exception_status": "not_applicable",
+    "cycloplegia_exception_reason_code": null,
+    "orthokeratology_current_or_recent": false,
+    "washout_status": "not_applicable",
+    "optical_contamination_status": "none",
+    "adherence_state": "none",
+    "source_of_adherence": null,
+    "adherence_source_instrument": null,
+    "session_metadata": {
+      "mixed_device_with_previous_visits": false,
+      "software_changed_since_previous_visit": false
+    },
+    "device_metadata": [
+      {
+        "device_role": "axial_length",
+        "manufacturer": "DemoCorp",
+        "model": "AXL-1000",
+        "software_version": "3.2.1",
+        "site_device_id": "AXL-01",
+        "operator_code": "OP-17",
+        "measurement_order": 1,
+        "time_of_day_local": "09:10",
+        "harmonization_status": "canonical_same_stack",
+        "same_hardware_as_previous_visit": true,
+        "same_software_as_previous_visit": true,
+        "calibration_date": null,
+        "serial_hash": null
+      },
+      {
+        "device_role": "refraction",
+        "manufacturer": "DemoCorp",
+        "model": "REF-200",
+        "software_version": "5.0.0",
+        "site_device_id": "REF-03",
+        "operator_code": "OP-17",
+        "measurement_order": 2,
+        "time_of_day_local": "09:25",
+        "harmonization_status": "canonical_same_stack",
+        "same_hardware_as_previous_visit": true,
+        "same_software_as_previous_visit": true,
+        "calibration_date": null,
+        "serial_hash": null
+      },
+      {
+        "device_role": "keratometry",
+        "manufacturer": "DemoCorp",
+        "model": "KER-300",
+        "software_version": "2.4.0",
+        "site_device_id": "KER-02",
+        "operator_code": "OP-17",
+        "measurement_order": 3,
+        "time_of_day_local": "09:35",
+        "harmonization_status": "canonical_same_stack",
+        "same_hardware_as_previous_visit": true,
+        "same_software_as_previous_visit": true,
+        "calibration_date": null,
+        "serial_hash": null
+      }
+    ],
+    "axial_length_observable": true,
+    "spherical_equivalent_observable": true,
+    "keratometry_observable": true,
+    "device_axial_length_bias_mm": 0.0,
+    "refractive_bias_D": 0.0,
+    "keratometry_bias_D": 0.0
+  },
+  "channels": {
+    "axial_length": {
+      "channel": "axial_length",
+      "observation_class": "AL_CANONICAL_SAME_DEVICE",
+      "support_status": "supported",
+      "canonical_for_fit": true,
+      "partial_constraint_only": false,
+      "blocks_structural_claims": false,
+      "observed_value": 23.45,
+      "fit_value": 23.45,
+      "residual_tolerance": {
+        "channel": "axial_length",
+        "observation_class": "AL_CANONICAL_SAME_DEVICE",
+        "unit": "mm",
+        "nominal_sigma": 0.05,
+        "heteroscedastic_hooks": ["device_stack", "operator_session"],
+        "notes": "Design-frozen baseline AL residual for canonical same-stack acquisition."
+      },
+      "reason_codes": []
+    },
+    "spherical_equivalent": {
+      "channel": "spherical_equivalent",
+      "observation_class": "SER_CYCLO_CANONICAL",
+      "support_status": "supported",
+      "canonical_for_fit": true,
+      "partial_constraint_only": false,
+      "blocks_structural_claims": false,
+      "observed_value": -1.25,
+      "fit_value": -1.25,
+      "residual_tolerance": {
+        "channel": "spherical_equivalent",
+        "observation_class": "SER_CYCLO_CANONICAL",
+        "unit": "D",
+        "nominal_sigma": 0.5,
+        "heteroscedastic_hooks": ["cycloplegia", "device_stack", "operator_session"],
+        "notes": "Canonical cycloplegic SER residual used by the current constrained fitter."
+      },
+      "reason_codes": []
+    },
+    "keratometry": {
+      "channel": "keratometry",
+      "observation_class": "K_CANONICAL",
+      "support_status": "supported",
+      "canonical_for_fit": true,
+      "partial_constraint_only": false,
+      "blocks_structural_claims": false,
+      "observed_value": 43.0,
+      "fit_value": 43.0,
+      "residual_tolerance": {
+        "channel": "keratometry",
+        "observation_class": "K_CANONICAL",
+        "unit": "D",
+        "nominal_sigma": 0.25,
+        "heteroscedastic_hooks": ["device_stack", "operator_session"],
+        "notes": "Canonical keratometry tolerance for exogenous n_ref support."
+      },
+      "reason_codes": []
+    }
+  }
+}

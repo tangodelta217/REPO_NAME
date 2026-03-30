@@ -1,0 +1,31 @@
+{
+  "schema_id": "paper2.parameter_recovery_error.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "parameter_recovery_error",
+  "contract_id": "paper2.parameter_recovery_error.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "sample_count",
+    "evaluable_count",
+    "blocked_count",
+    "empty_stratum"
+  ],
+  "integer_columns": ["horizon_months", "sample_count", "evaluable_count", "blocked_count"],
+  "float_columns": [
+    "mean_parameter_recovery_error",
+    "min_parameter_recovery_error",
+    "max_parameter_recovery_error"
+  ],
+  "enum_columns": {
+    "analysis_track": ["primary_D", "sensitivity_only"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"]
+  },
+  "unique_by": ["analysis_track", "regime", "horizon_months", "device_stratum"],
+  "expected_metric": "parameter_recovery_error",
+  "allow_extra_columns": true
+}

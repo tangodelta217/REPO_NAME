@@ -1,0 +1,26 @@
+{
+  "site_id": "SITE-MADRID-01",
+  "devices": [
+    {
+      "device_role": "axial_length",
+      "manufacturer": "DemoCorp",
+      "model": "AXL-1000",
+      "software_version": "3.2.1",
+      "site_device_id": "AXL-MAD-01"
+    },
+    {
+      "device_role": "refraction",
+      "manufacturer": "DemoCorp",
+      "model": "REF-200",
+      "software_version": "5.0.0",
+      "site_device_id": "REF-MAD-03"
+    },
+    {
+      "device_role": "keratometry",
+      "manufacturer": "DemoCorp",
+      "model": "KER-300",
+      "software_version": "2.4.0",
+      "site_device_id": "KER-MAD-02"
+    }
+  ]
+}

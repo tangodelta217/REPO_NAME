@@ -1,0 +1,74 @@
+{
+  "contract_version": "pilot-site-opening-mock-audit-input-v1",
+  "site_id": "SITE-TEMPLATE-01",
+  "expected_verdict": "site_opening_partial",
+  "site_inventory_path": "site_opening_inventory_example.json",
+  "pilot_site_packet_template_dir": "../pilot_site_packet",
+  "site_device_qualification": {
+    "contract_version": "site-device-qualification-v1",
+    "site_id": "SITE-TEMPLATE-01",
+    "qualification_record_id": "QUAL-TEMPLATE-PARTIAL-001",
+    "protocol_id": "pilot_measurement_protocol_v1",
+    "review_date": "2026-03-29",
+    "reviewer_role": "site_qc_lead",
+    "site_protocol_status": "complete",
+    "operator_training_status": "complete",
+    "canonical_measurement_sequence": [
+      {
+        "device_role": "axial_length",
+        "expected_order": 1
+      },
+      {
+        "device_role": "refraction",
+        "expected_order": 2
+      },
+      {
+        "device_role": "keratometry",
+        "expected_order": 3
+      }
+    ],
+    "qualified_devices": [
+      {
+        "device_role": "axial_length",
+        "manufacturer": "DemoCorp",
+        "model": "AXL-1000",
+        "software_version": "3.2.1",
+        "site_device_id": "AXL-TEMPLATE-01",
+        "qualification_status": "qualified_same_stack",
+        "calibration_date": "2026-03-01",
+        "serial_hash": "hash-axl-template"
+      },
+      {
+        "device_role": "refraction",
+        "manufacturer": "DemoCorp",
+        "model": "REF-200",
+        "software_version": "5.0.0",
+        "site_device_id": "REF-TEMPLATE-01",
+        "qualification_status": "qualified_same_stack",
+        "calibration_date": "2026-03-01",
+        "serial_hash": "hash-ref-template"
+      },
+      {
+        "device_role": "keratometry",
+        "manufacturer": "DemoCorp",
+        "model": "KER-300",
+        "software_version": "2.4.0",
+        "site_device_id": "KER-TEMPLATE-01",
+        "qualification_status": "qualified_after_software_review",
+        "calibration_date": "2026-03-01",
+        "serial_hash": "hash-ker-template"
+      }
+    ],
+    "harmonization_records": [
+      {
+        "device_role": "keratometry",
+        "previous_site_device_id": "KER-TEMPLATE-LEGACY-01",
+        "current_site_device_id": "KER-TEMPLATE-01",
+        "harmonization_status": "harmonized_cross_stack",
+        "evidence_ref": "SITE-TEMPLATE-01-HARM-2026-03",
+        "local_numeric_correction_available": false
+      }
+    ],
+    "notes_deidentified": "Synthetic partial example: documented cross-stack review exists, but opening remains degraded to review-only."
+  }
+}

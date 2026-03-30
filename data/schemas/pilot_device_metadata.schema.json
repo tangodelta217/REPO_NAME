@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PilotDeviceMetadataRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "device_role",
+    "manufacturer",
+    "model",
+    "software_version",
+    "site_device_id",
+    "operator_code",
+    "measurement_order",
+    "time_of_day_local",
+    "harmonization_status"
+  ],
+  "properties": {
+    "device_role": {
+      "type": "string",
+      "enum": [
+        "axial_length",
+        "refraction",
+        "keratometry"
+      ]
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "software_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operator_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "time_of_day_local": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "harmonization_status": {
+      "type": "string",
+      "enum": [
+        "canonical_same_stack",
+        "harmonized_cross_stack",
+        "mixed_unharmonized",
+        "unknown"
+      ]
+    },
+    "same_hardware_as_previous_visit": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "same_software_as_previous_visit": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "calibration_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "serial_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

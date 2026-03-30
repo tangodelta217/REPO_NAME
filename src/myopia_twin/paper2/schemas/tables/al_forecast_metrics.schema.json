@@ -1,0 +1,29 @@
+{
+  "schema_id": "paper2.al_forecast_metrics.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "al_forecast_metrics",
+  "contract_id": "paper2.al_forecast_metrics.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "sample_count",
+    "mean_absolute_error"
+  ],
+  "integer_columns": ["horizon_months", "sample_count"],
+  "float_columns": [
+    "mean_absolute_error",
+    "bootstrap_mean_absolute_error",
+    "bootstrap_min_absolute_error",
+    "bootstrap_max_absolute_error"
+  ],
+  "enum_columns": {
+    "analysis_track": ["scientific"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"]
+  },
+  "expected_metric": "AL_forecast_MAE_mm",
+  "allow_extra_columns": true
+}

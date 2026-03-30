@@ -1,0 +1,418 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Bilingual schema policy: legacy filename retained during canonical cutover. Public payload shape now follows the canonical reporting/output contract.",
+  "x_schema_dialect_policy": {
+    "policy_version": "schema-dialect-and-naming-normalization-v1",
+    "mode": "bilingual_schema_policy",
+    "policy_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+    "dialect_role": "reporting_runtime_compat_contract"
+  },
+  "title": "CounterfactualOutputContractV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "output_scope",
+    "patient_id",
+    "eye",
+    "status",
+    "regime_detected",
+    "unsupported_reason",
+    "source_fit_contract_version",
+    "source_observed_environment_context",
+    "fit_support_status",
+    "set_valued_support_status",
+    "observed_data",
+    "fitted_or_fixed_parameters",
+    "counterfactual_scenarios",
+    "ranking",
+    "warnings_and_disclaimers",
+    "fit_summary",
+    "traceability"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "counterfactual-output-contract-v1"
+    },
+    "output_scope": {
+      "type": "string",
+      "const": "model_conditioned_non_causal"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "eye": {
+      "type": "string",
+      "enum": ["OD", "OS"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["supported", "low_confidence", "unsupported_for_individual_fit", "data_quality_blocked"]
+    },
+    "regime_detected": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"]
+    },
+    "unsupported_reason": {
+      "type": ["string", "null"]
+    },
+    "source_fit_contract_version": {
+      "type": ["string", "null"]
+    },
+    "source_observed_environment_context": {
+      "$ref": "#/definitions/environmentContextPassthroughOrNull"
+    },
+    "fit_support_status": {
+      "type": ["string", "null"],
+      "enum": ["supported", "low_confidence", "blocked", null]
+    },
+    "set_valued_support_status": {
+      "type": ["string", "null"],
+      "enum": ["supported", "low_confidence", "blocked", null]
+    },
+    "observed_data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "visit_index",
+          "age_years",
+          "months_from_baseline",
+          "axial_length_mm",
+          "spherical_equivalent_D",
+          "keratometry_D",
+          "treatment_class",
+          "adherence_effective",
+          "cycloplegia_status",
+          "refraction_class",
+          "observational_quality_flags",
+          "environment_context"
+        ],
+        "properties": {
+          "visit_index": {"type": "integer", "minimum": 0},
+          "age_years": {"type": ["number", "null"]},
+          "months_from_baseline": {"type": "number"},
+          "axial_length_mm": {"type": ["number", "null"]},
+          "spherical_equivalent_D": {"type": "number"},
+          "keratometry_D": {"type": ["number", "null"]},
+          "treatment_class": {"type": "string"},
+          "adherence_effective": {"type": ["number", "null"]},
+          "cycloplegia_status": {"type": "string", "enum": ["complete", "partial", "none", "unknown"]},
+          "refraction_class": {"type": "string", "enum": ["canonical", "noncanonical"]},
+          "observational_quality_flags": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "environment_context": {"$ref": "#/definitions/environmentContextPassthrough"}
+        }
+      }
+    },
+    "fitted_or_fixed_parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["child_level", "frozen_population"],
+      "properties": {
+        "child_level": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/parameterEntry"}
+        },
+        "frozen_population": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/parameterEntry"}
+        }
+      }
+    },
+    "counterfactual_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_name",
+          "description",
+          "ranking_enabled",
+          "experimental",
+          "modality_class",
+          "predicted_structural_effect",
+          "predicted_direct_optical_effect",
+          "combined_output_projection"
+        ],
+        "properties": {
+          "scenario_name": {"type": "string"},
+          "description": {"type": "string"},
+          "ranking_enabled": {"type": "boolean"},
+          "experimental": {"type": "boolean"},
+          "modality_class": {"type": "string"},
+          "predicted_structural_effect": {"$ref": "#/definitions/scenarioProjection"},
+          "predicted_direct_optical_effect": {"$ref": "#/definitions/scenarioProjection"},
+          "combined_output_projection": {"$ref": "#/definitions/scenarioProjection"}
+        }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "co_reported_secondary_output",
+        "individualized_ranking_emitted",
+        "ordered_scenarios",
+        "preview_order_not_for_individual_ranking",
+        "ranked_rows",
+        "robust_counterfactual_status",
+        "robust_counterfactual_reasons",
+        "excluded_from_default_ranking"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "const": "axial_length_primary"
+        },
+        "co_reported_secondary_output": {
+          "type": "string",
+          "const": "spherical_equivalent_secondary"
+        },
+        "individualized_ranking_emitted": {"type": "boolean"},
+        "ordered_scenarios": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "preview_order_not_for_individual_ranking": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "ranked_rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scenario_name",
+              "rank_by_axial_length",
+              "final_axial_length_mm",
+              "co_reported_spherical_equivalent_D"
+            ],
+            "properties": {
+              "scenario_name": {"type": "string"},
+              "rank_by_axial_length": {"type": "integer", "minimum": 1},
+              "final_axial_length_mm": {"type": "number"},
+              "co_reported_spherical_equivalent_D": {"type": "number"}
+            }
+          }
+        },
+        "robust_counterfactual_status": {
+          "type": "string",
+          "enum": ["evaluable", "gray_zone", "abstain"]
+        },
+        "robust_counterfactual_reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "excluded_from_default_ranking": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "warnings_and_disclaimers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifiability_warnings",
+        "provenance_warnings",
+        "low_confidence_reasons",
+        "non_identifiability_causes",
+        "disclaimers"
+      ],
+      "properties": {
+        "identifiability_warnings": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "provenance_warnings": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "low_confidence_reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "non_identifiability_causes": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "disclaimers": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "fit_summary": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "objective_gap_ratio",
+        "best_objective_value",
+        "admissible_member_count",
+        "admissible_theta",
+        "profile_diagnostics",
+        "low_confidence_reasons",
+        "last_visit_age_years",
+        "last_visit_keratometry_D"
+      ],
+      "properties": {
+        "objective_gap_ratio": {"type": "number"},
+        "best_objective_value": {"type": "number"},
+        "admissible_member_count": {"type": "integer", "minimum": 1},
+        "admissible_theta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mu0_mm_per_month",
+            "q_eff_per_month",
+            "response_gain_mm_per_month"
+          ],
+          "properties": {
+            "mu0_mm_per_month": {"$ref": "#/definitions/parameterInterval"},
+            "q_eff_per_month": {
+              "anyOf": [
+                {"$ref": "#/definitions/parameterInterval"},
+                {"type": "null"}
+              ]
+            },
+            "response_gain_mm_per_month": {
+              "anyOf": [
+                {"$ref": "#/definitions/parameterInterval"},
+                {"type": "null"}
+              ]
+            }
+          }
+        },
+        "profile_diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "q_eff_profile_gap_ratio",
+            "response_gain_profile_gap_ratio"
+          ],
+          "properties": {
+            "q_eff_profile_gap_ratio": {"type": ["number", "null"]},
+            "response_gain_profile_gap_ratio": {"type": ["number", "null"]}
+          }
+        },
+        "low_confidence_reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "last_visit_age_years": {"type": "number"},
+        "last_visit_keratometry_D": {"type": ["number", "null"]}
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_data",
+        "source_observed_environment_context",
+        "counterfactual_runner",
+        "set_valued_basis",
+        "robust_ranking",
+        "warnings_and_disclaimers",
+        "markdown_renderer"
+      ],
+      "properties": {
+        "observed_data": {"type": "string"},
+        "source_observed_environment_context": {"type": "string"},
+        "counterfactual_runner": {"type": "string"},
+        "set_valued_basis": {"type": "string"},
+        "robust_ranking": {"type": "string"},
+        "warnings_and_disclaimers": {"type": "string"},
+        "markdown_renderer": {"type": "string"}
+      }
+    }
+  },
+  "definitions": {
+    "environmentContextPassthrough": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outdoor_time_band",
+        "near_work_band",
+        "light_exposure_context",
+        "school_intensity_proxy",
+        "normalization_flags"
+      ],
+      "properties": {
+        "outdoor_time_band": {"type": ["string", "null"]},
+        "near_work_band": {"type": ["string", "null"]},
+        "light_exposure_context": {"type": ["string", "null"]},
+        "school_intensity_proxy": {"type": ["string", "null"]},
+        "normalization_flags": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "environmentContextPassthroughOrNull": {
+      "anyOf": [
+        {"$ref": "#/definitions/environmentContextPassthrough"},
+        {"type": "null"}
+      ]
+    },
+    "parameterEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "status", "unit"],
+      "properties": {
+        "name": {"type": "string"},
+        "value": {
+          "anyOf": [
+            {"type": "number"},
+            {"type": "string"},
+            {"type": "boolean"},
+            {
+              "type": "array",
+              "items": {"type": "number"}
+            },
+            {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          ]
+        },
+        "status": {"type": "string"},
+        "unit": {"type": "string"},
+        "interpretation_guardrail": {"type": "string"},
+        "absolute_clinical_efficacy_claim": {"type": "boolean"}
+      }
+    },
+    "scenarioProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "final_axial_length_mm",
+        "final_spherical_equivalent_D",
+        "delta_vs_no_treatment_axial_length_mm",
+        "delta_vs_no_treatment_spherical_equivalent_D"
+      ],
+      "properties": {
+        "final_axial_length_mm": {"type": "number"},
+        "final_spherical_equivalent_D": {"type": "number"},
+        "delta_vs_no_treatment_axial_length_mm": {"type": "number"},
+        "delta_vs_no_treatment_spherical_equivalent_D": {"type": "number"}
+      }
+    },
+    "parameterInterval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lower", "upper", "width"],
+      "properties": {
+        "lower": {"type": "number"},
+        "upper": {"type": "number"},
+        "width": {"type": "number"}
+      }
+    }
+  }
+}

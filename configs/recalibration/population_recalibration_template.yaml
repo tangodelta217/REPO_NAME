@@ -1,0 +1,57 @@
+scaffold_version: local-recalibration-scaffold-v1
+frozen_population_version: population-v1
+frozen_population_path: data/priors/frozen_population_v1.json
+frozen_population_lineage_path: data/priors/frozen_population_v1_lineage.json
+required_context_of_use: COU_PILOT_DATA_INGESTION
+intent: local_operating_point_recalibration_planning_only
+
+site_artifacts:
+  site_device_qualification_closed: false
+  device_harmonization_policy_closed: true
+  pilot_site_starter_packet_closed: true
+  local_device_inventory_resolved: false
+  no_numeric_cross_device_correction_required: true
+
+canonicality_filters:
+  require_axial_length: true
+  require_provenance_closed: true
+  exclude_mixed_device_unharmonized: true
+  exclude_washout_incomplete: true
+  exclude_ortho_k_optical_contamination: true
+  require_complete_cycloplegia_for_ser: true
+  same_device_same_software_preferred: true
+  minimum_interpretable_visits_per_subject: 2
+  preferred_interpretable_visits_per_subject: 3
+
+data_readiness:
+  real_deidentified_dataset_attached: false
+  dataset_manifest_path: null
+  declared_subject_count: 0
+  declared_canonical_subject_count: 0
+  minimum_interpretable_visits_observed: 0
+  notes: >
+    Dry-run template only. Subject counts remain zero until a real deidentified cohort is
+    attached and adjudicated under canonicality/QC rules. This template does not imply any
+    validated sample size threshold.
+
+candidate_families_first_wave:
+  - reference.L_em_family
+  - reference.SE_em_family
+  - reference.keratometry_reference_D
+  - reference.se_keratometry_slope_D_per_D
+
+families_explicitly_not_first_wave:
+  - nominal_population.beta_C_signature
+  - nominal_population.beta_N_signature
+  - nominal_population.rho_C
+  - nominal_population.rho_N
+  - nominal_population.lambda_mu_per_year
+  - child_parameter_box
+
+prohibited_claims:
+  - external_validation_completed
+  - clinical_readiness
+  - comparative_efficacy_truth
+  - synthetic_as_real_recalibration_evidence
+  - universal_population_norm
+  - clinical_decision_support_enablement

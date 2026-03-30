@@ -1,0 +1,44 @@
+{
+  "schema_id": "paper2.ranking_bundle_contract.schema",
+  "schema_version": "1.0.0",
+  "bundle_contract_id": "paper2.ranking_bundle_contract.v1",
+  "bundle_contract_version": "paper2-ranking-bundle-contract-v1",
+  "format": "bundle_descriptor_v1",
+  "bundle_kind": "paper2_ranking_bundle",
+  "allowed_producer_ids": [
+    "myopia_twin.cli.run_paper2_ranking"
+  ],
+  "provenance_sidecar_filename": "artifact_bundle_provenance.json",
+  "consumer_scope": "paper2_acceptance_snapshot",
+  "allow_extra_unconsumed_outputs": true,
+  "required_output_artifacts": [
+    {
+      "artifact_kind": "treatment_provenance_manifest",
+      "role": "treatment_provenance_manifest",
+      "required": true,
+      "relative_path": "treatment_provenance_manifest.json",
+      "expected_schema_id": "paper2.treatment_provenance_manifest.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "ranking_stability_table",
+      "role": "ranking_stability_table",
+      "required": true,
+      "relative_path": "ranking_stability_table.csv",
+      "expected_schema_id": "paper2.ranking_stability_table.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "ranking_block_reasons",
+      "role": "ranking_block_reasons",
+      "required": true,
+      "relative_path": "ranking_block_reasons.csv",
+      "expected_schema_id": "paper2.ranking_block_reasons.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    }
+  ],
+  "optional_output_artifacts": []
+}

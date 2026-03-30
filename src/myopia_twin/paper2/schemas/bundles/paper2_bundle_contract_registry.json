@@ -1,0 +1,41 @@
+{
+  "schema_id": "paper2.bundle_contract_registry.schema",
+  "schema_version": "1.0.0",
+  "registry_id": "paper2.bundle_contract_registry",
+  "registry_version": "1.0.0",
+  "entries": [
+    {
+      "bundle_contract_id": "paper2.analysis_bundle_contract.v1",
+      "bundle_contract_version": "paper2-analysis-bundle-contract-v1",
+      "schema_id": "paper2.analysis_bundle_contract.schema",
+      "schema_version": "1.0.0",
+      "schema_relative_path": "bundles/analysis_bundle_contract.schema.json",
+      "bundle_kind": "paper2_analysis_bundle",
+      "allowed_producer_ids": [
+        "myopia_twin.cli.run_paper2_analysis"
+      ]
+    },
+    {
+      "bundle_contract_id": "paper2.ranking_bundle_contract.v1",
+      "bundle_contract_version": "paper2-ranking-bundle-contract-v1",
+      "schema_id": "paper2.ranking_bundle_contract.schema",
+      "schema_version": "1.0.0",
+      "schema_relative_path": "bundles/ranking_bundle_contract.schema.json",
+      "bundle_kind": "paper2_ranking_bundle",
+      "allowed_producer_ids": [
+        "myopia_twin.cli.run_paper2_ranking"
+      ]
+    },
+    {
+      "bundle_contract_id": "paper2.synthetic_recovery_bundle_contract.v1",
+      "bundle_contract_version": "paper2-synthetic-recovery-bundle-contract-v1",
+      "schema_id": "paper2.synthetic_recovery_bundle_contract.schema",
+      "schema_version": "1.0.0",
+      "schema_relative_path": "bundles/synthetic_recovery_bundle_contract.schema.json",
+      "bundle_kind": "paper2_synthetic_recovery_bundle",
+      "allowed_producer_ids": [
+        "myopia_twin.cli.run_paper2_synthetic_recovery"
+      ]
+    }
+  ]
+}

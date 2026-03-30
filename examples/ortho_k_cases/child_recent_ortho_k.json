@@ -1,0 +1,23 @@
+{
+  "case_id": "child_recent_ortho_k",
+  "description": "Nino sintetico con ortho-k reciente y washout no cerrado por policy del repo.",
+  "observation_provenance": {
+    "orthokeratology_current_or_recent": true,
+    "orthokeratology_on_treatment": true,
+    "washout_status": "incomplete",
+    "washout_hours": 12.0,
+    "optical_contamination_status": "present"
+  },
+  "expected_policy": {
+    "phase": "on_treatment",
+    "structural_al_interpretability": "supported",
+    "refractive_canonicality": "blocked",
+    "corneal_topographic_canonicality": "blocked",
+    "native_eye_recovered": false,
+    "flags": [
+      "native_eye_not_recovered",
+      "ortho_k_optical_contamination",
+      "washout_incomplete"
+    ]
+  }
+}

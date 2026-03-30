@@ -1,0 +1,25 @@
+{
+  "schema_id": "paper2.synthetic_recovery_results.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "synthetic_recovery_results",
+  "contract_id": "paper2.synthetic_recovery_results.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "synthetic_patient_id",
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "recovery_support_status"
+  ],
+  "integer_columns": ["horizon_months"],
+  "float_columns": ["parameter_recovery_error"],
+  "enum_columns": {
+    "analysis_track": ["primary_D", "sensitivity_only"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"],
+    "recovery_support_status": ["evaluable", "blocked"]
+  },
+  "unique_by": ["synthetic_patient_id"],
+  "allow_extra_columns": true
+}

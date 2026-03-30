@@ -1,0 +1,10 @@
+{
+  "translator_id": "summarized_posterior_contour_v1",
+  "payload": {
+    "source_id": "contour-summary-001",
+    "acquisition_quality": "usable",
+    "provenance_complete": true,
+    "contour_class": "pathologic_like",
+    "posterior_staphyloma_suspected": "present"
+  }
+}

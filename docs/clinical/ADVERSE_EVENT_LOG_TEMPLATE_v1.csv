@@ -1,0 +1,1 @@
+event_id,site_id,study_subject_id,related_visit_id,event_date,event_type,severity,serious_event,suspected_related_to,action_taken,referral_required,outcome_status,reported_by_role,narrative_deidentified

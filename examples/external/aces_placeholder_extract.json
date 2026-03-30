@@ -1,0 +1,136 @@
+{
+  "dataset_id": "aces_anyang_childhood_eye_study",
+  "contract_version": "aces-extract-placeholder-v1",
+  "source_release": "authorized-placeholder-no-real-data",
+  "patients": [
+    {
+      "source_patient_id": "ACES-DEMO-0001",
+      "date_of_birth": "2004-03-15",
+      "sex": "female",
+      "ethnicity_bucket": null,
+      "parental_myopia_count": 1,
+      "visits": [
+        {
+          "visit_label": "baseline",
+          "visit_date": "2011-09-20",
+          "cycloplegia_status": "complete",
+          "device_session_context": {
+            "mixed_device_with_previous_visits": false,
+            "software_changed_since_previous_visit": false
+          },
+          "device_metadata": [
+            {
+              "device_role": "axial_length",
+              "manufacturer": "ExampleCorp",
+              "model": "Lenstar-LS900",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-AXL-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 1,
+              "time_of_day_local": "09:00",
+              "harmonization_status": "canonical_same_stack"
+            },
+            {
+              "device_role": "refraction",
+              "manufacturer": "ExampleCorp",
+              "model": "OpenField-AR",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-REF-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 2,
+              "time_of_day_local": "09:15",
+              "harmonization_status": "canonical_same_stack"
+            },
+            {
+              "device_role": "keratometry",
+              "manufacturer": "ExampleCorp",
+              "model": "K-Unit-01",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-K-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 3,
+              "time_of_day_local": "09:20",
+              "harmonization_status": "canonical_same_stack"
+            }
+          ],
+          "eyes": [
+            {
+              "eye": "OD",
+              "axial_length_mm": 22.91,
+              "spherical_equivalent_cycloplegic_D": -0.50,
+              "cycloplegia_flag": true,
+              "keratometry_D": 43.40
+            },
+            {
+              "eye": "OS",
+              "axial_length_mm": 22.95,
+              "spherical_equivalent_cycloplegic_D": -0.62,
+              "cycloplegia_flag": true,
+              "keratometry_D": 43.55
+            }
+          ]
+        },
+        {
+          "visit_label": "followup_12m",
+          "visit_date": "2012-09-20",
+          "cycloplegia_status": "complete",
+          "device_session_context": {
+            "mixed_device_with_previous_visits": false,
+            "software_changed_since_previous_visit": false
+          },
+          "device_metadata": [
+            {
+              "device_role": "axial_length",
+              "manufacturer": "ExampleCorp",
+              "model": "Lenstar-LS900",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-AXL-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 1,
+              "time_of_day_local": "09:05",
+              "harmonization_status": "canonical_same_stack"
+            },
+            {
+              "device_role": "refraction",
+              "manufacturer": "ExampleCorp",
+              "model": "OpenField-AR",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-REF-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 2,
+              "time_of_day_local": "09:20",
+              "harmonization_status": "canonical_same_stack"
+            },
+            {
+              "device_role": "keratometry",
+              "manufacturer": "ExampleCorp",
+              "model": "K-Unit-01",
+              "software_version": "1.0.0",
+              "site_device_id": "ACES-K-01",
+              "operator_code": "OP-ACES-01",
+              "measurement_order": 3,
+              "time_of_day_local": "09:25",
+              "harmonization_status": "canonical_same_stack"
+            }
+          ],
+          "eyes": [
+            {
+              "eye": "OD",
+              "axial_length_mm": 23.08,
+              "spherical_equivalent_cycloplegic_D": -0.82,
+              "cycloplegia_flag": true,
+              "keratometry_D": 43.36
+            },
+            {
+              "eye": "OS",
+              "axial_length_mm": 23.13,
+              "spherical_equivalent_cycloplegic_D": -0.94,
+              "cycloplegia_flag": true,
+              "keratometry_D": 43.50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

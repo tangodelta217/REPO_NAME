@@ -1,0 +1,49 @@
+{
+  "@context": "https://codemeta.github.io/terms/",
+  "@type": "SoftwareSourceCode",
+  "name": "Myopia Digital Twin",
+  "version": "0.1.0",
+  "description": "Research-only deterministic digital twin for pediatric myopia progression with provenance-aware observation, set-valued inference, synthetic benchmarking, and governed release artifacts.",
+  "applicationCategory": "Research Software",
+  "keywords": [
+    "pediatric myopia",
+    "digital twin",
+    "axial length",
+    "state-space model",
+    "set-valued inference",
+    "counterfactual analysis",
+    "provenance-aware observation",
+    "research software"
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "runtimePlatform": "Python >=3.10",
+  "softwareRequirements": [
+    "jsonschema>=4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Carolina",
+      "familyName": "Picotti",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Hospital Santa Bárbara, Puertollano, Spain"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Mariano",
+      "familyName": "Millañanco",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Universidad de Sevilla, Seville, Spain"
+      }
+    }
+  ],
+  "codeRepository": "HUMAN_INPUT_REQUIRED_REPOSITORY_URL",
+  "citation": "Preprint source in preprints/arxiv_p1/P1_ARXIV_MAIN.md: A Deterministic State-Space Digital Twin for Pediatric Axial Myopia: Provenance-Aware Observation, Set-Valued Inference, and Falsifiable Scenario Analysis. DOI not fixed in the repo.",
+  "releaseNotes": "Current repo posture: internal_research_v1_non_clinical; research-only; no clinical decision support claims.",
+  "softwareHelp": "README.md"
+}

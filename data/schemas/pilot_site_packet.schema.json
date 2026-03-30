@@ -1,0 +1,551 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Starter packet contract for deidentified pilot-site onboarding templates. Visit templates are further validated against pilot_visit.schema.json by runtime helper.",
+  "x_schema_dialect_policy": {
+    "policy_version": "schema-dialect-and-naming-normalization-v1",
+    "mode": "bilingual_schema_policy",
+    "policy_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+    "dialect_role": "pilot_visit_runtime_compat_contract"
+  },
+  "title": "PilotSiteStarterPacketV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "packet_id",
+    "site_id",
+    "last_verified_by_prompt",
+    "templates"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "pilot-site-starter-packet-v1"
+    },
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "last_verified_by_prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "templates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_inventory_template",
+        "baseline_visit_template",
+        "followup_visit_template",
+        "ortho_k_washout_sequence_template",
+        "cycloplegia_exception_template",
+        "adverse_event_link_template"
+      ],
+      "properties": {
+        "site_inventory_template": {
+          "$ref": "#/definitions/site_inventory_template"
+        },
+        "baseline_visit_template": {
+          "$ref": "#/definitions/pilot_visit_template"
+        },
+        "followup_visit_template": {
+          "$ref": "#/definitions/pilot_visit_template"
+        },
+        "ortho_k_washout_sequence_template": {
+          "$ref": "#/definitions/ortho_k_washout_sequence_template"
+        },
+        "cycloplegia_exception_template": {
+          "$ref": "#/definitions/cycloplegia_exception_template"
+        },
+        "adverse_event_link_template": {
+          "$ref": "#/definitions/adverse_event_link_template"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "site_inventory_device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_role",
+        "manufacturer",
+        "model",
+        "software_version",
+        "site_device_id",
+        "qualification_status",
+        "calibration_date",
+        "serial_hash"
+      ],
+      "properties": {
+        "device_role": {
+          "type": "string",
+          "enum": [
+            "axial_length",
+            "refraction",
+            "keratometry"
+          ]
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "software_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site_device_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualification_status": {
+          "type": "string",
+          "enum": [
+            "qualified_same_stack",
+            "qualified_after_software_review",
+            "provisional_review_only",
+            "not_qualified"
+          ]
+        },
+        "calibration_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "serial_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "site_inventory_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "site_id",
+        "protocol_id",
+        "site_protocol_status",
+        "operator_training_status",
+        "device_inventory"
+      ],
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "pilot-site-inventory-template-v1"
+        },
+        "site_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site_protocol_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "operator_training_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "not_started",
+            "unknown"
+          ]
+        },
+        "device_inventory": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/site_inventory_device"
+          }
+        }
+      }
+    },
+    "pilot_visit_template": {
+      "type": "object",
+      "required": [
+        "study_subject_id",
+        "site_id",
+        "visit_id",
+        "visit_date",
+        "visit_order",
+        "patient_age_years",
+        "environment_context",
+        "refraction_context",
+        "device_session_context",
+        "device_metadata",
+        "treatment_context",
+        "adverse_event_context",
+        "quality_flags",
+        "eyes"
+      ]
+    },
+    "cycloplegia_exception_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "study_subject_id",
+        "site_id",
+        "related_visit_id",
+        "refraction_context"
+      ],
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "pilot-cycloplegia-exception-template-v1"
+        },
+        "study_subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_visit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refraction_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "refraction_class",
+            "cycloplegia_status",
+            "canonical_deviation_reason",
+            "cycloplegia_exception"
+          ],
+          "properties": {
+            "refraction_class": {
+              "type": "string",
+              "enum": [
+                "canonical",
+                "noncanonical"
+              ]
+            },
+            "cycloplegia_status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "none",
+                "unknown"
+              ]
+            },
+            "canonical_deviation_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cycloplegia_exception": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "reason_code",
+                "note_deidentified"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "documented_exception",
+                    "unknown"
+                  ]
+                },
+                "reason_code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    null,
+                    "contraindicated",
+                    "declined",
+                    "logistics_unavailable",
+                    "protocol_deviation",
+                    "unknown"
+                  ]
+                },
+                "note_deidentified": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ortho_k_washout_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "related_visit_id",
+        "phase",
+        "current_or_recent_use",
+        "washout_status",
+        "washout_hours",
+        "optical_contamination_status",
+        "refraction_class",
+        "cycloplegia_status",
+        "expected_quality_flags",
+        "note_deidentified"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_visit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "recent_use_detected",
+            "washout_incomplete",
+            "recovered_native_eye"
+          ]
+        },
+        "current_or_recent_use": {
+          "type": "boolean"
+        },
+        "washout_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "complete",
+            "incomplete",
+            "unknown"
+          ]
+        },
+        "washout_hours": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "optical_contamination_status": {
+          "type": "string",
+          "enum": [
+            "none",
+            "possible",
+            "present",
+            "unknown"
+          ]
+        },
+        "refraction_class": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "noncanonical"
+          ]
+        },
+        "cycloplegia_status": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "none",
+            "unknown"
+          ]
+        },
+        "expected_quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note_deidentified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ortho_k_washout_sequence_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "study_subject_id",
+        "site_id",
+        "sequence_id",
+        "treatment_class",
+        "steps"
+      ],
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "pilot-ortho-k-washout-sequence-template-v1"
+        },
+        "study_subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatment_class": {
+          "type": "string",
+          "enum": [
+            "orthokeratology"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/ortho_k_washout_step"
+          }
+        }
+      }
+    },
+    "adverse_event_link_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "study_subject_id",
+        "site_id",
+        "related_visit_id",
+        "adverse_event_context",
+        "sidecar_minimum_record"
+      ],
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "pilot-adverse-event-link-template-v1"
+        },
+        "study_subject_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_visit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adverse_event_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "event_ids"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "none_reported",
+                "reported_in_sidecar",
+                "not_captured",
+                "unknown"
+              ]
+            },
+            "event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "sidecar_minimum_record": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event_id",
+            "event_date",
+            "event_type",
+            "severity",
+            "serious_event",
+            "suspected_related_to",
+            "action_taken",
+            "referral_required",
+            "outcome_status",
+            "narrative_deidentified"
+          ],
+          "properties": {
+            "event_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "event_type": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string"
+            },
+            "serious_event": {
+              "type": "boolean"
+            },
+            "suspected_related_to": {
+              "type": "string"
+            },
+            "action_taken": {
+              "type": "string"
+            },
+            "referral_required": {
+              "type": "boolean"
+            },
+            "outcome_status": {
+              "type": "string"
+            },
+            "narrative_deidentified": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reported_by_role": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

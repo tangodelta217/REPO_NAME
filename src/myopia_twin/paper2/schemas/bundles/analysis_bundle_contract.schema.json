@@ -1,0 +1,71 @@
+{
+  "schema_id": "paper2.analysis_bundle_contract.schema",
+  "schema_version": "1.0.0",
+  "bundle_contract_id": "paper2.analysis_bundle_contract.v1",
+  "bundle_contract_version": "paper2-analysis-bundle-contract-v1",
+  "format": "bundle_descriptor_v1",
+  "bundle_kind": "paper2_analysis_bundle",
+  "allowed_producer_ids": [
+    "myopia_twin.cli.run_paper2_analysis"
+  ],
+  "provenance_sidecar_filename": "artifact_bundle_provenance.json",
+  "consumer_scope": "paper2_acceptance_snapshot",
+  "allow_extra_unconsumed_outputs": true,
+  "required_output_artifacts": [
+    {
+      "artifact_kind": "bootstrap_settings_manifest",
+      "role": "bootstrap_settings",
+      "required": true,
+      "relative_path": "bootstrap_settings_manifest.json",
+      "expected_schema_id": "paper2.bootstrap_settings_manifest.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "profile_likelihood_settings_manifest",
+      "role": "profile_likelihood_settings",
+      "required": true,
+      "relative_path": "profile_likelihood_settings_manifest.json",
+      "expected_schema_id": "paper2.profile_likelihood_settings_manifest.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "al_forecast_metrics",
+      "role": "al_forecast_metrics",
+      "required": true,
+      "relative_path": "al_forecast_metrics.csv",
+      "expected_schema_id": "paper2.al_forecast_metrics.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "se_forecast_metrics",
+      "role": "se_forecast_metrics",
+      "required": true,
+      "relative_path": "se_forecast_metrics.csv",
+      "expected_schema_id": "paper2.se_forecast_metrics.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "low_confidence_summary",
+      "role": "low_confidence_summary",
+      "required": true,
+      "relative_path": "low_confidence_summary.csv",
+      "expected_schema_id": "paper2.low_confidence_summary.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "identifiability_summary",
+      "role": "identifiability_summary",
+      "required": true,
+      "relative_path": "identifiability_summary.csv",
+      "expected_schema_id": "paper2.identifiability_summary.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    }
+  ],
+  "optional_output_artifacts": []
+}

@@ -1,0 +1,52 @@
+\section{Artifact Availability and Reproducibility Annex}
+\label{app:artifacts}
+
+This annex gives the short in-manuscript version of the companion-artifact and availability posture. The extended version remains the governed companion stack outside the main text so the paper does not duplicate the full ancillary pack.
+
+\subsection*{Short in-manuscript version}
+
+\texttt{P1_v2} is accompanied by a governed research-only companion surface for \textit{Myopia Digital Twin} (\texttt{version 0.1.0}). The companion includes synchronized software metadata, the \texttt{P1} ancillary pack, the credibility evidence pack, release-posture and context-of-use contracts, frozen-prior lineage manifests, and the pilot/site/device and multimodal governance surfaces that bound interpretation.
+
+The correct reading remains intentionally narrow:
+\begin{itemize}
+\item these artifacts improve auditability and reproducibility posture;
+\item they do not imply a DOI-backed software archive, a fixed canonical public repository URL, or an explicit reuse license already frozen by the repo;
+\item they do not imply validated software, clinical readiness, or deployment closure.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.27\textwidth} P{0.25\textwidth} P{0.38\textwidth}}
+\toprule
+\textbf{Surface} & \textbf{Current status} & \textbf{Short reading in \texttt{P1_v2}} \\
+\midrule
+Software metadata & synchronized and citable & research companion metadata only, not a public archive record \\
+\addlinespace
+Archive readiness & \texttt{metadata_ready_not_archivable} & archive facts remain incomplete because license, canonical repository URL, and manual archive route are still unresolved \\
+\addlinespace
+Public release candidate & \texttt{release_candidate_blocked} & public-facing companion wording is allowed, but final public software release positioning is not \\
+\addlinespace
+Clinical decision support & \texttt{blocked} & no care-facing recommendation or deployment claim \\
+\addlinespace
+Pilot ingestion & \texttt{partial} & pilot governance exists, but real local execution and a real adjudicated canonical freeze remain outside the closed artifact surface \\
+\addlinespace
+Multimodal translators & \texttt{authorized_research_only} & summarized/raw-light hint surfaces only; no image parsing, no sidecar-to-parameter inference, no validated translator claim \\
+\bottomrule
+\end{tabularx}
+\caption{Short manuscript-facing artifact and availability posture.}
+\end{table}
+
+\subsection*{Extended companion version}
+
+The extended governed sources remain:
+\begin{itemize}
+\item \texttt{docs/research/P1_ARTIFACT_PACK_v1.md}
+\item \texttt{release/p1_ancillary_pack/}
+\item \texttt{docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md}
+\item \texttt{docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md}
+\item \texttt{data/contracts/archive_readiness_status_v1.json}
+\item \texttt{data/contracts/public_release_candidate_status_v1.json}
+\end{itemize}
+
+This separation is deliberate. The manuscript stays readable, while the ancillary pack retains the full machine-readable and documentary detail.

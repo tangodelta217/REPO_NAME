@@ -1,0 +1,109 @@
+{
+  "contract_version": "p1-manuscript-submission-status-v1",
+  "evaluated_on": "2026-03-30",
+  "paper_id": "P1",
+  "manuscript_id": "P1_v2",
+  "journal_target": "Vision Research",
+  "status_vocabulary": [
+    "working_source",
+    "final_human_review_ready",
+    "submission_freeze_candidate",
+    "external_submission_ready",
+    "submission_blocked"
+  ],
+  "status": "submission_freeze_candidate",
+  "status_reason": "Point1 is closed: the live P1_v2 manuscript source now states that final human review is completed and that a submission-freeze candidate has been created. The point1 packet, freeze record, and status contract are synchronized, and the point1 submission preflight now passes. External submission still remains blocked because bibliography hardening and final editorial submission assembly are preserved as later steps.",
+  "human_review_completed": true,
+  "submission_freeze_status": "candidate_frozen",
+  "repo_local_human_review_ready": true,
+  "submission_freeze_candidate": true,
+  "external_submission_ready": false,
+  "external_submission_blockers": [
+    "bibliography_hardening_pending",
+    "final_editorial_submission_assembly_pending"
+  ],
+  "manuscript_status_line_synced": true,
+  "current_source_status_line": "Manuscript status: final human review completed; submission-freeze candidate created; not yet for external submission pending bibliography hardening and final editorial submission assembly.",
+  "manuscript_surface": {
+    "compiled_pdf_present": true,
+    "compiled_pdf_path": "papers/paper1/p1_v2/P1_v2_main.pdf",
+    "arxiv_source_bundle_present": true,
+    "arxiv_source_bundle_path": "release/p1_v2_arxiv/source_bundle/P1_v2_main.tex",
+    "submission_bundle_present": true,
+    "submission_bundle_manifest_path": "papers/paper1/submission_bundle/MANIFEST.md",
+    "submission_preflight_result": "pass_point1_scope"
+  },
+  "machine_evidence": {
+    "preflight_command": "python papers/common/tools/preflight_submission_bundle.py p1",
+    "preflight_exit_code": 0,
+    "preflight_blocking_unresolved_count": 0,
+    "preflight_acceptable_unresolved_count": 7,
+    "bundle_build_command": "python papers/common/tools/build_submission_bundle.py p1"
+  },
+  "open_blockers": [
+    "bibliography_hardening_pending",
+    "final_editorial_submission_assembly_pending"
+  ],
+  "open_blockers_detail": [
+    {
+      "blocker_id": "bibliography_hardening_pending",
+      "summary": "The final journal-style bibliography hardening step remains outside point1 and still needs to be completed before external submission.",
+      "evidence": [
+        "papers/common/SUBMISSION_MASTER_CHECKLIST.md",
+        "docs/implementation/P1_POINT1_CLOSEOUT_PLAN.md",
+        "papers/paper1/p1_v2/P1_v2_main.tex"
+      ]
+    },
+    {
+      "blocker_id": "final_editorial_submission_assembly_pending",
+      "summary": "The final editorial submission assembly step remains outside point1 and still needs to package bibliography, figures/tables, declarations, and portal-facing assets for external submission.",
+      "evidence": [
+        "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
+        "docs/implementation/P1_POINT1_CLOSEOUT_PLAN.md",
+        "papers/common/SUBMISSION_MASTER_CHECKLIST.md"
+      ]
+    }
+  ],
+  "public_release_boundary_snapshot": {
+    "archive_readiness_status": "metadata_ready_not_archivable",
+    "public_release_candidate_status": "release_candidate_blocked",
+    "license_frozen": false,
+    "canonical_public_repository_url_frozen": false,
+    "doi_assigned": false,
+    "archive_completion": false,
+    "validated_software": false,
+    "clinical_readiness": false
+  },
+  "evidence_established": [
+    "The active manuscript source now states that final human review is completed and that a submission-freeze candidate has been created.",
+    "A compiled P1_v2 PDF exists in the repo.",
+    "An arXiv-style source bundle exists in the repo.",
+    "The local submission bundle can be built and the point1 submission preflight now passes.",
+    "Archive/public software release facts remain unresolved and must stay unclaimed."
+  ],
+  "working_hypothesis": [
+    "The current manuscript source can move to external submission without reopening the scientific core once bibliography hardening and final editorial submission assembly are closed."
+  ],
+  "design_decision": [
+    "Track the current repo state as a candidate_frozen point1 closeout rather than as external_submission_ready.",
+    "Keep the manuscript status line synchronized to the point1-closeout wording."
+  ],
+  "speculation": [
+    "The eventual external submission may happen before DOI/public software archive closure, but that pathway is not frozen by the current repo state."
+  ],
+  "supporting_artifacts": [
+    "papers/paper1/p1_v2/P1_v2_main.tex",
+    "papers/paper1/p1_v2/P1_v2_main.pdf",
+    "docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md",
+    "docs/research/P1_V2_FINAL_CHANGELOG.md",
+    "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+    "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
+    "papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md",
+    "papers/paper1/submission_bundle/MANIFEST.md",
+    "data/contracts/archive_readiness_status_v1.json",
+    "data/contracts/public_release_candidate_status_v1.json",
+    "data/contracts/p1_claim_crosswalk_v1.json"
+  ],
+  "last_verified_by_prompt": "P111_P1_TRUE_POINT1_CLOSEOUT_REPAIR",
+  "next_recommended_action": "P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY"
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generation R collaboration extract placeholder",
+  "description": "Validation-only placeholder contract for an authorized Generation R collaboration extract prepared for Myopia Digital Twin planning. This is not a bundled real dataset and does not imply that a canonical ingest mapping is already frozen.",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "contract_version",
+    "children"
+  ],
+  "properties": {
+    "dataset_id": {
+      "const": "generation_r_rotterdam_cohort"
+    },
+    "contract_version": {
+      "const": "generation-r-extract-placeholder-v1"
+    },
+    "source_release": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "extract_scope_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "children": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_child_id",
+          "sex",
+          "visits"
+        ],
+        "properties": {
+          "source_child_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sex": {
+            "enum": [
+              "female",
+              "male",
+              "other",
+              "unknown"
+            ]
+          },
+          "ethnicity_bucket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visits": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "study_wave",
+                "age_years",
+                "axial_length_sampling_frame",
+                "corneal_sampling_frame",
+                "refraction_sampling_frame",
+                "cycloplegia_status",
+                "eyes"
+              ],
+              "properties": {
+                "study_wave": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visit_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "exam_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "age_years": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "axial_length_sampling_frame": {
+                  "enum": [
+                    "all_examined",
+                    "subsample",
+                    "unknown"
+                  ]
+                },
+                "corneal_sampling_frame": {
+                  "enum": [
+                    "all_examined",
+                    "subsample",
+                    "unknown"
+                  ]
+                },
+                "refraction_sampling_frame": {
+                  "enum": [
+                    "all_examined",
+                    "random_subsample",
+                    "clinically_indicated_subset",
+                    "unknown"
+                  ]
+                },
+                "cycloplegia_status": {
+                  "enum": [
+                    "complete",
+                    "partial",
+                    "none",
+                    "unknown"
+                  ]
+                },
+                "multimodal_sidecars": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "eye_mri_available": {
+                      "type": "boolean"
+                    },
+                    "retinal_or_other_ophthalmic_imaging_available": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "eyes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "eye",
+                      "axial_length_mm",
+                      "corneal_radius_mm"
+                    ],
+                    "properties": {
+                      "eye": {
+                        "enum": [
+                          "OD",
+                          "OS"
+                        ]
+                      },
+                      "axial_length_mm": {
+                        "type": "number",
+                        "minimum": 15,
+                        "maximum": 35
+                      },
+                      "corneal_radius_mm": {
+                        "type": "number",
+                        "minimum": 5,
+                        "maximum": 10
+                      },
+                      "spherical_equivalent_cycloplegic_D": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": -30,
+                        "maximum": 15
+                      },
+                      "cycloplegia_flag": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

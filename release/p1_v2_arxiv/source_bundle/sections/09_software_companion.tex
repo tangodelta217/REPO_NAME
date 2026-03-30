@@ -1,0 +1,39 @@
+\section*{8. Software Companion, Availability, and Reproducibility}
+
+% Canonical wording source:
+% - docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md
+%
+% Keep explicit:
+% - metadata_ready_not_archivable
+% - release_candidate_blocked
+% - clinical decision support remains blocked
+% - multimodal translator remains research-only and non-causal
+
+This manuscript is accompanied by a governed research-software companion for \textit{Myopia Digital Twin} (\texttt{version 0.1.0}). The companion materials include \texttt{CITATION.cff}, \texttt{codemeta.json}, the \texttt{P1} ancillary pack, the credibility evidence pack, the release-posture and context-of-use contracts, the frozen-prior lineage manifests, and the pilot/site/device and multimodal governance documents that bound interpretation. These materials are meant to make the scientific specification, reproducibility posture, and non-claim boundary auditable.
+
+The correct reading of availability is deliberately narrow. The companion artifacts may already be cited as manuscript-supporting governed materials, but the repo does not yet freeze a canonical public repository URL, an explicit software license, or a DOI. Accordingly, the current archive-readiness status remains \texttt{metadata_ready_not_archivable}, and the public software release-candidate status remains \texttt{release_candidate_blocked}. Reproducibility here therefore means synchronized metadata, machine-readable contracts, frozen lineage manifests, executable tests, and a governed ancillary pack. It does not mean archive completion, validated software, or public-release closure.
+
+Clinical and deployment boundaries remain explicit. \texttt{COU_CLINICAL_DECISION_SUPPORT} remains blocked. The manuscript should not imply that the current repo is a clinically validated twin, a deployment-ready product, or a public archive-complete software release. The same restriction applies to the multimodal layer: any translator surface mentioned here remains \texttt{research_only} and \texttt{non_causal}, bounded to restriction/canonicality hints and warning surfaces rather than parameter inference, therapeutic ranking, or care recommendation. The short in-manuscript availability annex appears in Appendix~\ref{app:artifacts}; the extended governed surfaces still live in the ancillary pack rather than being duplicated wholesale inside the paper.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.27\textwidth} P{0.25\textwidth} P{0.38\textwidth}}
+\toprule
+\textbf{Companion surface} & \textbf{Current repo status} & \textbf{Manuscript reading} \\
+\midrule
+Software metadata pack & present and internally consistent & citable as governed metadata, but not yet a public archive record \\
+\addlinespace
+Archive readiness & \texttt{metadata_ready_not_archivable} & archive/deposition facts remain incomplete because license, canonical repo URL, and manual archive route are still absent \\
+\addlinespace
+Public release candidate & \texttt{release_candidate_blocked} & the paper may point to companion materials, but should not present the repo as a final public software release \\
+\addlinespace
+Clinical decision support COU & \texttt{blocked} & no care-facing recommendation, deployment, or clinical-readiness claim is authorized \\
+\addlinespace
+Pilot data ingestion COU & \texttt{partial} & pilot-facing governance exists, but real local execution and a real adjudicated canonical freeze remain outside the closed artifact surface \\
+\addlinespace
+Multimodal translators & \texttt{authorized_research_only} & auxiliary summarized/raw-light hint surfaces only; no image parsing, no sidecar-to-parameter inference, no validated translator claim \\
+\bottomrule
+\end{tabularx}
+\caption{Software companion and availability boundary for \texttt{P1_v2}. The presence of governed artifacts does not erase blocked claims or unresolved external publication facts.}
+\end{table}

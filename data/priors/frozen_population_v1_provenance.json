@@ -1,0 +1,698 @@
+{
+  "contract_version": "frozen-population-provenance-v1",
+  "prior_file": "data/priors/frozen_population_v1.json",
+  "legacy_compat_file": "data/priors/frozen_population_v1.provenance.json",
+  "prior_version": "population-v1",
+  "time_base": {
+    "label": "discrete_monthly_delta_t_1_month",
+    "delta_t_months": 1.0,
+    "delta_t_years": 0.08333333333333333,
+    "truth_status": "design_choice",
+    "design_source": {
+      "citation_key": "spec_math_model_v2",
+      "path": "spec/MATH_MODEL_v2.md",
+      "kind": "internal_spec"
+    },
+    "uncertainty_note": "Monthly grid closure is a repo design decision for v1 reproducibility, not a universal clinical sampling rule."
+  },
+  "required_entry_fields": [
+    "parameter_name",
+    "json_pointer",
+    "units",
+    "truth_status",
+    "why_frozen_now",
+    "uncertainty_note",
+    "source_type",
+    "role"
+  ],
+  "citation_registry": {
+    "frozen_population_v1_json": {
+      "path": "data/priors/frozen_population_v1.json",
+      "kind": "frozen_json_manifest"
+    },
+    "spec_math_model_v1": {
+      "path": "spec/MATH_MODEL_v1.md",
+      "kind": "internal_spec"
+    },
+    "spec_population_layer_v1": {
+      "path": "spec/POPULATION_LAYER_v1.md",
+      "kind": "internal_spec"
+    },
+    "adr_0003_eye_as_unit_monthly_grid": {
+      "path": "docs/adr/ADR-0003-eye-as-unit-monthly-grid.md",
+      "kind": "internal_adr"
+    },
+    "adr_0006_frozen_population_layer_and_relative_treatment_signatures": {
+      "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+      "kind": "internal_adr"
+    },
+    "adr_0007_time_base_and_units_closure": {
+      "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+      "kind": "internal_adr"
+    },
+    "frozen_prior_provenance_v1_note": {
+      "path": "docs/research/FROZEN_PRIOR_PROVENANCE_v1.md",
+      "kind": "internal_research_note",
+      "status": "present_in_repo"
+    },
+    "spec_math_model_v2": {
+      "path": "spec/MATH_MODEL_v2.md",
+      "kind": "internal_spec",
+      "status": "present_in_repo"
+    },
+    "unit_ledger_v1": {
+      "path": "docs/implementation/UNIT_LEDGER.md",
+      "kind": "internal_implementation_note",
+      "status": "present_in_repo"
+    }
+  },
+  "entries": [
+    {
+      "parameter_name": "reference.age_min_years",
+      "json_pointer": "/reference/age_min_years",
+      "value_snapshot": 6.0,
+      "role": "lower bound of the operating pediatric age domain for the frozen reference layer",
+      "units": "year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 and MVP constrained inference need a bounded age domain for reproducible simulation and fitting.",
+      "uncertainty_note": "Transport below age 6 remains open and is not claimed by v1.",
+      "rationale": "Fixes the lower age domain over which the frozen v1 curves and child box are intended to operate.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.age_max_years",
+      "json_pointer": "/reference/age_max_years",
+      "value_snapshot": 15.0,
+      "role": "upper bound of the operating pediatric age domain for the frozen reference layer",
+      "units": "year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The synthetic and constrained-inference package must reject extrapolation outside its accepted range.",
+      "uncertainty_note": "Transport above age 15 remains open and is not claimed by v1.",
+      "rationale": "Closes the valid domain of the frozen v1 operating point on the intended 6-15 year range.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.age_anchor_years",
+      "json_pointer": "/reference/age_anchor_years",
+      "value_snapshot": 6.0,
+      "role": "anchor age at which the frozen emmetropic axial and refractive reference values are defined",
+      "units": "year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "A single anchor age simplifies closed-form reference curves and their derivative families in v1.",
+      "uncertainty_note": "Alternative anchoring choices could be made in later recalibration phases.",
+      "rationale": "The analytic reference families are parameterized around an explicit anchor age to keep the operating point closed and auditable.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.emmetropic_axial_anchor_mm",
+      "json_pointer": "/reference/emmetropic_axial_anchor_mm",
+      "value_snapshot": 22.4,
+      "role": "axial anchor value L6 for the emmetropic axial reference family L_em(a)",
+      "units": "mm",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Synthetic experiments and constrained initialization need a single reproducible axial reference anchor.",
+      "uncertainty_note": "This is an internal operating-point value, not an external normative percentile claim.",
+      "rationale": "Provides the lower-age anchor needed to close the monotone saturating reference curve used by the v1 operating point.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.emmetropic_axial_asymptote_mm",
+      "json_pointer": "/reference/emmetropic_axial_asymptote_mm",
+      "value_snapshot": 23.6,
+      "role": "upper asymptote L_infinity for the frozen emmetropic axial reference family L_em(a)",
+      "units": "mm",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 and MVP inference require a stable axial reference family with closed-form derivative.",
+      "uncertainty_note": "This asymptote is an internal v1 operating choice and may need recalibration by site or cohort.",
+      "rationale": "Closes the saturating axial operating point so the reference family remains bounded and monotone.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.emmetropic_axial_rate_per_year",
+      "json_pointer": "/reference/emmetropic_axial_rate_per_year",
+      "value_snapshot": 0.35,
+      "role": "age-rate parameter r_L controlling the speed of approach to the axial asymptote in L_em(a)",
+      "units": "1/year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The software needs a fixed axial reference family and derivative for reproducible simulation and tests.",
+      "uncertainty_note": "The exact numerical rate is an internal operating-point choice rather than a settled external estimate.",
+      "rationale": "The exponential family uses a single age-rate parameter to keep L_em and g_em analytically linked and monotone.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.emmetropic_se_anchor_D",
+      "json_pointer": "/reference/emmetropic_se_anchor_D",
+      "value_snapshot": 0.5,
+      "role": "SE anchor value at the reference age for the frozen emmetropic refractive family SE_em(a)",
+      "units": "D",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The observational layer needs a reproducible refractive baseline coupled to the structural reference family.",
+      "uncertainty_note": "This is not claimed as a universal normative refractive anchor.",
+      "rationale": "Keeps the refractive operating point algebraically consistent with the structural reference layer.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.emmetropic_se_age_slope_D_per_year",
+      "json_pointer": "/reference/emmetropic_se_age_slope_D_per_year",
+      "value_snapshot": -0.08,
+      "role": "age slope for the frozen emmetropic refractive reference family SE_em(a)",
+      "units": "D/year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 and the constrained fitter require a stable refractive reference family for auditable initialization and observation.",
+      "uncertainty_note": "This slope is a design-frozen operating-point choice and may need future recalibration.",
+      "rationale": "Defines the refractive operating-point trend used to keep the non-axial reference family coherent with the structural layer.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.keratometry_reference_D",
+      "json_pointer": "/reference/keratometry_reference_D",
+      "value_snapshot": 43.0,
+      "role": "keratometry reference value K_ref used in the derived non-axial reference n_ref(a,K)",
+      "units": "D",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The v1 non-axial reference family needs a single auditable keratometric anchor.",
+      "uncertainty_note": "Site and device transport remain open for future recalibration.",
+      "rationale": "Provides the reference keratometry point around which the non-axial refractive reference is centered.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.se_keratometry_slope_D_per_D",
+      "json_pointer": "/reference/se_keratometry_slope_D_per_D",
+      "value_snapshot": 0.05,
+      "role": "keratometric correction slope kappa_K inside the derived non-axial reference n_ref(a,K)",
+      "units": "D/D",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The observational layer needs a simple explicit keratometric correction that is stable and testable.",
+      "uncertainty_note": "This coefficient is an internal v1 closure term, not a universal clinical constant.",
+      "rationale": "Captures a small operating-point keratometric refractive correction without adding new states.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "reference.L_em_family",
+      "json_pointer": "/reference",
+      "value_snapshot": "analytic_monotone_saturating_axial_reference_family",
+      "role": "emmetropic axial reference family L_em(a) used as the structural operating manifold",
+      "units": "mm",
+      "truth_status": "design_choice",
+      "source_type": "derived_family",
+      "why_frozen_now": "Paper 2 and the constrained fitter need a single canonical structural reference family.",
+      "uncertainty_note": "The chosen functional form is a v1 operating-point closure and not a settled physiological law.",
+      "rationale": "A smooth monotone family gives a closed structural operating manifold for simulation, initialization, and local analysis.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      },
+      "source_json_pointers": [
+        "/reference/age_anchor_years",
+        "/reference/emmetropic_axial_anchor_mm",
+        "/reference/emmetropic_axial_asymptote_mm",
+        "/reference/emmetropic_axial_rate_per_year"
+      ]
+    },
+    {
+      "parameter_name": "reference.g_em_family",
+      "json_pointer": "/reference",
+      "value_snapshot": "analytic_derivative_of_L_em_family",
+      "role": "emmetropic structural growth family g_em(a) used in the monthly axial dynamics",
+      "units": "mm/month",
+      "truth_status": "design_choice",
+      "source_type": "derived_family",
+      "why_frozen_now": "The dynamics require explicit structural growth units and a closed monthly interpretation.",
+      "uncertainty_note": "Its exact shape inherits uncertainty from the chosen L_em operating-point family.",
+      "rationale": "g_em is the analytic derivative of L_em translated onto the operational monthly grid used by the model.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      },
+      "source_json_pointers": [
+        "/reference/age_anchor_years",
+        "/reference/emmetropic_axial_anchor_mm",
+        "/reference/emmetropic_axial_asymptote_mm",
+        "/reference/emmetropic_axial_rate_per_year"
+      ]
+    },
+    {
+      "parameter_name": "reference.SE_em_family",
+      "json_pointer": "/reference",
+      "value_snapshot": "linear_emmetropic_refractive_reference_family",
+      "role": "emmetropic refractive reference family SE_em(a) used to keep the observational layer coherent with the structural operating manifold",
+      "units": "D",
+      "truth_status": "design_choice",
+      "source_type": "derived_family",
+      "why_frozen_now": "The synthetic and fitting stack needs a stable refractive operating point that does not depend on hidden conventions.",
+      "uncertainty_note": "This reference is an operational v1 closure, not an external normative refraction curve.",
+      "rationale": "A simple explicit refractive family keeps the non-axial reference and the AL-to-SE observation map algebraically closed.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      },
+      "source_json_pointers": [
+        "/reference/age_anchor_years",
+        "/reference/emmetropic_se_anchor_D",
+        "/reference/emmetropic_se_age_slope_D_per_year"
+      ]
+    },
+    {
+      "parameter_name": "reference.n_ref_family",
+      "json_pointer": "/reference",
+      "value_snapshot": "derived_non_axial_refractive_reference_family",
+      "role": "non-axial refractive reference n_ref(a,K), interpreted as the reference value of N_t and not as a growth term",
+      "units": "D",
+      "truth_status": "design_choice",
+      "source_type": "derived_family",
+      "why_frozen_now": "The v1 state update for N_t needs an explicit, unit-closed non-axial reference family.",
+      "uncertainty_note": "Its transport across devices, sites, and broader populations remains open.",
+      "rationale": "n_ref(a,K) is derived to keep the refractive and structural operating layers algebraically consistent on the emmetropic manifold.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      },
+      "source_json_pointers": [
+        "/reference/emmetropic_axial_anchor_mm",
+        "/reference/emmetropic_axial_asymptote_mm",
+        "/reference/emmetropic_axial_rate_per_year",
+        "/reference/emmetropic_se_anchor_D",
+        "/reference/emmetropic_se_age_slope_D_per_year",
+        "/reference/keratometry_reference_D",
+        "/reference/se_keratometry_slope_D_per_D",
+        "/nominal_population/gamma_L_D_per_mm"
+      ]
+    },
+    {
+      "parameter_name": "nominal_population.gamma_L_D_per_mm",
+      "json_pointer": "/nominal_population/gamma_L_D_per_mm",
+      "value_snapshot": 1.25,
+      "role": "local operating-point slope mapping axial length into the refractive observation equation",
+      "units": "D/mm",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The fitter and synthetic stack need a single observation slope to avoid hidden degrees of freedom.",
+      "uncertainty_note": "The exact value is not a universal identity and may vary by population, protocol, or device.",
+      "rationale": "A single frozen local AL-to-SE slope keeps the observation layer simple and auditable in v1.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.rho_C",
+      "json_pointer": "/nominal_population/rho_C",
+      "value_snapshot": 0.45,
+      "role": "discrete monthly persistence coefficient of the fast inhibitory component C_t",
+      "units": "dimensionless",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 and MVP inference must keep rho_C frozen and unit-closed per monthly step.",
+      "uncertainty_note": "The exact persistence is an operating-point closure term and not yet a clinically calibrated patient-specific quantity.",
+      "rationale": "The fast component is modeled as a first-order discrete persistence on the monthly grid without introducing extra latent structure.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.rho_N",
+      "json_pointer": "/nominal_population/rho_N",
+      "value_snapshot": 0.92,
+      "role": "discrete monthly persistence coefficient of the non-axial refractive component N_t",
+      "units": "dimensionless",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The v1 model requires a fixed discrete persistence for N_t and explicitly forbids freeing rho_N per child.",
+      "uncertainty_note": "The exact persistence is an operating-point closure term and may need future recalibration.",
+      "rationale": "The non-axial component is represented as a first-order monthly persistence to keep the observational layer parsimonious.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.lambda_mu_per_year",
+      "json_pointer": "/nominal_population/lambda_mu_per_year",
+      "value_snapshot": 0.2,
+      "role": "decay rate of the excessive axial-growth drive mu_t as a function of age",
+      "units": "1/year",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The dynamic core needs an explicit age-decay law for mu_t without adding process noise or extra states.",
+      "uncertainty_note": "This age-decay rate is a design-level operating-point closure, not a settled clinical estimate.",
+      "rationale": "Age remains expressed in years, so the drive-decay parameter is frozen in per-year units even though the simulation grid is monthly.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.beta_C_signature",
+      "json_pointer": "/nominal_population/beta_C_signature",
+      "value_snapshot": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.25
+      ],
+      "role": "default structural treatment signature beta_C over the fixed control order atropine, spectacles, soft contact, orthokeratology, environment",
+      "units": "dimensionless",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 needs a fixed default structural signature while preserving the no-overclaim rule on efficacy.",
+      "uncertainty_note": "The vector is an operating-point choice and must not be promoted into absolute clinical efficacy by modality.",
+      "rationale": "beta_C encodes only relative structural control shape; absolute structural response magnitude belongs to the child parameter xi.",
+      "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+      "design_source": {
+        "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+        "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.beta_N_signature",
+      "json_pointer": "/nominal_population/beta_N_signature",
+      "value_snapshot": [
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "role": "direct optical or corneal nuisance signature beta_N over the fixed control order atropine, spectacles, soft contact, orthokeratology, environment",
+      "units": "dimensionless",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The model must preserve the direct optical channel of ortho-k and prevent refractive change from being read as purely structural.",
+      "uncertainty_note": "The exact vector beyond the orthokeratology channel is a design closure and may broaden in later versions.",
+      "rationale": "beta_N is a dimensionless signature marking direct optical or corneal refractive channels; in v1 only orthokeratology is nonzero by design.",
+      "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+      "design_source": {
+        "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+        "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.optical_nuisance_scale_D",
+      "json_pointer": "/nominal_population/optical_nuisance_scale_D",
+      "value_snapshot": 0.2,
+      "role": "population scale kappa_N multiplying the direct optical or corneal nuisance signature beta_N in the N_t update",
+      "units": "D",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The v1 observational layer needs an explicit optical-channel scale while keeping beta_N dimensionless.",
+      "uncertainty_note": "This scale is an operating-point closure and not a comparative clinical efficacy estimate.",
+      "rationale": "Separates the dimensionless nuisance signature beta_N from its refractive magnitude scale in diopters.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "nominal_population.reference_alias_tree",
+      "json_pointer": "/nominal_population/reference",
+      "value_snapshot": "serialization_alias_of_root_reference_tree",
+      "role": "serialization alias of the root reference tree embedded inside nominal_population for round-trip export stability",
+      "units": "mixed",
+      "truth_status": "design_choice",
+      "source_type": "serialization_alias",
+      "why_frozen_now": "The JSON export path already serializes the reference tree both at root level and under nominal_population; provenance must acknowledge that duplication explicitly.",
+      "uncertainty_note": "No separate scientific uncertainty is introduced because the subtree is an alias of already-frozen root parameters.",
+      "rationale": "The nominal_population.reference subtree duplicates the root reference parameters so the exported JSON remains self-contained.",
+      "citation_key": "frozen_population_v1_json",
+      "design_source": {
+        "citation_key": "frozen_population_v1_json",
+        "path": "data/priors/frozen_population_v1.json",
+        "kind": "frozen_json_manifest"
+      },
+      "source_json_pointers": [
+        "/nominal_population/reference/age_min_years",
+        "/nominal_population/reference/age_max_years",
+        "/nominal_population/reference/age_anchor_years",
+        "/nominal_population/reference/emmetropic_axial_anchor_mm",
+        "/nominal_population/reference/emmetropic_axial_asymptote_mm",
+        "/nominal_population/reference/emmetropic_axial_rate_per_year",
+        "/nominal_population/reference/emmetropic_se_anchor_D",
+        "/nominal_population/reference/emmetropic_se_age_slope_D_per_year",
+        "/nominal_population/reference/keratometry_reference_D",
+        "/nominal_population/reference/se_keratometry_slope_D_per_D"
+      ]
+    },
+    {
+      "parameter_name": "child_parameter_box.mu0_min_mm_per_month",
+      "json_pointer": "/child_parameter_box/mu0_min_mm_per_month",
+      "value_snapshot": 0.0,
+      "role": "lower physiological bound for the child-level excessive structural drive mu0",
+      "units": "mm/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Sparse-data fitting needs explicit hard boxes to avoid unsupported or non-physiological solutions.",
+      "uncertainty_note": "The exact numerical bound is a design-level admissibility choice and may tighten with cohort data.",
+      "rationale": "The constrained fitter explores mu0 only inside a frozen admissible physiological box.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "child_parameter_box.mu0_max_mm_per_month",
+      "json_pointer": "/child_parameter_box/mu0_max_mm_per_month",
+      "value_snapshot": 0.045,
+      "role": "upper physiological bound for the child-level excessive structural drive mu0",
+      "units": "mm/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The MVP fitter must prevent runaway structural drive estimates.",
+      "uncertainty_note": "The upper limit is an operating-point design bound rather than a settled clinical upper envelope.",
+      "rationale": "The frozen box keeps mu0 from absorbing unsupported signal under sparse observations.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "child_parameter_box.q_eff_min_per_month",
+      "json_pointer": "/child_parameter_box/q_eff_min_per_month",
+      "value_snapshot": 0.02,
+      "role": "lower physiological bound for the effective feedback gain q_eff",
+      "units": "1/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "Paper 2 identifiability and constrained fitting require q_eff to stay inside an explicit monthly stability box.",
+      "uncertainty_note": "The exact numerical bound is a design-frozen admissibility choice subject to future recalibration.",
+      "rationale": "q_eff is frozen as a per-month gain because the discrete operating grid is monthly and the reduced model uses Delta*q_eff directly.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "child_parameter_box.q_eff_max_per_month",
+      "json_pointer": "/child_parameter_box/q_eff_max_per_month",
+      "value_snapshot": 0.6,
+      "role": "upper physiological bound for the effective feedback gain q_eff",
+      "units": "1/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The fitter and simulations need explicit q_eff closure on the monthly grid.",
+      "uncertainty_note": "The exact upper limit is an operating-point engineering bound and may change with future calibration.",
+      "rationale": "The upper q_eff bound keeps the monthly discrete dynamics inside the intended practical stability region.",
+      "citation_key": "adr_0007_time_base_and_units_closure",
+      "design_source": {
+        "citation_key": "adr_0007_time_base_and_units_closure",
+        "path": "docs/adr/ADR-0007-time-base-and-units-closure.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "child_parameter_box.response_gain_min_mm_per_month",
+      "json_pointer": "/child_parameter_box/response_gain_min_mm_per_month",
+      "value_snapshot": 0.0,
+      "role": "lower physiological bound for the child-level structural treatment response magnitude xi",
+      "units": "mm/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The constrained fitter needs a hard lower bound while beta_C remains relative and dimensionless.",
+      "uncertainty_note": "The lower bound is an admissibility closure rather than a patient-level biological floor estimate.",
+      "rationale": "xi is the child-level structural response magnitude and must remain nonnegative inside the admissible box.",
+      "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+      "design_source": {
+        "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+        "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "child_parameter_box.response_gain_max_mm_per_month",
+      "json_pointer": "/child_parameter_box/response_gain_max_mm_per_month",
+      "value_snapshot": 0.03,
+      "role": "upper physiological bound for the child-level structural treatment response magnitude xi",
+      "units": "mm/month",
+      "truth_status": "design_choice",
+      "source_type": "operating_point_freeze",
+      "why_frozen_now": "The MVP fitter must keep xi explicit, bounded, and separated from beta_C.",
+      "uncertainty_note": "This ceiling is an operating-point design bound and does not imply a settled clinical efficacy envelope.",
+      "rationale": "The upper xi bound prevents the fitter from pushing absolute structural treatment magnitude into an unsupported range.",
+      "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+      "design_source": {
+        "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+        "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "beta_C_sensitivity_library.class_agnostic_default",
+      "json_pointer": "/beta_C_sensitivity_library/class_agnostic_default",
+      "value_snapshot": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.25
+      ],
+      "role": "default sensitivity-library beta_C vector used as the canonical v1 structural signature",
+      "units": "dimensionless",
+      "truth_status": "design_choice",
+      "source_type": "sensitivity_library",
+      "why_frozen_now": "Paper 2 needs a reproducible default library key for structural sensitivity analysis.",
+      "uncertainty_note": "It is a design-level operating signature and must not be read as absolute clinical efficacy.",
+      "rationale": "The default library entry matches the frozen nominal beta_C signature and is used as the baseline structural sensitivity setting.",
+      "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+      "design_source": {
+        "citation_key": "adr_0006_frozen_population_layer_and_relative_treatment_signatures",
+        "path": "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+        "kind": "internal_adr"
+      }
+    },
+    {
+      "parameter_name": "beta_C_sensitivity_library.weak_ranked_structural",
+      "json_pointer": "/beta_C_sensitivity_library/weak_ranked_structural",
+      "value_snapshot": [
+        1.0,
+        0.9,
+        0.95,
+        0.95,
+        0.25
+      ],
+      "role": "alternative beta_C sensitivity-library vector for weak ranked structural sensitivity analysis",
+      "units": "dimensionless",
+      "truth_status": "working_hypothesis",
+      "source_type": "sensitivity_library",
+      "why_frozen_now": "Paper 2 requires controlled misspecification and sensitivity libraries without changing the core math.",
+      "uncertainty_note": "The ranking encoded here is a working hypothesis for robustness analysis and remains open pending real longitudinal calibration.",
+      "rationale": "This alternative vector is retained only as a sensitivity-analysis library entry, not as a settled therapeutic ranking.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    },
+    {
+      "parameter_name": "beta_C_sensitivity_library.no_environment_effect",
+      "json_pointer": "/beta_C_sensitivity_library/no_environment_effect",
+      "value_snapshot": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "role": "alternative beta_C sensitivity-library vector removing the environment channel for robustness analysis",
+      "units": "dimensionless",
+      "truth_status": "working_hypothesis",
+      "source_type": "sensitivity_library",
+      "why_frozen_now": "Paper 2 requires a versioned sensitivity toggle for the environment channel.",
+      "uncertainty_note": "The environmental structural contribution remains a working assumption rather than a settled v1 claim.",
+      "rationale": "This alternative vector isolates the environment channel in sensitivity experiments without altering the core equations.",
+      "citation_key": "spec_population_layer_v1",
+      "design_source": {
+        "citation_key": "spec_population_layer_v1",
+        "path": "spec/POPULATION_LAYER_v1.md",
+        "kind": "internal_spec"
+      }
+    }
+  ]
+}

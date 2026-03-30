@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.releases.paper2_release.v1",
+  "schema_id": "paper2.release.schema",
+  "schema_version": "1.0.0",
+  "release_contract_id": "paper2.release.v1",
+  "expected_release_contract_version": "paper2-release-v1",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "release_contract_id",
+    "release_contract_version",
+    "release_kind",
+    "release_id",
+    "released_at_utc",
+    "releaser_id",
+    "releaser_version",
+    "collection_contract_id",
+    "collection_contract_version",
+    "lineage_contract_id",
+    "lineage_contract_version",
+    "collection_manifest_sha256",
+    "lineage_manifest_sha256",
+    "included_artifacts",
+    "schema_inventory",
+    "checksum_manifest_filename",
+    "release_validation_mode"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "paper2.release.schema"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "release_contract_id": {
+      "const": "paper2.release.v1"
+    },
+    "release_contract_version": {
+      "const": "paper2-release-v1"
+    },
+    "release_kind": {
+      "type": "string"
+    },
+    "release_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "released_at_utc": {
+      "type": "string"
+    },
+    "releaser_id": {
+      "type": "string"
+    },
+    "releaser_version": {
+      "type": "string"
+    },
+    "collection_contract_id": {
+      "type": "string"
+    },
+    "collection_contract_version": {
+      "type": "string"
+    },
+    "lineage_contract_id": {
+      "type": "string"
+    },
+    "lineage_contract_version": {
+      "type": "string"
+    },
+    "collection_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "lineage_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "included_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "artifact_role",
+          "relative_path",
+          "sha256",
+          "artifact_kind",
+          "required"
+        ],
+        "properties": {
+          "artifact_role": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "artifact_kind": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "schema_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_role",
+          "schema_id",
+          "schema_version",
+          "relative_path",
+          "sha256"
+        ],
+        "properties": {
+          "schema_role": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "checksum_manifest_filename": {
+      "type": "string"
+    },
+    "release_validation_mode": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

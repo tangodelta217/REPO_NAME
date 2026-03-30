@@ -1,0 +1,24 @@
+{
+  "schema_id": "paper2.identifiability_summary.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "identifiability_summary",
+  "contract_id": "paper2.identifiability_summary.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "regime",
+    "analysis_object",
+    "name",
+    "horizon_months",
+    "device_stratum",
+    "classification"
+  ],
+  "integer_columns": ["horizon_months"],
+  "float_columns": ["best_value", "lower_gap_ratio", "upper_gap_ratio"],
+  "enum_columns": {
+    "regime": ["A", "B", "C", "D"],
+    "analysis_object": ["parameter_profile", "prediction_profile"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"],
+    "classification": ["bounded", "one_sided_flat", "broadly_flat"]
+  },
+  "allow_extra_columns": true
+}

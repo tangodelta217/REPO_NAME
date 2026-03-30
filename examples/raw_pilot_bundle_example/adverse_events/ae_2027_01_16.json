@@ -1,0 +1,16 @@
+{
+  "study_subject_id": "SUBJ-001",
+  "site_id": "SITE-MADRID-01",
+  "event_id": "AE-2027-0001",
+  "related_visit_id": "VISIT-2027-0003",
+  "event_date": "2027-01-16",
+  "event_type": "dry_eye",
+  "severity": "mild",
+  "serious_event": false,
+  "suspected_related_to": "orthokeratology",
+  "action_taken": "observation",
+  "referral_required": false,
+  "outcome_status": "recovering",
+  "narrative_deidentified": "Mild transient dryness reported after recent orthokeratology use and study visit.",
+  "reported_by_role": "parent"
+}

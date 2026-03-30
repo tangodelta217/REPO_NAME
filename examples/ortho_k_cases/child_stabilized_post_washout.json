@@ -1,0 +1,19 @@
+{
+  "case_id": "child_stabilized_post_washout",
+  "description": "Nino sintetico tras washout estabilizado bajo la policy versionada del repo.",
+  "observation_provenance": {
+    "orthokeratology_current_or_recent": true,
+    "orthokeratology_on_treatment": false,
+    "washout_status": "complete",
+    "washout_hours": 96.0,
+    "optical_contamination_status": "none"
+  },
+  "expected_policy": {
+    "phase": "stabilized_off_treatment",
+    "structural_al_interpretability": "supported",
+    "refractive_canonicality": "supported",
+    "corneal_topographic_canonicality": "supported",
+    "native_eye_recovered": true,
+    "flags": []
+  }
+}

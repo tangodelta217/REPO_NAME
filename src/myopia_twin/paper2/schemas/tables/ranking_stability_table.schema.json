@@ -1,0 +1,42 @@
+{
+  "schema_id": "paper2.ranking_stability_table.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "ranking_stability_table",
+  "contract_id": "paper2.ranking_stability_table.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "replay_window_count",
+    "evaluable_window_count",
+    "blocked_window_count",
+    "empty_stratum"
+  ],
+  "integer_columns": [
+    "horizon_months",
+    "replay_window_count",
+    "evaluable_window_count",
+    "blocked_window_count",
+    "unsupported_counterfactual_count",
+    "prior_dominated_signal_count",
+    "adherence_ambiguous_count",
+    "insufficient_switching_information_count",
+    "confounding_sensitive_count",
+    "robust_evaluable_window_count",
+    "robust_gray_zone_window_count",
+    "robust_abstain_window_count",
+    "robust_not_run_window_count",
+    "no_evaluable_counterfactual_window_count"
+  ],
+  "float_columns": ["ranking_stability_mean", "ranking_stability_min", "ranking_stability_max"],
+  "enum_columns": {
+    "analysis_track": ["primary_D", "sensitivity_only"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"]
+  },
+  "unique_by": ["analysis_track", "regime", "horizon_months", "device_stratum"],
+  "expected_metric": "ranking_stability",
+  "allow_extra_columns": true
+}

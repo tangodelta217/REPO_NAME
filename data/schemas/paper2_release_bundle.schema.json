@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Canonical schema for the top-level governed Paper 2 synthetic release bundle. Research-only and non-clinical.",
+  "title": "Paper2ReleaseBundleV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "generated_at_utc",
+    "producer_id",
+    "producer_version",
+    "source_context",
+    "model_version",
+    "priors_version",
+    "release_gate_version",
+    "bundles",
+    "summary_markdown",
+    "checksums_filename",
+    "checksums_entry_count"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "paper2-release-bundle-v1"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "pattern": "Z$"
+    },
+    "producer_id": {
+      "type": "string"
+    },
+    "producer_version": {
+      "type": "string"
+    },
+    "source_context": {
+      "type": "object"
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priors_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release_gate_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bundles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/definitions/bundleReference"
+      }
+    },
+    "summary_markdown": {
+      "type": "string",
+      "const": "paper2_release_bundle_summary.md"
+    },
+    "checksums_filename": {
+      "type": "string",
+      "const": "paper2_release_bundle_checksums_sha256.txt"
+    },
+    "checksums_entry_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "surface_conformance_summary": {
+      "$ref": "#/definitions/surfaceConformanceSummary"
+    }
+  },
+  "definitions": {
+    "bundleReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_name",
+        "cohort_type",
+        "relative_path",
+        "manifest_path",
+        "manifest_contract_version",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "bundle_name": {
+          "type": "string",
+          "enum": [
+            "stress_test_bundle",
+            "happy_path_demo_bundle"
+          ]
+        },
+        "cohort_type": {
+          "type": "string",
+          "enum": [
+            "stress_test",
+            "happy_path_demo"
+          ]
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_contract_version": {
+          "type": "string",
+          "const": "paper2-release-bundle-artifact-v1"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "surfaceConformanceSummary": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "summary_contract_version",
+        "surface_id",
+        "model_version",
+        "priors_version",
+        "release_gate_version",
+        "provenance_summary",
+        "support_summary",
+        "abstention_summary",
+        "research_boundary"
+      ],
+      "properties": {
+        "summary_contract_version": {
+          "type": "string",
+          "const": "paper2-release-surface-conformance-summary-v1"
+        },
+        "surface_id": {
+          "type": "string",
+          "const": "paper2_release_bundle"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priors_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_gate_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance_summary": {
+          "type": "object"
+        },
+        "support_summary": {
+          "type": "object"
+        },
+        "abstention_summary": {
+          "type": "object"
+        },
+        "research_boundary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

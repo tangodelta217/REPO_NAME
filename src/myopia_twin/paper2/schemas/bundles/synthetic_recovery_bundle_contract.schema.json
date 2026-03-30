@@ -1,0 +1,62 @@
+{
+  "schema_id": "paper2.synthetic_recovery_bundle_contract.schema",
+  "schema_version": "1.0.0",
+  "bundle_contract_id": "paper2.synthetic_recovery_bundle_contract.v1",
+  "bundle_contract_version": "paper2-synthetic-recovery-bundle-contract-v1",
+  "format": "bundle_descriptor_v1",
+  "bundle_kind": "paper2_synthetic_recovery_bundle",
+  "allowed_producer_ids": [
+    "myopia_twin.cli.run_paper2_synthetic_recovery"
+  ],
+  "provenance_sidecar_filename": "artifact_bundle_provenance.json",
+  "consumer_scope": "paper2_acceptance_snapshot",
+  "allow_extra_unconsumed_outputs": true,
+  "required_output_artifacts": [
+    {
+      "artifact_kind": "replay_design_manifest",
+      "role": "replay_design_manifest",
+      "required": true,
+      "relative_path": "replay_design_manifest.json",
+      "expected_schema_id": "paper2.replay_design_manifest.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "synthetic_truth_manifest",
+      "role": "synthetic_truth_manifest",
+      "required": true,
+      "relative_path": "synthetic_truth_manifest.json",
+      "expected_schema_id": "paper2.synthetic_truth_manifest.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "synthetic_recovery_results",
+      "role": "synthetic_recovery_results",
+      "required": true,
+      "relative_path": "synthetic_recovery_results.csv",
+      "expected_schema_id": "paper2.synthetic_recovery_results.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "parameter_recovery_error",
+      "role": "parameter_recovery_error",
+      "required": true,
+      "relative_path": "parameter_recovery_error.csv",
+      "expected_schema_id": "paper2.parameter_recovery_error.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    },
+    {
+      "artifact_kind": "recovery_block_reasons",
+      "role": "recovery_block_reasons",
+      "required": true,
+      "relative_path": "recovery_block_reasons.csv",
+      "expected_schema_id": "paper2.recovery_block_reasons.schema",
+      "expected_schema_version": "1.0.0",
+      "provenance_required": true
+    }
+  ],
+  "optional_output_artifacts": []
+}

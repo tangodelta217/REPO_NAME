@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">P1 v2 Figure 1</title>
+  <desc id="desc">Repo-governed conceptual asset for Paper 1 v2.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#1b4332"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f5ef; }
+    .box { fill: #fffdf6; stroke: #16324f; stroke-width: 2; }
+    .accent { fill: #eef5e7; stroke: #355834; stroke-width: 2; }
+    .warn { fill: #fff4e6; stroke: #9c5b00; stroke-width: 2; }
+    .muted { fill: #edf2f7; stroke: #4a5568; stroke-width: 2; }
+    .title { font: 700 26px 'Georgia', 'Times New Roman', serif; fill: #111827; }
+    .subtitle { font: 600 16px 'Georgia', 'Times New Roman', serif; fill: #374151; }
+    .label { font: 500 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #111827; }
+    .small { font: 500 12px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #374151; }
+    .arrow { stroke: #1b4332; stroke-width: 2.5; }
+  </style>
+  <rect class="bg" x="0" y="0" width="960" height="460" />
+  <text class="title" x="40" y="46">P1 v2 Figure 1. Canonical Backbone and Reading Boundary</text>
+  <text class="subtitle" x="40" y="74">Three-state monthly core from spec plus non-claim boundary from governed repo posture.</text>
+  <rect class="accent" x="40" y="120" width="250" height="180" rx="14" ry="14" />
+  <text class="label" x="58" y="150"><tspan x="58" dy="0">Latent state</tspan><tspan x="58" dy="16">x_t = [L_t, C_t, N_t]^T</tspan><tspan x="58" dy="16"></tspan><tspan x="58" dy="16">L_t: axial length [mm]</tspan><tspan x="58" dy="16">C_t: fast inhibitory</tspan><tspan x="58" dy="16">term [mm/month]</tspan><tspan x="58" dy="16">N_t: non-axial</tspan><tspan x="58" dy="16">refractive component [D]</tspan></text>
+  <rect class="box" x="340" y="120" width="260" height="180" rx="14" ry="14" />
+  <text class="label" x="358" y="148"><tspan x="358" dy="0">Deterministic monthly update</tspan><tspan x="358" dy="16"></tspan><tspan x="358" dy="16">L_{t+1} = L_t + (g_em + mu_t -</tspan><tspan x="358" dy="16">C_t)</tspan><tspan x="358" dy="16">C_{t+1} = rho_C C_t +</tspan><tspan x="358" dy="16">(1-rho_C)(q_eff(L_t-L_em)+xi</tspan><tspan x="358" dy="16">beta_C^T u_t)</tspan><tspan x="358" dy="16">N_{t+1} = rho_N N_t +</tspan><tspan x="358" dy="16">(1-rho_N)n_ref + kappa_N</tspan><tspan x="358" dy="16">beta_N^T u_t</tspan></text>
+  <rect class="warn" x="650" y="120" width="260" height="180" rx="14" ry="14" />
+  <text class="label" x="668" y="148"><tspan x="668" dy="0">Reading boundary</tspan><tspan x="668" dy="16"></tspan><tspan x="668" dy="16">AL primary structural</tspan><tspan x="668" dy="16">endpoint</tspan><tspan x="668" dy="16">SER/SE required secondary</tspan><tspan x="668" dy="16">output</tspan><tspan x="668" dy="16">No new latent states</tspan><tspan x="668" dy="16">No free process noise</tspan><tspan x="668" dy="16">beta_N keeps ortho-k direct</tspan><tspan x="668" dy="16">optical channel separate</tspan></text>
+  <line class="arrow" x1="290" y1="210" x2="340" y2="210" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="600" y1="210" x2="650" y2="210" marker-end="url(#arrowhead)" />
+  <rect class="muted" x="40" y="340" width="870" height="80" rx="14" ry="14" />
+  <text class="label" x="58" y="372"><tspan x="58" dy="0">Hard guard from runtime/spec: g_em(a_t) + mu_t - C_t &gt;= 0. This figure is conceptual governance-aware model</tspan><tspan x="58" dy="16">framing, not a validation plot or treatment comparison result.</tspan></text>
+</svg>

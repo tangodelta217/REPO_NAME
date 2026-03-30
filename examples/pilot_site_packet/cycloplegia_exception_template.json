@@ -1,0 +1,16 @@
+{
+  "contract_version": "pilot-cycloplegia-exception-template-v1",
+  "study_subject_id": "SUBJ-TEMPLATE-003",
+  "site_id": "SITE-TEMPLATE-01",
+  "related_visit_id": "VISIT-TEMPLATE-CYCLO-EXC",
+  "refraction_context": {
+    "refraction_class": "noncanonical",
+    "cycloplegia_status": "partial",
+    "canonical_deviation_reason": "protocol_deviation",
+    "cycloplegia_exception": {
+      "status": "documented_exception",
+      "reason_code": "logistics_unavailable",
+      "note_deidentified": "Cycloplegia could not be completed during this synthetic template visit."
+    }
+  }
+}

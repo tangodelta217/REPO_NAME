@@ -1,0 +1,28 @@
+{
+  "schema_id": "paper2.ranking_block_reasons.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "ranking_block_reasons",
+  "contract_id": "paper2.ranking_block_reasons.v1",
+  "format": "csv_descriptor_v1",
+  "required_columns": [
+    "replay_window_id",
+    "analysis_track",
+    "regime",
+    "horizon_months",
+    "device_stratum",
+    "ranking_case_status"
+  ],
+  "integer_columns": ["horizon_months"],
+  "float_columns": ["ranking_stability"],
+  "enum_columns": {
+    "analysis_track": ["primary_D", "sensitivity_only"],
+    "regime": ["A", "B", "C", "D"],
+    "device_stratum": ["same_device", "harmonized_device", "mixed_unharmonized"],
+    "ranking_case_status": ["evaluable", "blocked"],
+    "robust_interpretability_status": ["evaluable", "gray_zone", "abstain", "not_run"],
+    "replay_robust_status": ["evaluable", "gray_zone", "abstain", "not_run"],
+    "evaluation_robust_status": ["evaluable", "gray_zone", "abstain", "not_run"]
+  },
+  "unique_by": ["replay_window_id"],
+  "allow_extra_columns": true
+}

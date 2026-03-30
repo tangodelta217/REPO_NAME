@@ -1,0 +1,85 @@
+{
+  "version": "population-v1",
+  "scope": "Typical pediatric axial myopia, ages 6-15, deterministic core.",
+  "reference": {
+    "age_min_years": 6.0,
+    "age_max_years": 15.0,
+    "age_anchor_years": 6.0,
+    "emmetropic_axial_anchor_mm": 22.4,
+    "emmetropic_axial_asymptote_mm": 23.6,
+    "emmetropic_axial_rate_per_year": 0.35,
+    "emmetropic_se_anchor_D": 0.5,
+    "emmetropic_se_age_slope_D_per_year": -0.08,
+    "keratometry_reference_D": 43.0,
+    "se_keratometry_slope_D_per_D": 0.05
+  },
+  "nominal_population": {
+    "gamma_L_D_per_mm": 1.25,
+    "rho_C": 0.45,
+    "rho_N": 0.92,
+    "lambda_mu_per_year": 0.2,
+    "beta_C_signature": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.25
+    ],
+    "beta_N_signature": [
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "optical_nuisance_scale_D": 0.2,
+    "reference": {
+      "age_min_years": 6.0,
+      "age_max_years": 15.0,
+      "age_anchor_years": 6.0,
+      "emmetropic_axial_anchor_mm": 22.4,
+      "emmetropic_axial_asymptote_mm": 23.6,
+      "emmetropic_axial_rate_per_year": 0.35,
+      "emmetropic_se_anchor_D": 0.5,
+      "emmetropic_se_age_slope_D_per_year": -0.08,
+      "keratometry_reference_D": 43.0,
+      "se_keratometry_slope_D_per_D": 0.05
+    }
+  },
+  "child_parameter_box": {
+    "mu0_min_mm_per_month": 0.0,
+    "mu0_max_mm_per_month": 0.045,
+    "q_eff_min_per_month": 0.02,
+    "q_eff_max_per_month": 0.6,
+    "response_gain_min_mm_per_month": 0.0,
+    "response_gain_max_mm_per_month": 0.03
+  },
+  "beta_C_sensitivity_library": {
+    "class_agnostic_default": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.25
+    ],
+    "weak_ranked_structural": [
+      1.0,
+      0.9,
+      0.95,
+      0.95,
+      0.25
+    ],
+    "no_environment_effect": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ]
+  },
+  "notes": [
+    "beta_C_signature is dimensionless and relative; absolute structural response is child-specific.",
+    "beta_N_signature marks direct optical / corneal nuisance channels; orthokeratology is nonzero by design.",
+    "The layer is frozen for Paper 2 synthetic studies and MVP constrained inference, not for external clinical validation."
+  ]
+}

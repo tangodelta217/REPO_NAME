@@ -1,0 +1,1 @@
+qc_log_id,site_id,qc_date,device_role,manufacturer,model,site_device_id,software_version,operator_code,qc_type,qc_reference,qc_result,action_taken_if_failed,deviation_id,comments_deidentified

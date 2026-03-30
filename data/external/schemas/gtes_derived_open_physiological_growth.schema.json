@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GTES-derived open physiological growth summary row",
+  "type": "object",
+  "required": [
+    "age_years",
+    "sex",
+    "region_ethnicity",
+    "emmetropic_axial_length_mm",
+    "emmetropic_axial_growth_rate_mm_per_year",
+    "corneal_radius_mm_assumed",
+    "spherical_equivalent_assumed_D"
+  ],
+  "properties": {
+    "age_years": {
+      "type": "number"
+    },
+    "sex": {
+      "enum": ["female", "male", "unknown"]
+    },
+    "region_ethnicity": {
+      "type": "string"
+    },
+    "emmetropic_axial_length_mm": {
+      "type": "number"
+    },
+    "emmetropic_axial_growth_rate_mm_per_year": {
+      "type": "number"
+    },
+    "corneal_radius_mm_assumed": {
+      "type": "number"
+    },
+    "spherical_equivalent_assumed_D": {
+      "type": "number"
+    },
+    "source_study": {
+      "type": ["string", "null"]
+    },
+    "notes": {
+      "type": ["string", "null"]
+    }
+  },
+  "additionalProperties": true
+}

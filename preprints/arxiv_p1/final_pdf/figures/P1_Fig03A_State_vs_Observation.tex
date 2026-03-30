@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  >={Latex[length=2.8mm]},
+  tag/.style={draw=black, rounded corners=3pt, fill=black!14, minimum width=1.0cm, minimum height=0.8cm, inner sep=4pt, align=center},
+  block/.style={draw=black, rounded corners=4pt, fill=black!4, align=center, text width=4.6cm, minimum height=2.2cm, inner sep=8pt},
+  band/.style={draw=black, rounded corners=4pt, fill=black!8, align=center, text width=10.8cm, minimum height=0.95cm, inner sep=6pt}
+]
+\node[tag] (tag) at (0,0) {\textbf{3A}};
+\node[block, right=0.5cm of tag] (state) {\textbf{Internal state}\\
+$x_t = [L_t, C_t, N_t]^T$};
+\node[block, right=0.7cm of state] (obs) {\textbf{Observation layer}\\
+AL anchor; SER + provenance};
+\draw[->, line width=0.95pt] (state.east) -- (obs.west);
+\node[band, below=0.5cm of state.south east, anchor=north east] (band) {\textbf{Reading rule:} state is not observation.};
+\end{tikzpicture}
+\end{document}

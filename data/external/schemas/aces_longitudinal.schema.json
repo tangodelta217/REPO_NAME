@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACES adapter-ready longitudinal extract",
+  "description": "Placeholder contract for an authorized ACES export prepared for Myopia Digital Twin ingestion. This is not a bundled real dataset.",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "contract_version",
+    "patients"
+  ],
+  "properties": {
+    "dataset_id": {
+      "const": "aces_anyang_childhood_eye_study"
+    },
+    "contract_version": {
+      "const": "aces-extract-placeholder-v1"
+    },
+    "source_release": {
+      "type": ["string", "null"]
+    },
+    "patients": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_patient_id",
+          "sex",
+          "parental_myopia_count",
+          "visits"
+        ],
+        "properties": {
+          "source_patient_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date_of_birth": {
+            "type": ["string", "null"],
+            "format": "date"
+          },
+          "sex": {
+            "enum": ["female", "male", "other", "unknown"]
+          },
+          "ethnicity_bucket": {
+            "type": ["string", "null"]
+          },
+          "parental_myopia_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "visits": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "visit_label",
+                "visit_date",
+                "cycloplegia_status",
+                "eyes"
+              ],
+              "properties": {
+                "visit_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visit_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "cycloplegia_status": {
+                  "enum": ["complete", "partial", "none", "unknown"]
+                },
+                "environment_context": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "outdoor_time_band": {
+                      "type": ["string", "null"]
+                    },
+                    "near_work_band": {
+                      "type": ["string", "null"]
+                    },
+                    "light_exposure_context": {
+                      "type": ["string", "null"]
+                    },
+                    "school_intensity_proxy": {
+                      "type": ["string", "null"]
+                    }
+                  }
+                },
+                "device_session_context": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "mixed_device_with_previous_visits": {
+                      "type": "boolean"
+                    },
+                    "software_changed_since_previous_visit": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "device_metadata": {
+                  "type": ["array", "null"],
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "device_role",
+                      "manufacturer",
+                      "model",
+                      "software_version",
+                      "site_device_id",
+                      "operator_code",
+                      "measurement_order",
+                      "time_of_day_local",
+                      "harmonization_status"
+                    ],
+                    "properties": {
+                      "device_role": {
+                        "enum": ["axial_length", "refraction", "keratometry"]
+                      },
+                      "manufacturer": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "software_version": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "site_device_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "operator_code": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "measurement_order": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "time_of_day_local": {
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                      },
+                      "harmonization_status": {
+                        "enum": ["canonical_same_stack", "harmonized_cross_stack", "mixed_unharmonized", "unknown"]
+                      },
+                      "same_hardware_as_previous_visit": {
+                        "type": ["boolean", "null"]
+                      },
+                      "same_software_as_previous_visit": {
+                        "type": ["boolean", "null"]
+                      },
+                      "calibration_date": {
+                        "type": ["string", "null"],
+                        "format": "date"
+                      },
+                      "serial_hash": {
+                        "type": ["string", "null"]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "ortho_k_status": {
+                  "type": ["object", "null"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "current_or_recent_use": {
+                      "type": "boolean"
+                    },
+                    "washout_status": {
+                      "enum": ["not_applicable", "complete", "incomplete", "unknown"]
+                    },
+                    "washout_hours": {
+                      "type": ["number", "null"],
+                      "minimum": 0
+                    },
+                    "optical_contamination_status": {
+                      "enum": ["none", "possible", "present", "unknown"]
+                    }
+                  },
+                  "required": [
+                    "current_or_recent_use",
+                    "washout_status",
+                    "washout_hours",
+                    "optical_contamination_status"
+                  ]
+                },
+                "eyes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "eye",
+                      "spherical_equivalent_cycloplegic_D"
+                    ],
+                    "properties": {
+                      "eye": {
+                        "enum": ["OD", "OS"]
+                      },
+                      "axial_length_mm": {
+                        "type": ["number", "null"],
+                        "minimum": 15,
+                        "maximum": 35
+                      },
+                      "spherical_equivalent_cycloplegic_D": {
+                        "type": "number",
+                        "minimum": -30,
+                        "maximum": 10
+                      },
+                      "cycloplegia_flag": {
+                        "type": ["boolean", "null"]
+                      },
+                      "keratometry_D": {
+                        "type": ["number", "null"],
+                        "minimum": 30,
+                        "maximum": 60
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

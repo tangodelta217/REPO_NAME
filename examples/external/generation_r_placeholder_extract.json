@@ -1,0 +1,75 @@
+{
+  "dataset_id": "generation_r_rotterdam_cohort",
+  "contract_version": "generation-r-extract-placeholder-v1",
+  "source_release": "placeholder-collaboration-extract-demo",
+  "extract_scope_note": "Synthetic example for schema validation only; not a real Generation R export.",
+  "children": [
+    {
+      "source_child_id": "GENR-DEMO-0001",
+      "sex": "female",
+      "ethnicity_bucket": "unknown",
+      "visits": [
+        {
+          "study_wave": "focus_6",
+          "visit_label": "age_6_exam",
+          "exam_date": null,
+          "age_years": 6.2,
+          "axial_length_sampling_frame": "all_examined",
+          "corneal_sampling_frame": "all_examined",
+          "refraction_sampling_frame": "clinically_indicated_subset",
+          "cycloplegia_status": "complete",
+          "multimodal_sidecars": {
+            "eye_mri_available": false,
+            "retinal_or_other_ophthalmic_imaging_available": false
+          },
+          "eyes": [
+            {
+              "eye": "OD",
+              "axial_length_mm": 22.15,
+              "corneal_radius_mm": 7.72,
+              "spherical_equivalent_cycloplegic_D": null,
+              "cycloplegia_flag": null
+            },
+            {
+              "eye": "OS",
+              "axial_length_mm": 22.11,
+              "corneal_radius_mm": 7.7,
+              "spherical_equivalent_cycloplegic_D": null,
+              "cycloplegia_flag": null
+            }
+          ]
+        },
+        {
+          "study_wave": "focus_9",
+          "visit_label": "age_9_exam",
+          "exam_date": null,
+          "age_years": 9.1,
+          "axial_length_sampling_frame": "all_examined",
+          "corneal_sampling_frame": "all_examined",
+          "refraction_sampling_frame": "random_subsample",
+          "cycloplegia_status": "complete",
+          "multimodal_sidecars": {
+            "eye_mri_available": true,
+            "retinal_or_other_ophthalmic_imaging_available": false
+          },
+          "eyes": [
+            {
+              "eye": "OD",
+              "axial_length_mm": 23.04,
+              "corneal_radius_mm": 7.78,
+              "spherical_equivalent_cycloplegic_D": -0.5,
+              "cycloplegia_flag": true
+            },
+            {
+              "eye": "OS",
+              "axial_length_mm": 23.01,
+              "corneal_radius_mm": 7.76,
+              "spherical_equivalent_cycloplegic_D": -0.37,
+              "cycloplegia_flag": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

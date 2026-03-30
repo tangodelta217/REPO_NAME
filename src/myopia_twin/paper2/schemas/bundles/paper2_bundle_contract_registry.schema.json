@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.bundles.paper2_bundle_contract_registry.v1",
+  "schema_id": "paper2.bundle_contract_registry.schema",
+  "schema_version": "1.0.0",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "registry_id",
+    "registry_version",
+    "entries"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "paper2.bundle_contract_registry.schema"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "registry_id": {
+      "const": "paper2.bundle_contract_registry"
+    },
+    "registry_version": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "bundle_contract_id",
+          "bundle_contract_version",
+          "schema_id",
+          "schema_version",
+          "schema_relative_path",
+          "bundle_kind",
+          "allowed_producer_ids"
+        ],
+        "properties": {
+          "bundle_contract_id": {
+            "type": "string"
+          },
+          "bundle_contract_version": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "schema_relative_path": {
+            "type": "string"
+          },
+          "bundle_kind": {
+            "type": "string"
+          },
+          "allowed_producer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

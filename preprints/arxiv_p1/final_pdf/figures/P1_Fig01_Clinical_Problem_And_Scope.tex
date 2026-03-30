@@ -1,0 +1,35 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  >={Latex[length=2.8mm]},
+  block/.style={draw=black, rounded corners=4pt, fill=black!4, align=center, text width=3.15cm, minimum height=1.9cm, inner sep=7pt},
+  band/.style={draw=black, rounded corners=4pt, fill=black!8, align=center, text width=14.2cm, minimum height=0.95cm, inner sep=6pt}
+]
+\node[block] (b1) at (0,0) {\textbf{Clinical burden}\\
+Earlier onset\\
+Longer exposure};
+
+\node[block, right=0.75cm of b1] (b2) {\textbf{Structural framing}\\
+AL primary\\
+SER secondary};
+
+\node[block, right=0.75cm of b2] (b3) {\textbf{Interpretation target}\\
+Sparse visits\\
++ provenance};
+
+\node[block, right=0.75cm of b3] (b4) {\textbf{Paper 1 boundary}\\
+Model account\\
+Not validation};
+
+\draw[->, line width=0.9pt] (b1.east) -- (b2.west);
+\draw[->, line width=0.9pt] (b2.east) -- (b3.west);
+\draw[->, line width=0.9pt] (b3.east) -- (b4.west);
+
+\node[band, below=0.55cm of b2.south, anchor=north] (bottom) {
+\textbf{Reading rule:} heterogeneity matters; school-age timing is context.
+};
+\end{tikzpicture}
+\end{document}

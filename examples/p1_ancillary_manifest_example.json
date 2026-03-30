@@ -1,0 +1,51 @@
+{
+  "contract_version": "p1-ancillary-manifest-v1",
+  "built_at": "2026-03-29T00:00:00Z",
+  "paper_id": "P1",
+  "pack_purpose": "arxiv_ready_companion_or_ancillary_bundle",
+  "source_index_path": "data/contracts/p1_artifact_index_v1.json",
+  "included_artifact_count": 3,
+  "excluded_artifact_count": 2,
+  "copied_artifacts": [
+    {
+      "artifact_id": "P1_THEORY_BACKBONE",
+      "category": "paper1_backbone",
+      "source_path": "docs/research/PAPER_1_THEORY.md",
+      "copied_to": "contents/docs/research/PAPER_1_THEORY.md"
+    },
+    {
+      "artifact_id": "P1_CLAIMS_LEDGER",
+      "category": "paper1_claim_boundary",
+      "source_path": "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+      "copied_to": "contents/docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md"
+    },
+    {
+      "artifact_id": "CITATION_CFF",
+      "category": "software_metadata",
+      "source_path": "CITATION.cff",
+      "copied_to": "contents/CITATION.cff"
+    }
+  ],
+  "excluded_artifacts": [
+    {
+      "artifact_id": "P1_ARXIV_MAIN_SOURCE",
+      "category": "primary_submission_asset",
+      "path": "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+      "exclusion_reason": "Primary manuscript source belongs to the paper submission itself, not the ancillary companion pack."
+    },
+    {
+      "artifact_id": "LEGACY_RC1_MANIFEST",
+      "category": "legacy_non_canonical",
+      "path": "release/research_rc1_manifest.json",
+      "exclusion_reason": "Legacy rc1 material is non-canonical and should not enter the Paper 1 claim surface."
+    }
+  ],
+  "blocked_claims": [
+    "clinical_readiness_or_validation",
+    "clinical_decision_support"
+  ],
+  "research_boundary": [
+    "research_only_companion_material",
+    "no_phi"
+  ]
+}

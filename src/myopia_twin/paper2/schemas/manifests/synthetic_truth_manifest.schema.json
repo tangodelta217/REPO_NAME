@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.manifests.synthetic_truth_manifest.v1",
+  "schema_id": "paper2.synthetic_truth_manifest.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "synthetic_truth_manifest",
+  "contract_id": "paper2.synthetic_truth_manifest.v1",
+  "expected_contract_version": "paper2-synthetic-truth-manifest-v1",
+  "type": "object",
+  "required": ["contract_version", "cohort_freeze_identifier", "replay_design_identifier"],
+  "properties": {
+    "contract_version": {
+      "type": "string"
+    },
+    "cohort_freeze_identifier": {
+      "type": "string"
+    },
+    "replay_design_identifier": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

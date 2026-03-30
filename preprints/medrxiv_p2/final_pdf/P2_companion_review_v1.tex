@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{markdown}
+\setmainfont{Latin Modern Roman}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{COMPANION\_DRAFT}}
+\fancyhead[C]{\small\textbf{NOT\_FOR\_POSTING}}
+\fancyhead[R]{\small\textbf{PUBLICATION\_FIELDS\_PENDING}}
+\fancyfoot[C]{\small\thepage}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Internal Review PDF}
+\end{center}
+
+\begin{center}
+\fcolorbox{black}{gray!10}{%
+\parbox{0.92\linewidth}{%
+\centering
+\textbf{COMPANION\_DRAFT} \quad
+\textbf{NOT\_FOR\_POSTING} \quad
+\textbf{PUBLICATION\_FIELDS\_PENDING}\\[0.5em]
+\emph{This companion manuscript is not being posted publicly at this stage.}
+}%
+}
+\end{center}
+
+\markdownInput{../P2_MEDRXIV_MAIN.md}
+
+\end{document}

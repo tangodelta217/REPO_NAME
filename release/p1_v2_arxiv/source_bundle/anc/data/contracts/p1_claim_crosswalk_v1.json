@@ -1,0 +1,462 @@
+{
+  "contract_version": "p1-claim-crosswalk-v1",
+  "evaluated_on": "2026-03-29",
+  "paper_source": "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+  "artifact_index_contract": "data/contracts/p1_artifact_index_v1.json",
+  "last_verified_by_prompt": "P032_P1_CLAIM_ARTIFACT_TEST_CROSSWALK",
+  "required_entry_fields": [
+    "claim_id",
+    "category",
+    "paper_section_or_table",
+    "truth_status",
+    "repo_artifacts",
+    "runtime_enforcement",
+    "supporting_tests",
+    "residual_risks",
+    "manuscript_language_to_keep",
+    "manuscript_language_to_avoid"
+  ],
+  "truth_status_vocabulary": [
+    "established_evidence",
+    "design_choice",
+    "working_hypothesis",
+    "enforced_no_claim"
+  ],
+  "items": [
+    {
+      "claim_id": "P1_CORE_DETERMINISTIC_THREE_STATE_SYSTEM",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 1, 4.1, 4.2, 4.7",
+      "truth_status": "design_choice",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+        "spec/MATH_MODEL_v1.md",
+        "src/myopia_twin/model/minimal.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/model/minimal.py",
+        "src/myopia_twin/model/symbols.py"
+      ],
+      "supporting_tests": [
+        "tests/test_minimal_model.py"
+      ],
+      "residual_risks": [
+        "the_three_state_partition_is_a_frozen_modeling_choice_not_an_externally_validated_uniqueness_claim",
+        "legacy_four_state_material_survives_as_quarantined_history_outside_p1_claim_surface"
+      ],
+      "manuscript_language_to_keep": [
+        "deterministic monthly state-space system",
+        "canonical eye-level state x_t = [L_t, C_t, N_t]^T",
+        "minimal rather than maximal state partition"
+      ],
+      "manuscript_language_to_avoid": [
+        "clinically validated latent state decomposition",
+        "uniquely established physiologic state dimensionality",
+        "universal proof that three states are the true biology"
+      ]
+    },
+    {
+      "claim_id": "P1_AL_PRIMARY_SER_SECONDARY",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 1, 3, 4.1, 8",
+      "truth_status": "established_evidence",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+        "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/reporting/output_contract.py",
+        "src/myopia_twin/model/minimal.py"
+      ],
+      "supporting_tests": [
+        "tests/test_counterfactual_outputs.py",
+        "tests/test_minimal_model.py"
+      ],
+      "residual_risks": [
+        "the_repo_enforces_al_as_ranking_basis_but_does_not_establish_external_clinical_superiority_thresholds",
+        "ser_can_still_be_misread_as_structural_if_ortho_k_guardrails_are_ignored_editorially"
+      ],
+      "manuscript_language_to_keep": [
+        "AL is the primary structural endpoint",
+        "SER or SE is a required secondary output",
+        "SER is co-reported rather than used as the structural ranking basis"
+      ],
+      "manuscript_language_to_avoid": [
+        "SER is structurally interchangeable with AL",
+        "SER governs the canonical ranking basis",
+        "refractive change alone establishes structural slowing"
+      ]
+    },
+    {
+      "claim_id": "P1_PROVENANCE_AWARE_OBSERVATION",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 4.5, 5, 9",
+      "truth_status": "design_choice",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/clinical/PILOT_MEASUREMENT_PROTOCOL_v1.md",
+        "src/myopia_twin/model/provenance_observation.py",
+        "src/myopia_twin/io/patient_loader.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/model/provenance_observation.py",
+        "src/myopia_twin/io/qc_rules.py",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "supporting_tests": [
+        "tests/test_provenance_aware_observation.py",
+        "tests/test_observation_operator.py",
+        "tests/test_patient_loader.py"
+      ],
+      "residual_risks": [
+        "provenance_semantics_depend_on_input_metadata_being_captured_honestly",
+        "pilot_ingestion_remains_partial_because_local_site_execution_and_real_freeze_adjudication_are_not_closed"
+      ],
+      "manuscript_language_to_keep": [
+        "provenance-aware observation layer",
+        "device context cycloplegia and orthokeratology contamination remain explicit",
+        "noncanonical provenance degrades or blocks interpretation"
+      ],
+      "manuscript_language_to_avoid": [
+        "all observations are treated as interchangeable once normalized",
+        "device lineage is silently harmonized by default",
+        "noncanonical refractive observations are equivalent to canonical cycloplegic SER"
+      ]
+    },
+    {
+      "claim_id": "P1_SET_VALUED_INFERENCE_UNDER_NON_UNIQUENESS",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 5, 8, 9",
+      "truth_status": "design_choice",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "spec/INFERENCE_SPEC_v1.md",
+        "src/myopia_twin/inference/set_valued.py",
+        "src/myopia_twin/report/fit_report.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/inference/set_valued.py",
+        "src/myopia_twin/report/fit_report.py",
+        "src/myopia_twin/inference/abstention.py"
+      ],
+      "supporting_tests": [
+        "tests/test_set_valued_inference.py",
+        "tests/test_low_confidence_flags.py"
+      ],
+      "residual_risks": [
+        "the_choice_to_expose_feasible_sets_is_enforced_but_its_scientific_advantage_over_alternative_summaries_is_still_a_working_hypothesis",
+        "not_every_user_facing_surface_defaults_to_the_full_robust_ranking_stack"
+      ],
+      "manuscript_language_to_keep": [
+        "feasible set of admissible trajectories and parameters",
+        "set-valued inference under non-uniqueness",
+        "avoid forced point estimates when support does not contract"
+      ],
+      "manuscript_language_to_avoid": [
+        "the repo uniquely identifies child-level parameters from sparse data",
+        "a single best-fit parameter tuple is always scientifically justified",
+        "non-uniqueness is negligible in the current operating domain"
+      ]
+    },
+    {
+      "claim_id": "P1_ABSTENTION_WHEN_SUPPORT_IS_INADEQUATE",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 8, 9",
+      "truth_status": "design_choice",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+        "src/myopia_twin/inference/abstention.py",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/inference/abstention.py",
+        "src/myopia_twin/analysis/robust_ranking.py",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "supporting_tests": [
+        "tests/test_robust_ranking.py",
+        "tests/test_report_low_confidence_semantics.py",
+        "tests/test_counterfactual_outputs.py"
+      ],
+      "residual_risks": [
+        "abstention_is_well_defined_in_runtime_but_still_depends_on_editorial_discipline_not_to_overread_preview_orders",
+        "gray_zone_and_abstain_can_still_be_misreported_by_downstream_consumers_if_the_contract_is_ignored"
+      ],
+      "manuscript_language_to_keep": [
+        "may abstain when provenance observability or identifiability are insufficient",
+        "abstention is part of scientific correctness",
+        "gray-zone and abstain remain visible outputs"
+      ],
+      "manuscript_language_to_avoid": [
+        "the model always returns a clinically actionable winner",
+        "preview order is equivalent to a supported individualized ranking",
+        "lack of support is handled by silent smoothing"
+      ]
+    },
+    {
+      "claim_id": "P1_ORTHOK_DIRECT_OPTICAL_CHANNEL",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 3, 7.2, 8",
+      "truth_status": "established_evidence",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+        "src/myopia_twin/model/minimal.py",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/model/minimal.py",
+        "src/myopia_twin/reporting/output_contract.py",
+        "src/myopia_twin/model/symbols.py"
+      ],
+      "supporting_tests": [
+        "tests/test_minimal_model.py",
+        "tests/test_counterfactual_outputs.py"
+      ],
+      "residual_risks": [
+        "the_repo_enforces_separation_between_structural_and_direct_optical_channels_but_does_not_claim_external_estimation_of_beta_n_transportability",
+        "editorial_shortcuts_can_still_confuse_refractive_improvement_with_structural_slowing_if_guardrails_are_removed"
+      ],
+      "manuscript_language_to_keep": [
+        "orthokeratology represented with a direct optical or corneal channel",
+        "refractive improvement under orthokeratology does not imply structural slowing by default",
+        "beta_N is reserved for the direct optical channel"
+      ],
+      "manuscript_language_to_avoid": [
+        "orthokeratology refractive improvement proves structural efficacy",
+        "all orthokeratology benefit is structural",
+        "beta_N is an absolute clinical efficacy term"
+      ]
+    },
+    {
+      "claim_id": "P1_MULTIMODAL_AS_RESTRICTION_NOT_DYNAMICS",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 2, 9",
+      "truth_status": "design_choice",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/MULTIMODAL_RESTRICTION_v1.md",
+        "docs/research/MULTIMODAL_RAW_TRANSLATORS_v1.md",
+        "docs/research/MULTIMODAL_TRANSLATOR_EVALUATION_PROTOCOL_v1.md",
+        "src/myopia_twin/multimodal/restriction.py",
+        "src/myopia_twin/multimodal/raw_translators.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/multimodal/restriction.py",
+        "src/myopia_twin/multimodal/raw_translators.py",
+        "src/myopia_twin/multimodal/translator_registry.py"
+      ],
+      "supporting_tests": [
+        "tests/test_multimodal_restriction.py",
+        "tests/test_multimodal_raw_translators.py",
+        "tests/test_multimodal_translator_eval.py"
+      ],
+      "residual_risks": [
+        "raw_light_translators_are_research_only_and_not_validation_surfaces",
+        "multimodal_inputs_are_governed_as_restriction_or_hint_layers_not_as_core_parameter_estimators"
+      ],
+      "manuscript_language_to_keep": [
+        "multimodal inputs are restricted to initialization or observational restriction",
+        "multimodal sidecars produce restriction_hints or canonicality_hints only",
+        "multimodal layers are research-only and non-causal"
+      ],
+      "manuscript_language_to_avoid": [
+        "multimodal sidecars infer core parameters",
+        "multimodal data replace the three-state dynamics",
+        "image sidecars provide validated treatment ranking"
+      ]
+    },
+    {
+      "claim_id": "P1_LOW_DIMENSIONAL_MECHANISTIC_FORMULATION_UNDER_SPARSE_DATA",
+      "category": "claim",
+      "paper_section_or_table": "Abstract; Sections 1, 3, 9",
+      "truth_status": "working_hypothesis",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+        "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/model/minimal.py",
+        "src/myopia_twin/inference/set_valued.py"
+      ],
+      "supporting_tests": [
+        "tests/test_set_valued_inference.py",
+        "tests/test_low_confidence_flags.py",
+        "tests/test_release_posture_status.py"
+      ],
+      "residual_risks": [
+        "the_repo_supports_the_formulation_but_does_not_yet_establish_external_clinical_validation_or_population_transportability",
+        "pilot_and_recalibration_surfaces_are_research_only_and_do_not_upgrade_this_claim_to_established_evidence"
+      ],
+      "manuscript_language_to_keep": [
+        "mathematically explicit and empirically challengeable formulation",
+        "scientifically useful before clinical validation if falsifiable and auditable",
+        "working hypothesis for sparse longitudinal analysis rather than settled clinical fact"
+      ],
+      "manuscript_language_to_avoid": [
+        "already validated clinical model for sparse pediatric cohorts",
+        "externally established operating point across populations",
+        "proven deployment-ready under routine-care sparsity"
+      ]
+    },
+    {
+      "claim_id": "P1_NO_CLINICAL_READINESS",
+      "category": "no_claim",
+      "paper_section_or_table": "Abstract; Sections 1, 2, 9; Closing limitations",
+      "truth_status": "enforced_no_claim",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/paper1/PAPER1_RELEASE_CHECKLIST_v1.md",
+        "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+        "data/contracts/context_of_use_registry_v1.json"
+      ],
+      "runtime_enforcement": [
+        "data/contracts/context_of_use_registry_v1.json",
+        "data/contracts/release_posture_status_v1.json",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "supporting_tests": [
+        "tests/test_release_posture_status.py",
+        "tests/test_credibility_evidence_index.py",
+        "tests/test_public_release_candidate_packet.py"
+      ],
+      "residual_risks": [
+        "clinical_readiness_is_blocked_by_governance_and_docs_not_by_a_single_hard_runtime_flag_on_every_internal_surface",
+        "downstream_editorial_material_could_reintroduce_overclaim_if_the_release_checklist_is_ignored"
+      ],
+      "manuscript_language_to_keep": [
+        "not a clinically ready decision system",
+        "not clinical validation",
+        "research-use-only and non-clinical"
+      ],
+      "manuscript_language_to_avoid": [
+        "clinically ready",
+        "ready for routine care deployment",
+        "validated care readiness"
+      ]
+    },
+    {
+      "claim_id": "P1_NO_CAUSAL_RANKING",
+      "category": "no_claim",
+      "paper_section_or_table": "Abstract; Section 8; Closing limitations",
+      "truth_status": "enforced_no_claim",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+        "docs/paper1/PAPER1_SOURCE_SPINE_v1.md",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/reporting/output_contract.py",
+        "src/myopia_twin/governance/release_gates.py",
+        "data/contracts/context_of_use_registry_v1.json"
+      ],
+      "supporting_tests": [
+        "tests/test_counterfactual_outputs.py",
+        "tests/test_report_low_confidence_semantics.py",
+        "tests/test_release_posture_status.py"
+      ],
+      "residual_risks": [
+        "point_preview_orders_still_exist_for_reproducibility_and_require_editorial_discipline_not_to_be_read_as_causal_effects",
+        "the_no_causal_boundary_is_strongly_governed_but_not_equivalent_to_formal_causal_identification_testing"
+      ],
+      "manuscript_language_to_keep": [
+        "model-conditioned rather than causal",
+        "not identified treatment effects",
+        "counterfactual ranking is bounded by abstention and support semantics"
+      ],
+      "manuscript_language_to_avoid": [
+        "causal treatment effect",
+        "the model identifies individual causal benefit",
+        "counterfactual winner equals treatment recommendation"
+      ]
+    },
+    {
+      "claim_id": "P1_NO_THERAPEUTIC_SUPERIORITY",
+      "category": "no_claim",
+      "paper_section_or_table": "Abstract; Sections 7, 8, 9; Closing limitations",
+      "truth_status": "enforced_no_claim",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+        "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+        "src/myopia_twin/reporting/output_contract.py"
+      ],
+      "runtime_enforcement": [
+        "src/myopia_twin/reporting/output_contract.py",
+        "src/myopia_twin/counterfactual/scenarios.py",
+        "data/contracts/context_of_use_registry_v1.json"
+      ],
+      "supporting_tests": [
+        "tests/test_counterfactual_outputs.py",
+        "tests/test_release_posture_status.py"
+      ],
+      "residual_risks": [
+        "the_repo_blocks_absolute_clinical_efficacy_claims_but_cannot_prevent_all_external_narrative_misuse",
+        "ranking_surfaces_are_structural_and_support-aware_not_clinical_superiority_surfaces"
+      ],
+      "manuscript_language_to_keep": [
+        "not a therapeutic ranking engine",
+        "no clinically settled therapeutic superiority claim",
+        "beta_C remains a relative signature rather than absolute efficacy"
+      ],
+      "manuscript_language_to_avoid": [
+        "best treatment",
+        "therapeutic superiority established",
+        "absolute clinical efficacy hierarchy"
+      ]
+    },
+    {
+      "claim_id": "P1_NO_UNIVERSAL_TRANSPORTABILITY",
+      "category": "no_claim",
+      "paper_section_or_table": "Sections 6, 9; Closing limitations",
+      "truth_status": "enforced_no_claim",
+      "repo_artifacts": [
+        "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+        "docs/research/PAPER_1_THEORY.md",
+        "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+        "docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md",
+        "docs/research/MULTIMODAL_TRANSLATOR_EVALUATION_PROTOCOL_v1.md"
+      ],
+      "runtime_enforcement": [
+        "data/contracts/context_of_use_registry_v1.json",
+        "data/contracts/multimodal_translator_gate_status_v2.json",
+        "src/myopia_twin/onset/report.py"
+      ],
+      "supporting_tests": [
+        "tests/test_release_posture_status.py",
+        "tests/test_multimodal_translator_gate_status.py",
+        "tests/test_multimodal_translator_eval.py"
+      ],
+      "residual_risks": [
+        "this_boundary_is_enforced_mostly_through_posture_and_governance_surfaces_rather_than_a_single_transportability_specific_runtime_gate",
+        "paper2_transportability_tooling_exists_for_research_only_analysis_and_must_not_be_backported_into_p1_as_established_support"
+      ],
+      "manuscript_language_to_keep": [
+        "universal population transportability remains unresolved",
+        "operating point is not a universal normative standard",
+        "real cohort data are still required for calibration transportability and external validation"
+      ],
+      "manuscript_language_to_avoid": [
+        "universally transportable operating point",
+        "validated across sites populations and devices",
+        "generalizes without local recalibration or adjudication"
+      ]
+    }
+  ]
+}

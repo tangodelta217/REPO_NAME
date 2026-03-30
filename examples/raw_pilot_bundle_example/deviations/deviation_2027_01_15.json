@@ -1,0 +1,19 @@
+{
+  "deviation_id": "DEV-2027-0001",
+  "site_id": "SITE-MADRID-01",
+  "study_subject_id": "SUBJ-001",
+  "visit_id": "VISIT-2027-0003",
+  "visit_date": "2027-01-15",
+  "eye": "OU",
+  "procedure_step": "refraction_context",
+  "deviation_category": "recent_ortho_k_without_closed_washout",
+  "deviation_description_deidentified": "Visit captured after recent orthokeratology use with incomplete washout and noncanonical refraction.",
+  "suspected_impact_on_canonicality": "blocking",
+  "quality_flag_triggered": "washout_incomplete",
+  "immediate_action": "retain_visit_for_audit_block_for_canonical_fit",
+  "reported_by_operator_code": "OP-17",
+  "reviewed_by_role": "study_coordinator",
+  "review_date": "2027-01-15",
+  "linked_ae_id": "AE-2027-0001",
+  "capa_or_followup_action": "repeat_visit_after_site_defined_washout"
+}

@@ -1,0 +1,49 @@
+{
+  "contract_version": "pilot-ortho-k-washout-sequence-template-v1",
+  "study_subject_id": "SUBJ-TEMPLATE-002",
+  "site_id": "SITE-TEMPLATE-01",
+  "sequence_id": "ORTHOK-WASHOUT-TEMPLATE-001",
+  "treatment_class": "orthokeratology",
+  "steps": [
+    {
+      "step_id": "STEP-001",
+      "related_visit_id": "VISIT-TEMPLATE-OK-RECENT",
+      "phase": "recent_use_detected",
+      "current_or_recent_use": true,
+      "washout_status": "incomplete",
+      "washout_hours": 18,
+      "optical_contamination_status": "present",
+      "refraction_class": "noncanonical",
+      "cycloplegia_status": "partial",
+      "expected_quality_flags": [
+        "noncanonical_refraction",
+        "washout_incomplete",
+        "ortho_k_optical_contamination",
+        "cycloplegia_incomplete",
+        "native_eye_not_recovered"
+      ],
+      "note_deidentified": "Synthetic recent ortho-k example before washout is resolved."
+    },
+    {
+      "step_id": "STEP-002",
+      "related_visit_id": "VISIT-TEMPLATE-OK-RECOVERED",
+      "phase": "recovered_native_eye",
+      "current_or_recent_use": true,
+      "washout_status": "complete",
+      "washout_hours": 96,
+      "optical_contamination_status": "none",
+      "refraction_class": "canonical",
+      "cycloplegia_status": "complete",
+      "expected_quality_flags": [
+        "canonical_refraction",
+        "device_metadata_recorded",
+        "software_version_recorded",
+        "measurement_order_recorded",
+        "time_of_day_recorded",
+        "adherence_source_recorded",
+        "operator_recorded"
+      ],
+      "note_deidentified": "Synthetic recovered-native-eye example after documented washout."
+    }
+  ]
+}

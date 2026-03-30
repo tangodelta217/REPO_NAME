@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.collections.paper2_acceptance_input_collection.v1",
+  "schema_id": "paper2.acceptance_input_collection.schema",
+  "schema_version": "1.0.0",
+  "collection_contract_id": "paper2.acceptance_input_collection.v1",
+  "expected_collection_contract_version": "paper2-acceptance-input-collection-v1",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "collection_contract_id",
+    "collection_contract_version",
+    "collection_kind",
+    "assembled_at_utc",
+    "assembler_id",
+    "assembler_version",
+    "layout_mode",
+    "bundles",
+    "allow_legacy_flat_fallback"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "paper2.acceptance_input_collection.schema"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "collection_contract_id": {
+      "const": "paper2.acceptance_input_collection.v1"
+    },
+    "collection_contract_version": {
+      "const": "paper2-acceptance-input-collection-v1"
+    },
+    "collection_kind": {
+      "const": "paper2_acceptance_input_collection"
+    },
+    "assembled_at_utc": {
+      "type": "string"
+    },
+    "assembler_id": {
+      "type": "string"
+    },
+    "assembler_version": {
+      "type": "string"
+    },
+    "layout_mode": {
+      "enum": ["aggregated_bundle_collection"]
+    },
+    "bundles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "bundle_slot",
+          "required",
+          "relative_path",
+          "bundle_contract_id",
+          "bundle_contract_version",
+          "bundle_kind",
+          "producer_id",
+          "producer_version",
+          "run_id",
+          "source_revision_state",
+          "provenance_sidecar_filename"
+        ],
+        "properties": {
+          "bundle_slot": {
+            "enum": [
+              "analysis_bundle",
+              "ranking_bundle",
+              "synthetic_recovery_bundle"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "bundle_contract_id": {
+            "type": "string"
+          },
+          "bundle_contract_version": {
+            "type": "string"
+          },
+          "bundle_kind": {
+            "type": "string"
+          },
+          "producer_id": {
+            "type": "string"
+          },
+          "producer_version": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "source_revision_state": {
+            "enum": ["available", "unavailable", "not_applicable"]
+          },
+          "parameter_fingerprint_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "provenance_sidecar_filename": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "allow_legacy_flat_fallback": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+  <title id="title">P1 v2 Figure 2</title>
+  <desc id="desc">Repo-governed conceptual asset for Paper 1 v2.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#1b4332"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #f7f5ef; }
+    .box { fill: #fffdf6; stroke: #16324f; stroke-width: 2; }
+    .accent { fill: #eef5e7; stroke: #355834; stroke-width: 2; }
+    .warn { fill: #fff4e6; stroke: #9c5b00; stroke-width: 2; }
+    .muted { fill: #edf2f7; stroke: #4a5568; stroke-width: 2; }
+    .title { font: 700 26px 'Georgia', 'Times New Roman', serif; fill: #111827; }
+    .subtitle { font: 600 16px 'Georgia', 'Times New Roman', serif; fill: #374151; }
+    .label { font: 500 14px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #111827; }
+    .small { font: 500 12px 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #374151; }
+    .arrow { stroke: #1b4332; stroke-width: 2.5; }
+  </style>
+  <rect class="bg" x="0" y="0" width="960" height="470" />
+  <text class="title" x="40" y="46">P1 v2 Figure 2. Observation, Provenance, Control, and Ortho-k Separation</text>
+  <text class="subtitle" x="40" y="74">Observation semantics are provenance-aware and treatment exposure is not equivalent to causal effect.</text>
+  <rect class="accent" x="40" y="120" width="240" height="170" rx="14" ry="14" />
+  <text class="label" x="58" y="150"><tspan x="58" dy="0">Internal state</tspan><tspan x="58" dy="16"></tspan><tspan x="58" dy="16">Latent structure and</tspan><tspan x="58" dy="16">refractive offset stay</tspan><tspan x="58" dy="16">inside x_t.</tspan><tspan x="58" dy="16">State is not the same</tspan><tspan x="58" dy="16">object as clinic</tspan><tspan x="58" dy="16">observation.</tspan></text>
+  <rect class="box" x="330" y="120" width="270" height="170" rx="14" ry="14" />
+  <text class="label" x="348" y="150"><tspan x="348" dy="0">Observation operator</tspan><tspan x="348" dy="16"></tspan><tspan x="348" dy="16">AL anchor</tspan><tspan x="348" dy="16">SER plus cycloplegia</tspan><tspan x="348" dy="16">Device lineage</tspan><tspan x="348" dy="16">Measurement order</tspan><tspan x="348" dy="16">Washout / contamination</tspan><tspan x="348" dy="16">gating</tspan></text>
+  <rect class="warn" x="650" y="120" width="260" height="170" rx="14" ry="14" />
+  <text class="label" x="668" y="148"><tspan x="668" dy="0">Control semantics</tspan><tspan x="668" dy="16"></tspan><tspan x="668" dy="16">effective exposure u_t</tspan><tspan x="668" dy="16">model-conditioned</tspan><tspan x="668" dy="16">counterfactuals</tspan><tspan x="668" dy="16">ortho-k keeps direct</tspan><tspan x="668" dy="16">optical/corneal branch via</tspan><tspan x="668" dy="16">beta_N</tspan><tspan x="668" dy="16">refractive shift is not</tspan><tspan x="668" dy="16">automatically structural</tspan><tspan x="668" dy="16">slowing</tspan></text>
+  <line class="arrow" x1="280" y1="205" x2="330" y2="205" marker-end="url(#arrowhead)" />
+  <line class="arrow" x1="600" y1="205" x2="650" y2="205" marker-end="url(#arrowhead)" />
+  <rect class="muted" x="40" y="330" width="870" height="105" rx="14" ry="14" />
+  <text class="label" x="58" y="364"><tspan x="58" dy="0">Repo policies now explicit in P1_v2 framing: same-device / harmonized / mixed-device semantics, site-opening</tspan><tspan x="58" dy="16">and mock freeze boundaries, and multimodal research-only gate. Correct output under degraded provenance is</tspan><tspan x="58" dy="16">low-confidence, restricted canonicality, or abstention; never silent upgrade.</tspan></text>
+</svg>

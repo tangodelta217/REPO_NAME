@@ -1,0 +1,66 @@
+\section*{7. Discussion, Limitations, and Truth Status}
+
+% Source anchors:
+% - preprints/arxiv_p1/P1_ARXIV_MAIN.md :: 11. Discussion
+% - papers/paper1/manuscript/P1_MASTER.md :: 11. Discussion
+% - docs/research/P1_CLAIM_ARTIFACT_TEST_CROSSWALK_v1.md
+%
+% Rewrite goals:
+% - shorten substantially;
+% - remove repetitive comparison language;
+% - reinforce contribution without validation creep.
+
+What this paper gains in its current \texttt{P1_v2} form is not a broader clinical claim surface, but a more auditable one. The companion artifacts now make the manuscript's boundaries machine-readable and reproducible: the frozen-prior lineage is coefficient-level, the release posture and context-of-use boundary are explicit, the credibility pack consolidates what the repo supports and what it does not support, and the pilot/site/device and multimodal governance layers are documented as executable policy surfaces rather than narrative promises. That change matters because the theory is no longer accompanied only by prose. It is accompanied by contracts, tests, and deidentified artifact packs that expose where interpretation must stop.
+
+This does not convert the manuscript into a validation report. The companion artifacts do not alter the equations, expand the state, or upgrade the current formulation into a deployed digital twin. What they add is auditability: the reader can now trace which parts of the paper rest on established evidence, which remain working hypotheses, which are design closures of the current repo, and which claims are still blocked by posture, missing public-archive facts, or lack of real-site validation.
+
+\paragraph*{Limitations and scope.}
+The limits of the present paper remain substantial and intentional. The deterministic three-state backbone, provenance-aware observation semantics, set-valued inference, abstention, and multimodal restriction layer together define a mathematically explicit and challengeable research object; they do not establish clinical utility, therapeutic superiority, or external transportability. \texttt{COU_CLINICAL_DECISION_SUPPORT} remains blocked in the repo posture, and the current release scope remains \texttt{internal_research_v1_non_clinical}. \texttt{COU_PILOT_DATA_INGESTION} remains only \texttt{partial} because local site execution and a real adjudicated canonical pilot freeze are still outside the currently closed artifact surface. For the same reason, this paper should not be read as a deployment narrative or as evidence that the repo already supports care-facing use.
+
+The software and companion-pack posture also remains intentionally incomplete. The repo can expose governed metadata, an ancillary artifact pack, and a reproducible manuscript-support surface, but archive completion and final public release remain outside the claim surface. \texttt{archive_readiness_status_v1.json} remains \texttt{metadata_ready_not_archivable}, and \texttt{public_release_candidate_status_v1.json} remains \texttt{release_candidate_blocked}. Those statuses are not editorial inconveniences; they reflect unresolved external facts such as the absence of a frozen software license, a canonical public repository URL, and a fixed manual archive route. The correct manuscript reading is therefore that the work is citable as governed companion material, not that it is already a DOI-backed or public-archive-complete software release.
+
+\paragraph*{Truth status of the main claims.}
+The most important editorial discipline in \texttt{P1_v2} is to keep the hierarchy of truth explicit. Some claims are well supported by the current repo and its tests; others remain working hypotheses or design choices even after the artifact closure work.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.19\textwidth} P{0.42\textwidth} P{0.31\textwidth}}
+\toprule
+\textbf{Truth status} & \textbf{Correct manuscript reading} & \textbf{Reading to avoid} \\
+\midrule
+Evidence established & Axial length is the primary structural endpoint; spherical equivalent is required but secondary; orthokeratology includes a direct optical/corneal channel distinct from structural slowing. & Refractive change alone establishes structural slowing; all ortho-k benefit is structural. \\
+\addlinespace
+Working hypothesis & A low-dimensional deterministic formulation with set-valued inference and abstention can remain scientifically useful under sparse pediatric follow-up if its falsifiers stay visible. & The repo already validates this formulation across real cohorts or proves practical identifiability wherever the regime label looks favorable. \\
+\addlinespace
+Design decision & The public \texttt{v1} runtime uses the deterministic three-state system, provenance-aware observation, set-valued inference under non-uniqueness, abstention under weak support, and multimodal restriction rather than multimodal dynamics. & These design closures are universal biological truths or already externally validated software requirements. \\
+\addlinespace
+Blocked or outside claim surface & Clinical decision support, causal treatment ranking, therapeutic superiority, universal transportability, DOI-backed public software release, and validated multimodal translation remain outside the present paper. & The repo is a validated twin, public archive-complete, clinically deployable, or ready for routine-care ranking. \\
+\bottomrule
+\end{tabularx}
+\caption{Truth-status framework for the main claims of \texttt{P1_v2}. The companion artifacts strengthen auditability, not the truth class of every claim.}
+\end{table}
+
+\paragraph*{Claims boundary and falsifier alignment.}
+The current repo posture also clarifies which failures would genuinely weaken the manuscript. Some failures would challenge the scientific content of the theory; others would only expose still-open operational or publication blockers. Keeping those surfaces separate prevents overclaim and also prevents over-correcting the paper into a software release note.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.30\textwidth} P{0.30\textwidth} P{0.30\textwidth}}
+\toprule
+\textbf{Surface} & \textbf{What would count against the current formulation} & \textbf{What remains outside the claim surface even if the surface passes} \\
+\midrule
+Regime ladder and set-valued inference & Canonical \texttt{AL}-anchored \texttt{C/D} histories repeatedly fail to contract feasible sets beyond \texttt{A/B}, or stable answers require suppressing feasible boxes and abstention states. & Clinical validation, universal identifiability, or therapeutic superiority. \\
+\addlinespace
+Ortho-k channel separation & Refractive-only ortho-k histories routinely identify structural slowing without axial anchoring or without separating direct optical/corneal effects from structure. & A causal efficacy claim for ortho-k in real-world care. \\
+\addlinespace
+Multimodal restriction layer & Useful multimodal support would require image parsing, hidden latent manifolds, or direct sidecar-to-parameter inference instead of bounded hint surfaces. & Validated multimodal translators, clinical deployment, or proof of product value. \\
+\addlinespace
+Companion and release posture & The governed artifact surfaces drift out of sync, or the manuscript starts claiming archive/public-release facts that the repo still marks as blocked. & DOI-backed archiving, public release readiness, or clinical decision support. \\
+\bottomrule
+\end{tabularx}
+\caption{Claims boundary and falsifier alignment for \texttt{P1_v2}. Scientific falsifiers and operational/public-release blockers are kept distinct.}
+\end{table}
+
+Taken together, these limits are not a weakness of the paper's intent. They are part of the contribution. \texttt{P1_v2} is strongest when read as a theory-and-governance paper with auditable artifacts: a mathematically explicit account of what the deterministic three-state formulation can mean, what it cannot mean yet, and what future evidence would force revision. Appendix~\ref{app:artifacts} gives the short in-manuscript artifact and availability summary, while Appendix~\ref{app:crosswalk} gives a compact claim-to-artifact crosswalk excerpt with the full version delegated to the ancillary pack.

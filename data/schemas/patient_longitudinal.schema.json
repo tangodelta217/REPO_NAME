@@ -1,0 +1,782 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Bilingual schema policy: patient_longitudinal remains draft/2020-12 for the modern clinical input contract while report contracts remain draft-07 for compatibility.",
+  "x_schema_dialect_policy": {
+    "policy_version": "schema-dialect-and-naming-normalization-v1",
+    "mode": "bilingual_schema_policy",
+    "policy_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+    "dialect_role": "clinical_input_modern_contract"
+  },
+  "x_clinical_rule_manifest": {
+    "manifest_id": "clinical-rule-manifest-v1",
+    "manifest_version": "1.0.0",
+    "manifest_path": "docs/clinical/CLINICAL_RULE_MANIFEST_v1.json",
+    "generated_schema_fragment": "data/schemas/generated/clinical_rule_fragments_v1.json"
+  },
+  "title": "PatientLongitudinalRecord",
+  "type": "object",
+  "required": [
+    "patient_id",
+    "sex",
+    "parental_myopia_count",
+    "visits"
+  ],
+  "properties": {
+    "patient_id": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "female",
+        "male",
+        "other",
+        "unknown"
+      ]
+    },
+    "ethnicity_bucket": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parental_myopia_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "visits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "visit_date",
+          "eyes"
+        ],
+        "properties": {
+          "visit_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "outdoor_hours_per_day_band": {
+            "$comment": "Deprecated input alias for environment_context.outdoor_time_band.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "<1",
+              "1-2",
+              "2-3",
+              ">3",
+              "unknown"
+            ]
+          },
+          "nearwork_hours_per_day_band": {
+            "$comment": "Deprecated input alias for environment_context.near_work_band.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "<1",
+              "1-2",
+              "2-4",
+              ">4",
+              "unknown"
+            ]
+          },
+          "environment_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "outdoor_time_band",
+              "near_work_band",
+              "light_exposure_context",
+              "school_intensity_proxy"
+            ],
+            "properties": {
+              "outdoor_time_band": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "near_work_band": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "light_exposure_context": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "school_intensity_proxy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "treatment": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "class": {
+                "type": "string",
+                "enum": [
+                  "observation",
+                  "atropine",
+                  "myopia_control_spectacles",
+                  "multifocal_soft_cl",
+                  "orthokeratology",
+                  "combination",
+                  "unknown"
+                ]
+              },
+              "start_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "atropine_concentration_percent": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "adherence_band": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "low",
+                  "medium",
+                  "high",
+                  "unknown"
+                ]
+              },
+              "source_of_adherence": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "parent_report",
+                  "self_report",
+                  "clinician_estimate",
+                  "device_log",
+                  "bottle_count",
+                  "pharmacy_record",
+                  "site_crf",
+                  "unknown",
+                  "not_applicable"
+                ]
+              },
+              "adherence_source_instrument": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "structured_interview",
+                  "questionnaire",
+                  "device_export",
+                  "bottle_count_sheet",
+                  "pharmacy_record",
+                  "site_crf",
+                  "clinician_note",
+                  "unknown",
+                  "not_applicable"
+                ]
+              }
+            },
+            "required": [
+              "class"
+            ]
+          },
+          "refraction_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "refraction_class": {
+                "type": "string",
+                "enum": [
+                  "canonical",
+                  "noncanonical"
+                ]
+              },
+              "cycloplegia_status": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "partial",
+                  "none",
+                  "unknown"
+                ]
+              },
+              "canonical_deviation_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  null,
+                  "no_cycloplegia",
+                  "partial_cycloplegia",
+                  "post_ortho_k_without_washout",
+                  "mixed_device_session",
+                  "software_changed_since_previous_visit",
+                  "time_of_day_missing",
+                  "measurement_order_missing",
+                  "operator_missing",
+                  "protocol_deviation",
+                  "unknown"
+                ]
+              },
+              "cycloplegia_exception": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "reason_code",
+                  "note_deidentified"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "not_applicable",
+                      "documented_exception",
+                      "unknown"
+                    ]
+                  },
+                  "reason_code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      null,
+                      "contraindicated",
+                      "declined",
+                      "logistics_unavailable",
+                      "protocol_deviation",
+                      "unknown"
+                    ]
+                  },
+                  "note_deidentified": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "refraction_class",
+              "cycloplegia_status",
+              "canonical_deviation_reason"
+            ]
+          },
+          "device_session_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "mixed_device_with_previous_visits": {
+                "type": "boolean"
+              },
+              "software_changed_since_previous_visit": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "mixed_device_with_previous_visits",
+              "software_changed_since_previous_visit"
+            ]
+          },
+          "adverse_event_context": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "event_ids"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "none_reported",
+                  "reported_in_sidecar",
+                  "not_captured",
+                  "unknown"
+                ]
+              },
+              "event_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "device_metadata": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "device_role",
+                "manufacturer",
+                "model",
+                "software_version",
+                "site_device_id",
+                "operator_code",
+                "measurement_order",
+                "time_of_day_local",
+                "harmonization_status"
+              ],
+              "properties": {
+                "device_role": {
+                  "type": "string",
+                  "enum": [
+                    "axial_length",
+                    "refraction",
+                    "keratometry"
+                  ]
+                },
+                "manufacturer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "software_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "site_device_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator_code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "measurement_order": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "time_of_day_local": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "harmonization_status": {
+                  "type": "string",
+                  "enum": [
+                    "canonical_same_stack",
+                    "harmonized_cross_stack",
+                    "mixed_unharmonized",
+                    "unknown"
+                  ]
+                },
+                "same_hardware_as_previous_visit": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "same_software_as_previous_visit": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "calibration_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "serial_hash": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "ortho_k_status": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "current_or_recent_use": {
+                "type": "boolean"
+              },
+              "washout_status": {
+                "type": "string",
+                "enum": [
+                  "not_applicable",
+                  "complete",
+                  "incomplete",
+                  "unknown"
+                ]
+              },
+              "washout_hours": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "optical_contamination_status": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "possible",
+                  "present",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "current_or_recent_use",
+              "washout_status",
+              "washout_hours",
+              "optical_contamination_status"
+            ]
+          },
+          "eyes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "eye",
+                "spherical_equivalent_cycloplegic_D",
+                "cycloplegia_flag"
+              ],
+              "properties": {
+                "eye": {
+                  "type": "string",
+                  "enum": [
+                    "OD",
+                    "OS"
+                  ]
+                },
+                "axial_length_mm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 15,
+                  "maximum": 35
+                },
+                "spherical_equivalent_cycloplegic_D": {
+                  "type": "number",
+                  "minimum": -30,
+                  "maximum": 10
+                },
+                "cycloplegia_flag": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "keratometry_D": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 30,
+                  "maximum": 60
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "refraction_context": {
+                  "type": "object",
+                  "properties": {
+                    "refraction_class": {
+                      "const": "canonical"
+                    }
+                  },
+                  "required": [
+                    "refraction_class"
+                  ]
+                }
+              },
+              "required": [
+                "refraction_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "refraction_context": {
+                  "properties": {
+                    "cycloplegia_status": {
+                      "const": "complete"
+                    }
+                  }
+                },
+                "eyes": {
+                  "items": {
+                    "properties": {
+                      "cycloplegia_flag": {
+                        "const": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "refraction_context": {
+                  "type": "object",
+                  "properties": {
+                    "refraction_class": {
+                      "const": "canonical"
+                    }
+                  },
+                  "required": [
+                    "refraction_class"
+                  ]
+                }
+              },
+              "required": [
+                "refraction_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "refraction_context": {
+                  "properties": {
+                    "canonical_deviation_reason": {
+                      "const": null
+                    },
+                    "cycloplegia_exception": {
+                      "properties": {
+                        "status": {
+                          "const": "not_applicable"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "refraction_context": {
+                  "type": "object",
+                  "properties": {
+                    "cycloplegia_status": {
+                      "enum": [
+                        "partial",
+                        "none",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cycloplegia_status"
+                  ]
+                }
+              },
+              "required": [
+                "refraction_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "refraction_context": {
+                  "properties": {
+                    "refraction_class": {
+                      "const": "noncanonical"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "refraction_context": {
+                  "type": "object",
+                  "properties": {
+                    "refraction_class": {
+                      "const": "noncanonical"
+                    }
+                  },
+                  "required": [
+                    "refraction_class"
+                  ]
+                }
+              },
+              "required": [
+                "refraction_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "refraction_context": {
+                  "properties": {
+                    "canonical_deviation_reason": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "canonical_deviation_reason"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "treatment": {
+                  "type": "object",
+                  "properties": {
+                    "class": {
+                      "const": "orthokeratology"
+                    }
+                  },
+                  "required": [
+                    "class"
+                  ]
+                }
+              },
+              "required": [
+                "treatment"
+              ]
+            },
+            "then": {
+              "required": [
+                "ortho_k_status"
+              ],
+              "properties": {
+                "ortho_k_status": {
+                  "properties": {
+                    "current_or_recent_use": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "ortho_k_status": {
+                  "type": "object",
+                  "properties": {
+                    "current_or_recent_use": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "current_or_recent_use"
+                  ]
+                },
+                "refraction_context": {
+                  "type": "object",
+                  "properties": {
+                    "refraction_class": {
+                      "const": "canonical"
+                    }
+                  },
+                  "required": [
+                    "refraction_class"
+                  ]
+                }
+              },
+              "required": [
+                "ortho_k_status",
+                "refraction_context"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ortho_k_status": {
+                  "properties": {
+                    "washout_status": {
+                      "const": "complete"
+                    },
+                    "optical_contamination_status": {
+                      "const": "none"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

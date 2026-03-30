@@ -1,0 +1,19 @@
+{
+  "case_id": "child_no_ortho_k",
+  "description": "Nino sintetico sin ortho-k actual ni reciente.",
+  "observation_provenance": {
+    "orthokeratology_current_or_recent": false,
+    "orthokeratology_on_treatment": false,
+    "washout_status": "not_applicable",
+    "washout_hours": null,
+    "optical_contamination_status": "none"
+  },
+  "expected_policy": {
+    "phase": "no_ortho_k",
+    "structural_al_interpretability": "supported",
+    "refractive_canonicality": "supported",
+    "corneal_topographic_canonicality": "supported",
+    "native_eye_recovered": true,
+    "flags": []
+  }
+}

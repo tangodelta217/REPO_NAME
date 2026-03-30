@@ -1,0 +1,173 @@
+from myopia_twin.governance.prior_traceability import (
+    PRIMARY_PROVENANCE_PATH,
+    LEGACY_COMPAT_PROVENANCE_PATH,
+    get_prior_traceability_entry,
+    load_frozen_population_provenance,
+    load_frozen_population_provenance_json,
+    required_prior_traceability_fields,
+    resolve_prior_provenance_path,
+)
+from myopia_twin.governance.prior_lineage import (
+    FROZEN_POPULATION_LINEAGE_PATH,
+    FROZEN_RUNTIME_TERMS_LINEAGE_PATH,
+    all_prior_lineage_entries,
+    get_prior_lineage_entry,
+    load_frozen_population_lineage,
+    load_frozen_population_lineage_json,
+    load_frozen_runtime_terms_lineage,
+    load_frozen_runtime_terms_lineage_json,
+    required_prior_lineage_fields,
+)
+from myopia_twin.governance.evidence_index import (
+    CREDIBILITY_EVIDENCE_INDEX_PATH,
+    credibility_entries_by_category,
+    get_credibility_evidence_entry,
+    load_credibility_evidence_index,
+    load_credibility_evidence_index_json,
+    required_credibility_evidence_fields,
+)
+from myopia_twin.governance.multimodal_gate import (
+    MULTIMODAL_TRANSLATOR_GATE_STATUS_PATH,
+    load_multimodal_translator_gate_status,
+    load_multimodal_translator_gate_status_json,
+    multimodal_raw_translator_authorized,
+    multimodal_raw_translator_status,
+    multimodal_translator_type_allowed,
+)
+from myopia_twin.governance.p1_claim_crosswalk import (
+    P1_CLAIM_CROSSWALK_PATH,
+    get_p1_claim_crosswalk_entry,
+    load_p1_claim_crosswalk,
+    load_p1_claim_crosswalk_json,
+    p1_claim_entries_by_category,
+    required_p1_claim_crosswalk_fields,
+)
+from myopia_twin.governance.legacy_residuals import (
+    LEGACY_RESIDUAL_STATUS_PATH,
+    classified_legacy_paths,
+    legacy_residual_entry,
+    load_legacy_residual_status,
+)
+from myopia_twin.governance.release_gates import (
+    RELEASE_GATE_REGISTRY_PATH,
+    blocked_reason_is_data_quality,
+    can_emit_individual_ranking,
+    data_quality_blockers,
+    determine_counterfactual_public_status,
+    determine_fit_public_status,
+    load_release_gate_registry,
+    mandatory_provenance_fields,
+    paper2_release_requirements,
+    regime_supports_individual_ranking,
+)
+from myopia_twin.governance.release_posture import (
+    CONTEXT_OF_USE_REGISTRY_PATH,
+    RELEASE_POSTURE_STATUS_PATH,
+    blocker_status,
+    context_of_use_entry,
+    context_of_use_is_allowed,
+    context_of_use_status,
+    load_context_of_use_registry,
+    load_release_posture_status,
+    optional_research_layers_unblocked,
+    remaining_p0_count,
+)
+__all__ = [
+    "PRIMARY_PROVENANCE_PATH",
+    "LEGACY_COMPAT_PROVENANCE_PATH",
+    "FROZEN_POPULATION_LINEAGE_PATH",
+    "FROZEN_RUNTIME_TERMS_LINEAGE_PATH",
+    "RELEASE_GATE_REGISTRY_PATH",
+    "RELEASE_POSTURE_STATUS_PATH",
+    "CONTEXT_OF_USE_REGISTRY_PATH",
+    "CREDIBILITY_EVIDENCE_INDEX_PATH",
+    "MULTIMODAL_TRANSLATOR_GATE_STATUS_PATH",
+    "P1_CLAIM_CROSSWALK_PATH",
+    "LEGACY_RESIDUAL_STATUS_PATH",
+    "all_prior_lineage_entries",
+    "blocked_reason_is_data_quality",
+    "blocker_status",
+    "can_emit_individual_ranking",
+    "credibility_entries_by_category",
+    "context_of_use_entry",
+    "context_of_use_is_allowed",
+    "context_of_use_status",
+    "data_quality_blockers",
+    "determine_counterfactual_public_status",
+    "determine_fit_public_status",
+    "get_credibility_evidence_entry",
+    "classified_legacy_paths",
+    "get_prior_lineage_entry",
+    "get_prior_traceability_entry",
+    "legacy_residual_entry",
+    "load_credibility_evidence_index",
+    "load_credibility_evidence_index_json",
+    "load_frozen_population_lineage",
+    "load_frozen_population_lineage_json",
+    "load_frozen_population_provenance",
+    "load_frozen_population_provenance_json",
+    "load_frozen_runtime_terms_lineage",
+    "load_frozen_runtime_terms_lineage_json",
+    "load_context_of_use_registry",
+    "load_legacy_residual_status",
+    "load_multimodal_translator_gate_status",
+    "load_multimodal_translator_gate_status_json",
+    "load_p1_claim_crosswalk",
+    "load_p1_claim_crosswalk_json",
+    "load_release_gate_registry",
+    "load_release_posture_status",
+    "mandatory_provenance_fields",
+    "multimodal_raw_translator_authorized",
+    "multimodal_raw_translator_status",
+    "multimodal_translator_type_allowed",
+    "optional_research_layers_unblocked",
+    "p1_claim_entries_by_category",
+    "PASS_EXIT_CODE",
+    "BLOCKED_EXIT_CODE",
+    "ERROR_EXIT_CODE",
+    "run_local_release_gate_check",
+    "render_release_gate_human_summary",
+    "exit_code_for_release_gate_status",
+    "paper2_release_requirements",
+    "remaining_p0_count",
+    "regime_supports_individual_ranking",
+    "get_p1_claim_crosswalk_entry",
+    "required_p1_claim_crosswalk_fields",
+    "required_prior_traceability_fields",
+    "required_prior_lineage_fields",
+    "required_credibility_evidence_fields",
+    "resolve_prior_provenance_path",
+]
+
+
+_RELEASE_RUNNER_EXPORTS = {
+    "BLOCKED_EXIT_CODE",
+    "ERROR_EXIT_CODE",
+    "PASS_EXIT_CODE",
+    "exit_code_for_release_gate_status",
+    "render_release_gate_human_summary",
+    "run_local_release_gate_check",
+}
+
+
+def __getattr__(name: str):
+    if name in _RELEASE_RUNNER_EXPORTS:
+        from myopia_twin.governance.release_runner import (
+            BLOCKED_EXIT_CODE,
+            ERROR_EXIT_CODE,
+            PASS_EXIT_CODE,
+            exit_code_for_release_gate_status,
+            render_release_gate_human_summary,
+            run_local_release_gate_check,
+        )
+
+        exports = {
+            "BLOCKED_EXIT_CODE": BLOCKED_EXIT_CODE,
+            "ERROR_EXIT_CODE": ERROR_EXIT_CODE,
+            "PASS_EXIT_CODE": PASS_EXIT_CODE,
+            "exit_code_for_release_gate_status": exit_code_for_release_gate_status,
+            "render_release_gate_human_summary": render_release_gate_human_summary,
+            "run_local_release_gate_check": run_local_release_gate_check,
+        }
+        return exports[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

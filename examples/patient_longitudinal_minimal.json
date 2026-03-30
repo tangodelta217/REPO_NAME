@@ -1,0 +1,326 @@
+{
+  "patient_id": "demo-clinical-001",
+  "date_of_birth": "2015-01-15",
+  "sex": "female",
+  "parental_myopia_count": 1,
+  "visits": [
+    {
+      "visit_date": "2024-01-15",
+      "environment_context": {
+        "outdoor_time_band": "2-3",
+        "near_work_band": "1-2",
+        "light_exposure_context": "mixed_school_day",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "treatment": {
+        "class": "observation"
+      },
+      "refraction_context": {
+        "refraction_class": "canonical",
+        "cycloplegia_status": "complete",
+        "canonical_deviation_reason": null
+      },
+      "device_session_context": {
+        "mixed_device_with_previous_visits": false,
+        "software_changed_since_previous_visit": false
+      },
+      "device_metadata": [
+        {
+          "device_role": "axial_length",
+          "manufacturer": "DemoCorp",
+          "model": "AXL-1000",
+          "software_version": "3.2.1",
+          "site_device_id": "AXL-MAD-01",
+          "operator_code": "OP-17",
+          "measurement_order": 1,
+          "time_of_day_local": "09:10",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "refraction",
+          "manufacturer": "DemoCorp",
+          "model": "REF-200",
+          "software_version": "5.0.0",
+          "site_device_id": "REF-MAD-03",
+          "operator_code": "OP-17",
+          "measurement_order": 2,
+          "time_of_day_local": "09:25",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "keratometry",
+          "manufacturer": "DemoCorp",
+          "model": "KER-300",
+          "software_version": "2.4.0",
+          "site_device_id": "KER-MAD-02",
+          "operator_code": "OP-17",
+          "measurement_order": 3,
+          "time_of_day_local": "09:30",
+          "harmonization_status": "canonical_same_stack"
+        }
+      ],
+      "ortho_k_status": {
+        "current_or_recent_use": false,
+        "washout_status": "not_applicable",
+        "washout_hours": null,
+        "optical_contamination_status": "none"
+      },
+      "eyes": [
+        {
+          "eye": "OD",
+          "axial_length_mm": 23.2,
+          "spherical_equivalent_cycloplegic_D": -0.7,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.0
+        },
+        {
+          "eye": "OS",
+          "axial_length_mm": 23.3,
+          "spherical_equivalent_cycloplegic_D": -0.825,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.2
+        }
+      ]
+    },
+    {
+      "visit_date": "2024-07-15",
+      "environment_context": {
+        "outdoor_time_band": "1-2",
+        "near_work_band": "2-4",
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "treatment": {
+        "class": "observation"
+      },
+      "refraction_context": {
+        "refraction_class": "canonical",
+        "cycloplegia_status": "complete",
+        "canonical_deviation_reason": null
+      },
+      "device_session_context": {
+        "mixed_device_with_previous_visits": false,
+        "software_changed_since_previous_visit": false
+      },
+      "device_metadata": [
+        {
+          "device_role": "axial_length",
+          "manufacturer": "DemoCorp",
+          "model": "AXL-1000",
+          "software_version": "3.2.1",
+          "site_device_id": "AXL-MAD-01",
+          "operator_code": "OP-17",
+          "measurement_order": 1,
+          "time_of_day_local": "09:05",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "refraction",
+          "manufacturer": "DemoCorp",
+          "model": "REF-200",
+          "software_version": "5.0.0",
+          "site_device_id": "REF-MAD-03",
+          "operator_code": "OP-17",
+          "measurement_order": 2,
+          "time_of_day_local": "09:20",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "keratometry",
+          "manufacturer": "DemoCorp",
+          "model": "KER-300",
+          "software_version": "2.4.0",
+          "site_device_id": "KER-MAD-02",
+          "operator_code": "OP-17",
+          "measurement_order": 3,
+          "time_of_day_local": "09:30",
+          "harmonization_status": "canonical_same_stack"
+        }
+      ],
+      "ortho_k_status": {
+        "current_or_recent_use": false,
+        "washout_status": "not_applicable",
+        "washout_hours": null,
+        "optical_contamination_status": "none"
+      },
+      "eyes": [
+        {
+          "eye": "OD",
+          "axial_length_mm": 23.320041,
+          "spherical_equivalent_cycloplegic_D": -0.850051,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.0
+        },
+        {
+          "eye": "OS",
+          "axial_length_mm": 23.407414,
+          "spherical_equivalent_cycloplegic_D": -0.959267,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.2
+        }
+      ]
+    },
+    {
+      "visit_date": "2025-01-15",
+      "environment_context": {
+        "outdoor_time_band": "1-2",
+        "near_work_band": "2-4",
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "treatment": {
+        "class": "atropine",
+        "start_date": "2024-08-01",
+        "atropine_concentration_percent": 0.01,
+        "adherence_band": "high"
+      },
+      "refraction_context": {
+        "refraction_class": "canonical",
+        "cycloplegia_status": "complete",
+        "canonical_deviation_reason": null
+      },
+      "device_session_context": {
+        "mixed_device_with_previous_visits": false,
+        "software_changed_since_previous_visit": false
+      },
+      "device_metadata": [
+        {
+          "device_role": "axial_length",
+          "manufacturer": "DemoCorp",
+          "model": "AXL-1000",
+          "software_version": "3.2.1",
+          "site_device_id": "AXL-MAD-01",
+          "operator_code": "OP-17",
+          "measurement_order": 1,
+          "time_of_day_local": "08:55",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "refraction",
+          "manufacturer": "DemoCorp",
+          "model": "REF-200",
+          "software_version": "5.0.0",
+          "site_device_id": "REF-MAD-03",
+          "operator_code": "OP-17",
+          "measurement_order": 2,
+          "time_of_day_local": "09:10",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "keratometry",
+          "manufacturer": "DemoCorp",
+          "model": "KER-300",
+          "software_version": "2.4.0",
+          "site_device_id": "KER-MAD-02",
+          "operator_code": "OP-17",
+          "measurement_order": 3,
+          "time_of_day_local": "09:20",
+          "harmonization_status": "canonical_same_stack"
+        }
+      ],
+      "ortho_k_status": {
+        "current_or_recent_use": false,
+        "washout_status": "not_applicable",
+        "washout_hours": null,
+        "optical_contamination_status": "none"
+      },
+      "eyes": [
+        {
+          "eye": "OD",
+          "axial_length_mm": 23.424758,
+          "spherical_equivalent_cycloplegic_D": -1.062291,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.0
+        },
+        {
+          "eye": "OS",
+          "axial_length_mm": 23.516691,
+          "spherical_equivalent_cycloplegic_D": -1.177646,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.2
+        }
+      ]
+    },
+    {
+      "visit_date": "2025-07-15",
+      "environment_context": {
+        "outdoor_time_band": "1-2",
+        "near_work_band": ">4",
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "school_intensity_proxy": "exam_period_high_load"
+      },
+      "treatment": {
+        "class": "atropine",
+        "start_date": "2024-08-01",
+        "atropine_concentration_percent": 0.01,
+        "adherence_band": "high"
+      },
+      "refraction_context": {
+        "refraction_class": "canonical",
+        "cycloplegia_status": "complete",
+        "canonical_deviation_reason": null
+      },
+      "device_session_context": {
+        "mixed_device_with_previous_visits": false,
+        "software_changed_since_previous_visit": false
+      },
+      "device_metadata": [
+        {
+          "device_role": "axial_length",
+          "manufacturer": "DemoCorp",
+          "model": "AXL-1000",
+          "software_version": "3.2.1",
+          "site_device_id": "AXL-MAD-01",
+          "operator_code": "OP-17",
+          "measurement_order": 1,
+          "time_of_day_local": "09:00",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "refraction",
+          "manufacturer": "DemoCorp",
+          "model": "REF-200",
+          "software_version": "5.0.0",
+          "site_device_id": "REF-MAD-03",
+          "operator_code": "OP-17",
+          "measurement_order": 2,
+          "time_of_day_local": "09:15",
+          "harmonization_status": "canonical_same_stack"
+        },
+        {
+          "device_role": "keratometry",
+          "manufacturer": "DemoCorp",
+          "model": "KER-300",
+          "software_version": "2.4.0",
+          "site_device_id": "KER-MAD-02",
+          "operator_code": "OP-17",
+          "measurement_order": 3,
+          "time_of_day_local": "09:25",
+          "harmonization_status": "canonical_same_stack"
+        }
+      ],
+      "ortho_k_status": {
+        "current_or_recent_use": false,
+        "washout_status": "not_applicable",
+        "washout_hours": null,
+        "optical_contamination_status": "none"
+      },
+      "eyes": [
+        {
+          "eye": "OD",
+          "axial_length_mm": 23.513562,
+          "spherical_equivalent_cycloplegic_D": -1.173777,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.0
+        },
+        {
+          "eye": "OS",
+          "axial_length_mm": 23.606581,
+          "spherical_equivalent_cycloplegic_D": -1.290726,
+          "cycloplegia_flag": true,
+          "keratometry_D": 43.2
+        }
+      ]
+    }
+  ]
+}

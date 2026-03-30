@@ -1,0 +1,73 @@
+\section{Proof Notes and Derivation Status}
+\label{app:proofs}
+
+This appendix integrates the short manuscript-facing proof surface for \texttt{P1_v2}. It is subordinate to the canonical repo surfaces and should be read together with \texttt{spec/MATH_MODEL_v2.md}, \texttt{spec/INFERENCE_SPEC_v2.md}, \texttt{spec/POPULATION_LAYER_v1.md}, and the governed claim crosswalk. The extended editorial source remains \texttt{docs/research/P1_PROOF_APPENDIX_v1.md}, and the proof snippet previously frozen in \texttt{papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex} remains the longer-form source of truth for this appendix integration.
+
+\subsection*{Status summary}
+
+\begin{itemize}
+\item Proposition 1: \texttt{proved}
+\item Proposition 2: \texttt{proved}
+\item Proposition 3: \texttt{proof sketch}
+\item Proposition 4: \texttt{proved}
+\item Proposition 5: \texttt{proof sketch}
+\item Proposition 6: \texttt{operational conjecture}
+\end{itemize}
+
+This appendix does not change the equations, add latent states, or promote Proposition~6 into a theorem.
+
+\subsection*{Short proof and derivation notes}
+
+\paragraph*{Proposition 1 (\texttt{proved}). Structural monotonicity.}
+Assume
+\[
+g_{em}(a_t)+\mu_t-C_t \ge 0
+\quad \text{for all } t=0,\dots,T-1.
+\]
+From the canonical recurrence,
+\[
+L_{t+1}-L_t = \Delta\big(g_{em}(a_t)+\mu_t-C_t\big),
+\qquad \Delta = 1 \text{ month}.
+\]
+Because $\Delta > 0$, the guard implies $L_{t+1} \ge L_t$. Hence a positive $L_0$ stays positive and the latent axial trajectory is nondecreasing on the rollout horizon.
+
+\paragraph*{Proposition 2 (\texttt{proved}). Finite-horizon affine envelopes of $C_t$ and $N_t$.}
+Unrolling the affine recurrences yields explicit finite-horizon envelopes bounded by the frozen operating-point terms, admissible control box, and the geometric coefficients $\rho_C$ and $\rho_N$. In particular, the derivation preserves the envelope terms $\rho_C^t |C_0|$, $\mathcal{O}(q_{eff}\bar\delta_L(T)+\xi\|\beta_C\|_1)$, and $\frac{1-\rho_N^t}{1-\rho_N}\kappa_N\|\beta_N\|_1$ without introducing a free process-noise residual.
+
+\paragraph*{Proposition 3 (\texttt{proof sketch}). Regime-dependent observability ceiling.}
+The regime ceiling remains a proof sketch rather than a global theorem because the repo does not freeze one universal observation schedule or one universal operator family. The manuscript reading is the same as in the main text: \texttt{A} lacks direct axial observation, \texttt{B} improves refractive interpretation without restoring \texttt{AL}-equivalent structural observability, \texttt{C} can materially contract structural state under canonical \texttt{AL} plus refractive support, and \texttt{D} only makes $\xi$ estimable when exposure variation and adherence closure are genuinely informative.
+
+\paragraph*{Proposition 4 (\texttt{proved}). Non-uniqueness implies set-valued inference.}
+Let
+\[
+\mathcal{F}(Y_{0:T})
+=
+\Big\{(x_0,\theta_{child}) :
+\text{the deterministic rollout satisfies the active observation operator, admissibility constraints, and residual tolerance}\Big\}.
+\]
+If there exist two distinct admissible pairs in $\mathcal{F}(Y_{0:T})$, then the observations license at least two different admissible explanations. Under the repo contract, the correct inferential object is therefore the feasible set and its envelopes rather than a forced unique point estimate.
+
+\paragraph*{Proposition 5 (\texttt{proof sketch}). Refractive-only ortho-k cannot identify structural slowing.}
+In the ideal refractive channel,
+\[
+SER_t = -\gamma_L L_t + N_t.
+\]
+Under orthokeratology, $\beta_N^{OK} \neq 0$, so the non-axial path contains a direct optical/corneal contribution. The equivalence-class construction
+\[
+L_t' = L_t + \delta_t,
+\qquad
+N_t' = N_t + \gamma_L \delta_t
+\]
+preserves the refractive observation and shows why refractive-only data do not uniquely identify structural slowing.
+
+\paragraph*{Proposition 6 (\texttt{operational conjecture}). Multimodal restriction without dynamic change.}
+What the repo supports is narrower than a theorem: multimodal sidecars can contract feasible boxes through explicit restriction hints, can restrict canonicality without changing the feasible set, and can conflict with the admissible surface strongly enough to block it. What the repo does not support is a theorem of universal multimodal contraction, universal transportability, or any change to the three-state transition law. Proposition~6 therefore remains an \texttt{operational conjecture}.
+
+\subsection*{Extended version}
+
+This appendix is the short manuscript version. The extended derivation surface remains the governed pair:
+\begin{itemize}
+\item \texttt{docs/research/P1_PROOF_APPENDIX_v1.md}
+\item \texttt{papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex}
+\end{itemize}
+Those sources can be shipped in the ancillary pack or journal supplement without expanding the main text.

@@ -1,0 +1,392 @@
+{
+  "registry_version": "real-data-registry-v1",
+  "curated_on": "2026-03-29",
+  "notes": [
+    "Registry documenta targets de datos reales y derivados sin descargar datos protegidos.",
+    "Los campos de utilidad son decisiones de diseño del repo, no evidencia clínica.",
+    "El archivo usa sintaxis JSON-compatible dentro de .yaml para evitar dependencias extra de parseo."
+  ],
+  "entries": [
+    {
+      "dataset_id": "aces_anyang_childhood_eye_study",
+      "display_name": "ACES / Anyang Childhood Eye Study",
+      "aliases": [
+        "ACES",
+        "Anyang Childhood Eye Study"
+      ],
+      "access_type": "on_request",
+      "population": "School-based urban Chinese children from Anyang, Henan; grade 1 and grade 7 cohorts with baseline around 7 and 12 years.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "yes",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "yes",
+      "country_or_site": "China / Anyang, Henan",
+      "utility": {
+        "priors": "high",
+        "treatment_benchmarking": "low",
+        "onset_premyopia": "high",
+        "multimodal_restriction": "high",
+        "external_validation": "high"
+      },
+      "curation_notes": "Natural-history longitudinal cohort with ocular biometry, cycloplegic refraction and reported retinal/OCT substudies. Current curation found data-availability language consistent with on-request rather than open download.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8927561/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4916489/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5061357/",
+        "https://chinacohort.bjmu.edu.cn/project/27/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": "myopia_twin.external.aces_adapter",
+        "schema_placeholder_path": "data/external/schemas/aces_longitudinal.schema.json",
+        "ingestion_doc_path": "docs/data/ACES_INGESTION_PLAN.md",
+        "adapter_status": "placeholder_ready",
+        "schema_status": "placeholder_ready"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "not_applicable",
+        "schema_status": "not_applicable"
+      }
+    },
+    {
+      "dataset_id": "generation_r_rotterdam_cohort",
+      "display_name": "Generation R",
+      "aliases": [
+        "Generation R Study",
+        "Generation R ophthalmic cohort"
+      ],
+      "access_type": "collaboration",
+      "population": "Population-based Rotterdam birth cohort with repeated paediatric ophthalmic assessments and ocular imaging subprograms.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "yes",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "yes",
+      "country_or_site": "Netherlands / Rotterdam",
+      "utility": {
+        "priors": "high",
+        "treatment_benchmarking": "no",
+        "onset_premyopia": "high",
+        "multimodal_restriction": "high",
+        "external_validation": "high"
+      },
+      "curation_notes": "Strong European natural-history target with a published collaboration route. This repo now freezes a validation-only collaboration-extract placeholder; treatment provenance remains weak and no canonical patient_longitudinal mapping is claimed yet.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11137448/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6002955/",
+        "https://generationr.nl/researchers/collaboration/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": "myopia_twin.external.generation_r_adapter",
+        "schema_placeholder_path": "data/external/schemas/generation_r_extract.schema.json",
+        "ingestion_doc_path": "docs/data/GENERATION_R_INGESTION_PLAN.md",
+        "adapter_status": "placeholder_ready",
+        "schema_status": "placeholder_ready"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "not_applicable",
+        "schema_status": "not_applicable"
+      }
+    },
+    {
+      "dataset_id": "dims_36m_open_raw_target",
+      "display_name": "DIMS 36-month follow-up cohort",
+      "aliases": [
+        "DIMS 36m",
+        "Defocus Incorporated Multiple Segments 36-month"
+      ],
+      "access_type": "on_request",
+      "population": "Chinese myopic children in the Hong Kong DIMS programme with 36-month follow-up including original DIMS wearers and control-to-DIMS switchers.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "unknown",
+      "treatment_provenance": "yes",
+      "multimodal_imaging": "no",
+      "country_or_site": "Hong Kong / Hong Kong Polytechnic University and CEVR-linked sites",
+      "utility": {
+        "priors": "low",
+        "treatment_benchmarking": "high",
+        "onset_premyopia": "no",
+        "multimodal_restriction": "low",
+        "external_validation": "high"
+      },
+      "curation_notes": "Project shorthand retained for priority tracking, but current curation only verified a 36-month DIMS cohort with on-request style access. A truly public raw 36-month dump was not verified from primary sources during this pass.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9340033/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5492901/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "mass_spain_collaboration_target",
+      "display_name": "MASS Spain / MiSight Assessment Study Spain",
+      "aliases": [
+        "MASS Spain",
+        "MiSight Assessment Study Spain"
+      ],
+      "access_type": "collaboration",
+      "population": "Spanish children in the MiSight Assessment Study Spain treatment programme with repeated refraction and biometry.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "yes",
+      "treatment_provenance": "yes",
+      "multimodal_imaging": "partial",
+      "country_or_site": "Spain / MASS network sites",
+      "utility": {
+        "priors": "low",
+        "treatment_benchmarking": "high",
+        "onset_premyopia": "no",
+        "multimodal_restriction": "medium",
+        "external_validation": "high"
+      },
+      "curation_notes": "Best currently visible Spanish collaboration target for treatment benchmarking and rebound-related stress tests. Public sources support rich treatment provenance, but not a public raw release.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9267297/",
+        "https://pubmed.ncbi.nlm.nih.gov/33460537/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "scorm_singapore_myopia_cohort",
+      "display_name": "SCORM / Singapore Cohort Study of the Risk Factors for Myopia",
+      "aliases": [
+        "SCORM",
+        "Singapore Cohort Study of the Risk Factors for Myopia"
+      ],
+      "access_type": "unknown",
+      "population": "Singaporean paediatric natural-history cohort with repeated cycloplegic refraction, ocular biometry and reported corneal curvature analyses.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "yes",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "no",
+      "country_or_site": "Singapore / SCORM and SERI-linked sites",
+      "utility": {
+        "priors": "high",
+        "treatment_benchmarking": "no",
+        "onset_premyopia": "high",
+        "multimodal_restriction": "medium",
+        "external_validation": "medium"
+      },
+      "curation_notes": "Scientifically rich natural-history cohort with strong ocular phenotype coverage, but this pass did not verify a formal public request route. Keep as target_only until access governance is explicit.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7012865/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
+        "https://www.snec.com.sg/research-innovation/Documents/SERI%20Research%20A5%20Brochure_online%20FA%20highresFINAL.pdf"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "blink_bifocal_lenses_in_nearsighted_kids",
+      "display_name": "BLINK / Bifocal Lenses In Nearsighted Kids",
+      "aliases": [
+        "BLINK",
+        "Bifocal Lenses In Nearsighted Kids"
+      ],
+      "access_type": "unknown",
+      "population": "United States multicenter paediatric randomized treatment cohort with repeated cycloplegic refraction and axial length.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "unknown",
+      "treatment_provenance": "yes",
+      "multimodal_imaging": "yes",
+      "country_or_site": "USA / multicenter BLINK sites",
+      "utility": {
+        "priors": "low",
+        "treatment_benchmarking": "high",
+        "onset_premyopia": "no",
+        "multimodal_restriction": "high",
+        "external_validation": "high"
+      },
+      "curation_notes": "High-value treatment falsification target with strong randomized provenance. Access route and reusable corneal-field availability were not verified from primary sources in this pass.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8213493/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8894066/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "roam_oct_longitudinal",
+      "display_name": "ROAM / OCT-related longitudinal cohort",
+      "aliases": [
+        "ROAM",
+        "Role of Outdoor Activity in Myopia study"
+      ],
+      "access_type": "unknown",
+      "population": "Australian schoolchildren in the Role of Outdoor Activity in Myopia study with repeated light-exposure and retinal imaging measurements.",
+      "longitudinality": "longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "no",
+      "keratometry_or_corneal_data": "unknown",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "yes",
+      "country_or_site": "Australia / Brisbane, Queensland",
+      "utility": {
+        "priors": "low",
+        "treatment_benchmarking": "no",
+        "onset_premyopia": "low",
+        "multimodal_restriction": "high",
+        "external_validation": "low"
+      },
+      "curation_notes": "Useful mainly for OCT-linked restriction work and ocular-environment coupling. Current curation did not verify cycloplegic SER or a public access route.",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39177994/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7442863/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "real_study",
+      "display_name": "REAL Study",
+      "aliases": [
+        "REAL",
+        "Refractive Error and Axial Length Study"
+      ],
+      "access_type": "unknown",
+      "population": "Pilot United States paediatric sample across multiple sites, designed to prepare a larger longitudinal observational study.",
+      "longitudinality": "planned_longitudinal",
+      "axial_length": "yes",
+      "cycloplegic_ser": "yes",
+      "keratometry_or_corneal_data": "yes",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "no",
+      "country_or_site": "USA / Oakland, Boston and Houston pilot sites",
+      "utility": {
+        "priors": "medium",
+        "treatment_benchmarking": "no",
+        "onset_premyopia": "high",
+        "multimodal_restriction": "low",
+        "external_validation": "medium"
+      },
+      "curation_notes": "Current publication is a feasibility / cross-sectional pilot rather than a mature released longitudinal cohort. It is still strategically important for future U.S. external validation and onset work.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12101886/"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": null,
+        "schema_placeholder_path": null,
+        "adapter_status": "target_only",
+        "schema_status": "target_only"
+      }
+    },
+    {
+      "dataset_id": "gtes_derived_open_physiological_growth",
+      "display_name": "GTES-derived open physiological growth dataset",
+      "aliases": [
+        "GTES-derived physiology",
+        "Open emmetropic axial growth reference"
+      ],
+      "access_type": "open",
+      "population": "Derived East-Asian physiological growth reference linked to GTES-era source data; treated by this repo as an open summary target rather than participant-level GTES records.",
+      "longitudinality": "derived_summary",
+      "axial_length": "yes",
+      "cycloplegic_ser": "partial",
+      "keratometry_or_corneal_data": "partial",
+      "treatment_provenance": "no",
+      "multimodal_imaging": "no",
+      "country_or_site": "China-derived East-Asian summary / GTES-linked source cohort",
+      "utility": {
+        "priors": "high",
+        "treatment_benchmarking": "no",
+        "onset_premyopia": "low",
+        "multimodal_restriction": "low",
+        "external_validation": "low"
+      },
+      "curation_notes": "Open target is a derived physiology summary useful for priors. It is not a protected child-level GTES ingest path, and it should not be treated as treatment or outcome validation data.",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357225/",
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8E2F1C6D46EEA72482FB0698A54CF67F/S183242741200120Xa.pdf/guangzhou_twin_project_an_update.pdf"
+      ],
+      "adapter_contract": {
+        "adapter_placeholder_module": "myopia_twin.data_registry.placeholders:OPEN_DATASET_ADAPTERS[gtes_derived_open_physiological_growth]",
+        "schema_placeholder_path": "data/external/schemas/gtes_derived_open_physiological_growth.schema.json",
+        "ingestion_doc_path": "docs/data/REAL_DATA_REGISTRY.md",
+        "adapter_status": "placeholder_ready",
+        "schema_status": "placeholder_ready"
+      },
+      "open_dataset_contract": {
+        "adapter_placeholder_module": "myopia_twin.data_registry.placeholders:OPEN_DATASET_ADAPTERS[gtes_derived_open_physiological_growth]",
+        "schema_placeholder_path": "data/external/schemas/gtes_derived_open_physiological_growth.schema.json",
+        "adapter_status": "placeholder_ready",
+        "schema_status": "placeholder_ready"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.manifests.replay_design_manifest.v1",
+  "schema_id": "paper2.replay_design_manifest.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "replay_design_manifest",
+  "contract_id": "paper2.replay_design_manifest.v1",
+  "expected_contract_version": "paper2-replay-design-v1",
+  "type": "object",
+  "required": ["contract_version", "cohort_freeze_identifier", "design_identifier"],
+  "properties": {
+    "contract_version": {
+      "type": "string"
+    },
+    "cohort_freeze_identifier": {
+      "type": "string"
+    },
+    "design_identifier": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.provenance.paper2_artifact_bundle_provenance.v1",
+  "schema_id": "paper2.artifact_bundle_provenance.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "paper2_artifact_bundle_provenance",
+  "contract_id": "paper2.artifact_bundle_provenance.v1",
+  "expected_provenance_contract_version": "paper2-artifact-bundle-provenance-v1",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "provenance_contract_version",
+    "bundle_kind",
+    "bundle_contract_id",
+    "bundle_contract_version",
+    "producer_id",
+    "producer_version",
+    "run_id",
+    "generated_at_utc",
+    "completed_at_utc",
+    "entrypoint",
+    "argv",
+    "output_root_relative",
+    "source_context",
+    "parameter_fingerprint_sha256",
+    "input_artifacts",
+    "output_artifacts",
+    "upstream_manifests"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "paper2.artifact_bundle_provenance.schema"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "provenance_contract_version": {
+      "const": "paper2-artifact-bundle-provenance-v1"
+    },
+    "bundle_kind": {
+      "type": "string"
+    },
+    "bundle_contract_id": {
+      "type": "string"
+    },
+    "bundle_contract_version": {
+      "type": "string"
+    },
+    "producer_id": {
+      "type": "string"
+    },
+    "producer_version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "completed_at_utc": {
+      "type": "string"
+    },
+    "entrypoint": {
+      "type": "string"
+    },
+    "argv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_root_relative": {
+      "type": "string"
+    },
+    "source_context": {
+      "type": "object",
+      "required": ["vcs_type", "source_revision_state", "source_revision"],
+      "properties": {
+        "vcs_type": {
+          "type": "string"
+        },
+        "source_revision": {
+          "type": ["string", "null"]
+        },
+        "source_revision_state": {
+          "enum": ["available", "unavailable", "not_applicable"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameter_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_kind", "role", "required", "logical_id"],
+        "properties": {
+          "artifact_kind": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "logical_id": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_kind", "relative_path", "sha256", "schema_id", "schema_version"],
+        "properties": {
+          "artifact_kind": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "schema_id": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "upstream_manifests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_kind", "logical_id"],
+        "properties": {
+          "artifact_kind": {
+            "type": "string"
+          },
+          "logical_id": {
+            "type": "string"
+          },
+          "contract_version": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

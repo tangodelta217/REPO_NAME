@@ -1,0 +1,180 @@
+{
+  "contract_version": "device-harmonization-policy-v1",
+  "evaluated_on": "2026-03-29",
+  "last_verified_by_prompt": "P016_SITE_DEVICE_QUALIFICATION_AND_HARMONIZATION",
+  "scope": "pilot_observational_site_device_qualification_and_harmonization",
+  "source_documents": [
+    "docs/clinical/PILOT_MEASUREMENT_PROTOCOL_v1.md",
+    "docs/clinical/DEVICE_HARMONIZATION_SOP_v1.md",
+    "docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md",
+    "docs/implementation/OBSERVATION_OPERATOR_SPEC.md",
+    "docs/implementation/PILOT_DATA_CLOSURE_v1.md"
+  ],
+  "required_device_metadata_fields": [
+    "device_role",
+    "manufacturer",
+    "model",
+    "software_version",
+    "site_device_id",
+    "operator_code",
+    "measurement_order",
+    "time_of_day_local",
+    "harmonization_status"
+  ],
+  "canonical_measurement_sequence": [
+    {
+      "device_role": "axial_length",
+      "expected_order": 1
+    },
+    {
+      "device_role": "refraction",
+      "expected_order": 2
+    },
+    {
+      "device_role": "keratometry",
+      "expected_order": 3
+    }
+  ],
+  "numeric_correction_policy": {
+    "numeric_correction_allowed": false,
+    "statement": "No runtime path may invent device offsets or harmonization corrections without explicit local calibration evidence and a separately governed contract."
+  },
+  "status_precedence": [
+    "site_protocol_incomplete",
+    "mixed_device_unharmonized",
+    "mixed_device_harmonized",
+    "same_device_software_changed",
+    "measurement_order_shift",
+    "same_device_same_software"
+  ],
+  "statuses": {
+    "same_device_same_software": {
+      "description": "All measured modalities stay on the same qualified device stack with the same operational software lineage and canonical measurement ordering.",
+      "overall_support_status": "supported",
+      "modality_support": {
+        "axial_length": "supported",
+        "spherical_equivalent": "supported",
+        "keratometry": "supported"
+      },
+      "blocked_claims": [],
+      "requires_harmonization_review": false,
+      "requires_site_protocol_follow_up": false,
+      "canonical_for_fit_modalities": [
+        "axial_length",
+        "spherical_equivalent",
+        "keratometry"
+      ],
+      "reason_codes": []
+    },
+    "same_device_software_changed": {
+      "description": "The site keeps the same hardware lineage but software changed since the previous visit; the repo degrades canonicality instead of correcting numerically.",
+      "overall_support_status": "low_confidence",
+      "modality_support": {
+        "axial_length": "low_confidence",
+        "spherical_equivalent": "low_confidence",
+        "keratometry": "low_confidence"
+      },
+      "blocked_claims": [
+        "same_stack_canonicality_claim",
+        "blind_longitudinal_pooling_without_review",
+        "software_change_numeric_offset_correction"
+      ],
+      "requires_harmonization_review": true,
+      "requires_site_protocol_follow_up": false,
+      "canonical_for_fit_modalities": [],
+      "reason_codes": [
+        "device_harmonization_status_same_device_software_changed",
+        "software_changed_since_previous_visit",
+        "no_numeric_device_correction_allowed"
+      ]
+    },
+    "mixed_device_harmonized": {
+      "description": "At least one measured modality changed device stack across visits, but the cross-stack transition is documented as harmonized without local numeric correction.",
+      "overall_support_status": "low_confidence",
+      "modality_support": {
+        "axial_length": "low_confidence",
+        "spherical_equivalent": "low_confidence",
+        "keratometry": "low_confidence"
+      },
+      "blocked_claims": [
+        "same_stack_canonicality_claim",
+        "blind_longitudinal_pooling_without_review",
+        "cross_device_numeric_offset_correction"
+      ],
+      "requires_harmonization_review": true,
+      "requires_site_protocol_follow_up": false,
+      "canonical_for_fit_modalities": [],
+      "reason_codes": [
+        "device_harmonization_status_mixed_device_harmonized",
+        "mixed_device_session",
+        "no_numeric_device_correction_allowed"
+      ]
+    },
+    "mixed_device_unharmonized": {
+      "description": "A cross-device transition is present without harmonization closure. The repo blocks axial-length canonical use and does not invent correction offsets.",
+      "overall_support_status": "blocked",
+      "modality_support": {
+        "axial_length": "blocked",
+        "spherical_equivalent": "low_confidence",
+        "keratometry": "low_confidence"
+      },
+      "blocked_claims": [
+        "canonical_axial_length_pooling",
+        "mixed_device_structural_claim_without_harmonization",
+        "cross_device_numeric_offset_correction"
+      ],
+      "requires_harmonization_review": true,
+      "requires_site_protocol_follow_up": true,
+      "canonical_for_fit_modalities": [],
+      "reason_codes": [
+        "device_harmonization_status_mixed_device_unharmonized",
+        "mixed_device_session",
+        "mixed_device_without_harmonization",
+        "no_numeric_device_correction_allowed"
+      ]
+    },
+    "measurement_order_shift": {
+      "description": "The same measured modalities are present, but the observed sequence deviates from the canonical AL->SER->K ordering. The repo degrades support instead of correcting.",
+      "overall_support_status": "low_confidence",
+      "modality_support": {
+        "axial_length": "low_confidence",
+        "spherical_equivalent": "low_confidence",
+        "keratometry": "low_confidence"
+      },
+      "blocked_claims": [
+        "canonical_measurement_sequence_claim",
+        "order_shift_numeric_offset_correction"
+      ],
+      "requires_harmonization_review": true,
+      "requires_site_protocol_follow_up": false,
+      "canonical_for_fit_modalities": [],
+      "reason_codes": [
+        "device_harmonization_status_measurement_order_shift",
+        "measurement_order_shift",
+        "no_numeric_device_correction_allowed"
+      ]
+    },
+    "site_protocol_incomplete": {
+      "description": "Required metadata, harmonization closure, or sequence capture is incomplete or internally inconsistent. The visit cannot support canonical model-conditioned interpretation.",
+      "overall_support_status": "blocked",
+      "modality_support": {
+        "axial_length": "blocked",
+        "spherical_equivalent": "blocked",
+        "keratometry": "blocked"
+      },
+      "blocked_claims": [
+        "canonical_model_conditioned_use",
+        "device_harmonization_closure_claim",
+        "numeric_device_correction_without_site_qualification"
+      ],
+      "requires_harmonization_review": true,
+      "requires_site_protocol_follow_up": true,
+      "canonical_for_fit_modalities": [],
+      "reason_codes": [
+        "device_harmonization_status_site_protocol_incomplete",
+        "site_protocol_incomplete",
+        "no_numeric_device_correction_allowed"
+      ]
+    }
+  }
+}

@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{needspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\begin{document}
+\begin{titlepage}
+\centering
+{\LARGE\bfseries A Deterministic State-Space Digital Twin for Pediatric Axial Myopia: Provenance-Aware Observation, Set-Valued Inference, and Falsifiable Scenario Analysis\par}
+\vspace{1.0cm}
+{\large Carolina Picotti\\Hospital Santa B\'arbara, Puertollano, Spain\par}
+\vspace{0.3cm}
+{\large Mariano Milla\~nanco\\Universidad de Sevilla, Seville, Spain\par}
+\vspace{0.7cm}
+{\normalsize Corresponding author: Mariano Milla\~nanco (\texttt{marmilfer@alum.us.es})\par}
+\vspace{0.9cm}
+{\normalsize This manuscript is a preprint and has not been peer reviewed.\par}
+{\normalsize arXiv primary category: \texttt{q-bio.QM}. Optional secondary category: \texttt{q-bio.TO}.\par}
+{\normalsize Version v1 is prepared for arXiv source submission with no ancillary files.\par}
+\vfill
+{\small This public preprint is prepared as a theoretical and quantitative-biology dissemination route for Paper 1. Preprint posting is commonly compatible with later journal submission, but final journal compatibility remains the submitter's responsibility at posting time.\par}
+\end{titlepage}
+\section*{Abstract}
+
+Pediatric myopia progression is a longitudinal structural problem in which axial growth, refractive readouts, treatment exposure, and measurement provenance are not interchangeable. We formulate pediatric axial myopia as a deterministic monthly state-space system with canonical eye-level state \texttt{x\_t = [L\_t, C\_t, N\_t]\textasciicircum{}T}, axial length \texttt{L\_t} in millimeters as the primary structural endpoint, spherical equivalent as a required secondary output, and orthokeratology represented with a direct optical/corneal channel separate from structural slowing. Effective controls \texttt{u\_t} encode adherence-weighted treatment and environmental exposure, while a provenance-aware observation layer keeps device context, cycloplegia, and post-orthokeratology refractive contamination explicit. Sparse and heterogeneous pediatric longitudinal series need not identify a unique child-level parameter tuple, so the correct inferential object is the feasible set of admissible trajectories and parameters rather than a forced point estimate. The framework therefore defines admissible states, invariants, regime-dependent observability and identifiability assumptions, and set-valued inference under non-uniqueness. Scenario analysis is model-conditioned rather than causal and may abstain when provenance, observability, or identifiability are insufficient. Multimodal inputs are restricted to initialization or observational restriction and do not replace the three-state dynamics. The contribution is a mathematically explicit and empirically challengeable formulation for longitudinal pediatric myopia analysis, rather than a validation report, a therapeutic ranking engine, or a clinically ready decision system.
+
+\section*{1. Introduction}
+
+Pediatric myopia is now common enough, early enough, and heterogeneous enough that a mathematically explicit treatment of progression is warranted. Global pediatric prevalence has risen substantially over recent decades, and earlier onset increases cumulative exposure to axial elongation and later entry into high-myopia risk states. That clinical burden is structural, not merely refractive. It also remains longitudinal: clinicians do not face a single measurement problem, but repeated decisions under changing treatment exposure, sparse visits, variable cycloplegia, device changes, and orthokeratology-specific optical contamination.
+
+These features make pediatric myopia a good candidate for mathematical modeling, but only under disciplined claims. The objective of the present paper is not to offer a clinical validation report, a causal model of treatment effect, or a therapeutic ranking. It is to state a falsifiable deterministic state-space theory for pediatric axial myopia progression in which the main quantities, units, admissible states, observational assumptions, identifiability ceilings, and non-claims are all explicit. A model can be scientifically useful before it is clinically validated if it exposes what must be true for its interpretations to hold and what future data would count against it.
+
+The central claim is that pediatric axial myopia can be represented as a low-dimensional deterministic dynamical system with provenance-aware observation, hybrid treatment memory, regime-dependent observability, set-valued inference under sparse data, and abstaining scenario analysis when support is inadequate. The result is intended for theoretical and computational vision science: a mathematically explicit object that can be analyzed, falsified, and later confronted with synthetic and pilot data.
+
+The chosen state partition is minimal rather than maximal. Three states are enough to keep axial structure (\texttt{L\_t}), fast structural control (\texttt{C\_t}), and non-axial refractive contribution (\texttt{N\_t}) separate without introducing extra latent coordinates. A two-state formulation would have to absorb either structural control or non-axial refractive behavior into another coordinate and would therefore blur the orthokeratology-specific distinction between structural slowing and direct optical/corneal change. A monthly grid matches the cadence at which pediatric follow-up, treatment switching, and provenance changes are typically curated, while continuous-time formulations are left secondary because the inferential object here is organized around sparse visit-scale updates rather than continuously observed trajectories.
+
+\texttt{Fig. 1} is intended to frame the clinical problem and scope in the main manuscript. \texttt{Table 3} and \texttt{Table 4} are intended to remain in the main manuscript so that the claims boundary and falsifier surface stay visible in the primary preprint rather than displaced into a future supplementary route.
+
+\section*{2. State-Space Formulation}
+
+The canonical eye-level state is
+
+\[
+x_t =
+\begin{bmatrix}
+L_t \\
+C_t \\
+N_t
+\end{bmatrix},
+\]
+
+where \texttt{L\_t} is axial length in millimeters, \texttt{C\_t} is an effective fast inhibitory signal acting on structural growth in millimeters per month, and \texttt{N\_t} is a non-axial refractive component in diopters. Time is discrete on a fixed monthly grid with step \texttt{\textbackslash{}Delta = 1} month.
+
+Effective controls are written
+
+\[
+u_t =
+\begin{bmatrix}
+u_t^{AT} \\
+u_t^{SP} \\
+u_t^{SCL} \\
+u_t^{OK} \\
+u_t^{ENV}
+\end{bmatrix}
+\in [0,1]^5,
+\]
+
+with entries for atropine, spectacle intervention, soft contact lens intervention, orthokeratology, and environmental exposure. Each control is interpreted as adherence-weighted effective exposure rather than as nominal prescription.
+
+The ideal clinical output is
+
+\[
+\tilde y_t =
+\begin{bmatrix}
+L_t \\
+-\gamma_L L_t + N_t
+\end{bmatrix},
+\]
+
+with axial length as the primary structural endpoint and spherical equivalent as the required secondary clinical output. \texttt{AL} and \texttt{SER} are clinically related but not structurally equivalent, and they are especially not interchangeable under orthokeratology.
+
+Parameters are partitioned as frozen population terms, child-level parameters \texttt{\{ \textbackslash{}mu\_0, q\_eff, \textbackslash{}xi \}}, and eye-level initial conditions \texttt{\{ L\_0, N\_0 \}}. Units remain fixed throughout the formulation: \texttt{L\_t} in \texttt{mm}, \texttt{C\_t} and \texttt{\textbackslash{}mu\_t} in \texttt{mm/month}, \texttt{N\_t} and \texttt{SER} in \texttt{D}, and \texttt{q\_eff} in \texttt{1/month}.
+
+The state transition is
+
+\[
+L_{t+1} = L_t + \Delta\big(g_{em}(a_t)+\mu_t-C_t\big),
+\]
+
+\[
+C_{t+1} = \rho_C C_t + (1-\rho_C)\Big(q_{\mathrm{eff}}(L_t-L_{em}(a_t)) + \xi\,\beta_C^\top u_t\Big),
+\]
+
+\[
+N_{t+1} = \rho_N N_t + (1-\rho_N)n_{ref}(a_t,K_t) + \kappa_N\,\beta_N^\top u_t.
+\]
+
+No new latent states are introduced. In particular, \texttt{\textbackslash{}mu\_t} remains a slow parametric drive rather than a fourth dynamic state.
+
+\texttt{Fig. 2}, \texttt{Table 1A}, and \texttt{Table 1B} are the intended main-text anchors for the canonical state-space backbone, outputs, controls, and parameter roles.
+
+\section*{3. Provenance-Aware Observation Operator}
+
+Clinical observation is not identified with the ideal output channel. Instead, the visit-level observation is written
+
+\[
+y_t = \mathcal{O}_{m_t}\big(\tilde y_t,w_t\big) + \varepsilon_t,
+\]
+
+where \texttt{m\_t} denotes provenance metadata and \texttt{\textbackslash{}varepsilon\_t} is visit-level residual error. In v1, provenance includes at least cycloplegia status, device family, software lineage, operator or session order when tracked, and orthokeratology washout or contamination context when relevant.
+
+This operator prevents observational shortcuts. A refractive reading with incomplete cycloplegia is not the same object as canonical cycloplegic \texttt{SER}. A biometry value obtained under a different device lineage is not silently identical to a same-device continuation. A post-orthokeratology refractive observation can carry direct optical history that is not reducible to structural change.
+
+The base dynamics carry no free process noise. Residual error enters only at the observation layer and may be heteroscedastic, protocol-sensitive, and non-Gaussian in practice. This is both a design decision and part of what makes the theory falsifiable.
+
+\texttt{Fig. 3}, \texttt{Table 1A}, and \texttt{Table 1B} are intended to remain in the main manuscript to keep the separation between latent state, clinical observation, and provenance-aware readout explicit.
+
+\section*{4. Hybrid Treatment-Memory Dynamics}
+
+The model carries treatment memory in a hybrid way. One component is endogenous and dynamical: \texttt{C\_t} persists through \texttt{\textbackslash{}rho\_C} and therefore retains a low-order memory of prior structural deviation and prior control input. The second component is exogenous and provenance-bearing: treatment history is encoded through the time path of \texttt{u\_t}, which may reflect initiation, continuation, switching, discontinuation, adherence change, or temporary interruption.
+
+To make that second component explicit without enlarging the canonical state, let \texttt{E\_t\textasciicircum{}(m)} denote an auxiliary exposure-memory summary for modality \texttt{m in \{AT,SP,SCL,OK,ENV\}} with update
+
+\[
+E_{t+1}^{(m)}=\eta_m E_t^{(m)} + u_t^{(m)},
+\qquad
+E_0^{(m)}=0,
+\qquad
+0 \le \eta_m < 1.
+\]
+
+\texttt{E\_t\textasciicircum{}(m)} is a deterministic exogenous summary of curated exposure history, not a new latent coordinate in \texttt{x\_t}. In minimal v1 form, it may be used to define the effective exposure sequence entering the forcing terms \texttt{\textbackslash{}beta\_C\textasciicircum{}T u\_t} and \texttt{\textbackslash{}beta\_N\textasciicircum{}T u\_t}, or to gate provenance-sensitive canonicality in the observation operator when washout or contamination remains unresolved.
+
+This hybrid treatment-memory interpretation is especially important for orthokeratology. Structural influence enters the \texttt{C\_t} channel through the relative signature \texttt{\textbackslash{}beta\_C}, scaled by the child-level structural magnitude \texttt{\textbackslash{}xi}. At the same time, direct optical or corneal influence enters the refractive channel through \texttt{\textbackslash{}beta\_N}, which in v1 is reserved for orthokeratology. Refractive improvement under orthokeratology therefore cannot be read as structural slowing by default.
+
+\section*{5. Admissible State Space and Invariants}
+
+The theory is defined on an admissible state-parameter set rather than on all of \texttt{\textbackslash{}mathbb\{R\}\textasciicircum{}3}. At minimum, the model requires
+
+\[
+L_t>0,\qquad q_{\mathrm{eff}}>0,\qquad \mu_0\ge 0,\qquad \xi\ge 0,\qquad 0<\rho_C,\rho_N<1.
+\]
+
+The principal rollout invariant is structural monotonicity:
+
+\[
+g_{em}(a_t)+\mu_t-C_t \ge 0.
+\]
+
+Under this condition, monthly axial change cannot become structurally negative. The model refuses to explain away noisy or provenance-degraded observations by imposing biologically implausible axial shortening on the latent state.
+
+The operating point defined by \texttt{L\_em(a)}, \texttt{g\_em(a)}, \texttt{SE\_em(a)}, and \texttt{n\_ref(a,K)} is an age-indexed reference manifold, not a universal normative standard. Likewise, \texttt{\textbackslash{}beta\_C} is a relative structural signature and \texttt{\textbackslash{}beta\_N} is a direct optical/corneal channel marker rather than an absolute therapeutic truth.
+
+\section*{6. Observability and Identifiability by Regimes A/B/C/D}
+
+The inferential ceiling of the model is regime-dependent.
+
+\begin{itemize}
+\item In regime \texttt{A}, only cycloplegic \texttt{SER} is available, so the structural state is only weakly constrained.
+\item In regime \texttt{B}, keratometry improves refractive interpretation but does not restore structural observability to the level of direct \texttt{AL}.
+\item In regime \texttt{C}, the pair \texttt{(AL,SER)} makes the state materially more observable and can constrain net structural drive.
+\item In regime \texttt{D}, informative treatment history can make \texttt{\textbackslash{}xi} estimable in principle, but only when adherence closure, provenance quality, and exposure variation are sufficiently informative.
+\end{itemize}
+
+Observability and identifiability are therefore regime-specific assumptions, not universal properties of the model.
+
+Figure 4 is the intended main-text boundary table for regimes \texttt{A-D}, while \texttt{Table 2} anchors the frozen operating-point reading rules without turning them into a clinical norm.
+
+\Needspace{10\baselineskip}
+\section*{7. Set-Valued Inference}
+
+Under sparse data, the correct inferential object is often a set rather than a point. Let \(Y_{0:T}\) denote the observed visit sequence together with provenance. The feasible set is
+
+\begin{equation}
+\begin{aligned}
+\mathcal{F}(Y_{0:T})
+&= \Bigl\{(x_0,\theta_{\mathrm{child}})\;:\;
+\text{the deterministic rollout satisfies} \\
+&\qquad \text{the observation operator, admissibility constraints,} \\
+&\qquad \text{and residual tolerance under the active regime}\Bigr\}.
+\end{aligned}
+\end{equation}
+
+Because no free process noise is introduced, uncertainty is represented by feasible envelopes, profile classes, and parameter boxes rather than by an unrestricted latent stochastic term. Point estimates remain useful when the feasible set contracts sufficiently. When it does not, the scientifically honest answer is set-valued.
+
+\section*{8. Robust Scenario Analysis with Abstention}
+
+Scenario analysis is defined by altering the future control path while holding the child-level parameterization fixed, unless a scenario explicitly changes adherence or another exogenous conditioning element. This is narrower than causal inference and must remain narrower. Scenario outputs are model-conditioned rollouts, not identified treatment effects.
+
+The same logic implies abstention. If provenance is unresolved, if the feasible set remains too wide, if a regime does not support a claimed parameter, or if orthokeratology-related optical contamination makes the observation operator scientifically noncanonical, then the correct output is not an overconfident trajectory but a refusal to make that claim.
+
+\section*{9. Multimodal Initialization, Not Multimodal Dynamics}
+
+The framework is compatible with multimodal information, but only in a restricted sense. Additional modalities may improve initialization, constrain the admissible observation map, or shrink feasible parameter sets. They may determine whether a visit is canonical enough to enter fit-dependent inference. What they do not do in v1 is redefine the dynamics.
+
+The dynamic core remains the three-state monthly system \texttt{x\_t = [L\_t, C\_t, N\_t]\textasciicircum{}T}. Multimodal data may inform \texttt{x\_0}, \texttt{w\_t}, \texttt{M\_t}, or admissible bounds on \texttt{\textbackslash{}theta\_\{child\}}, but they do not justify new latent coordinates, multimodal transition networks, or a replacement of the structural state by a sensor-rich latent manifold.
+
+\section*{10. Synthetic Falsification Program and Verifiable Predictions}
+
+Because this paper is theoretical and computational, falsifiability must be built into the manuscript as a program rather than as a results section. Relevant falsifiers include recurrent need for latent axial shortening, persistent inference of nonpositive \texttt{q\_eff} under otherwise canonical data, apparent structural treatment effects that can be reproduced entirely through the orthokeratology optical channel, and repeated failure of informative \texttt{AL} series with treatment variation to contract the feasible set for \texttt{\textbackslash{}xi}.
+
+The synthetic program is therefore not decorative. Synthetic recovery, visit-ablation tests, provenance degradation tests, and misspecified rebound or washout scenarios are legitimate ways to ask whether the theory makes sharp predictions and whether those predictions fail in diagnostic ways. The full synthetic stress-test battery belongs to the later empirical program (\texttt{P3/P4}), where those tests can be run as explicit studies; in \texttt{P1} they serve a falsifiability-and-design function rather than a claim of complete validation.
+
+\section*{11. Discussion}
+
+The central contribution of this paper is a mathematically explicit theory of pediatric axial myopia progression with explicit semantics for state, observation, control, admissibility, and abstention. This differs from risk calculators, empirical forecasting tools, or descriptive clinical models not by superiority, but by representational ambition: the formulation separates structural state from refractive readout, distinguishes treatment memory from optical channel effects, links inference to regime-dependent observability, and allows set-valued answers when data do not isolate a unique child-level state.
+
+The same caution applies to treatment interpretation. The control space is deliberately broad because multiple modalities have established pediatric evidence, but the model does not settle therapeutic hierarchy. \texttt{\textbackslash{}beta\_C} remains a relative structural signature, \texttt{\textbackslash{}xi} remains the child-level magnitude term, and \texttt{\textbackslash{}beta\_N} remains the direct optical/corneal channel required for orthokeratology.
+
+\texttt{Table 3} should remain in the main manuscript as the truth-hierarchy summary, and \texttt{Table 4} should remain in the main manuscript as the limitations-and-falsifiers summary.
+
+\section*{12. Limitations and Scope}
+
+This paper does not establish clinical validation, routine-care readiness, causal treatment effects, therapeutic superiority, or universal population transportability. It does not equate high myopia with pathologic myopia. It does not treat orthokeratology-induced refractive change as structural slowing by default. Under sparse or provenance-degraded data, abstention is part of the scientific correctness of the framework.
+
+\section*{Truth Status of the Main Claims}
+
+\subsection*{Established evidence}
+
+\begin{itemize}
+\item Axial length is the primary structural endpoint and spherical equivalent is a required secondary clinical output.
+\item Pediatric myopia is a longitudinal structural problem with heterogeneous burden and clinically important early-onset risk.
+\item Structural and refractive signals are not linearly interchangeable, especially under orthokeratology or degraded refractive provenance.
+\end{itemize}
+
+\subsection*{Working hypothesis}
+
+\begin{itemize}
+\item A three-state deterministic formulation can remain scientifically useful under sparse longitudinal pediatric follow-up.
+\item Set-valued inference and abstaining scenario analysis are more appropriate than forced point estimates when observability is weak.
+\item A child-level scalar structural-response magnitude \texttt{\textbackslash{}xi} can summarize a meaningful part of treatment heterogeneity in regime \texttt{D}.
+\end{itemize}
+
+\subsection*{Design decision}
+
+\begin{itemize}
+\item The canonical state is \texttt{x\_t = [L\_t, C\_t, N\_t]\textasciicircum{}T} on a monthly eye-level grid.
+\item The base dynamics carry no free process noise.
+\item \texttt{\textbackslash{}beta\_C} remains relative and adimensional, while \texttt{\textbackslash{}beta\_N} preserves the direct optical/corneal orthokeratology channel.
+\item Multimodal information may constrain initialization or observation, but not replace the three-state dynamics.
+\end{itemize}
+
+\subsection*{Speculation}
+
+\begin{itemize}
+\item Clinical validation, deployment readiness, causal treatment effects, and therapeutic superiority remain outside the support of the present paper.
+\item Universal operating-point transportability across sites, populations, or devices remains unresolved.
+\item Any future multimodal dynamic expansion remains outside the claim surface of v1.
+\end{itemize}
+
+\section*{Formal Propositions}
+
+\subsection*{Proposition 1 (\texttt{proved}). Structural monotonicity on the admissible set.}
+
+If \texttt{g\_em(a\_t)+\textbackslash{}mu\_t-C\_t >= 0} on the rollout horizon and \texttt{L\_0>0}, then the latent axial trajectory is nondecreasing and remains positive.\\
+\textbf{Proof idea.} This follows directly from the recurrence \texttt{L\_\{t+1\}-L\_t=\textbackslash{}Delta(g\_em(a\_t)+\textbackslash{}mu\_t-C\_t)} with \texttt{\textbackslash{}Delta=1}. The line-by-line proof is omitted in this deposit.
+
+\subsection*{Proposition 2 (\texttt{proved}). Finite-horizon boundedness of \texttt{C\_t} and \texttt{N\_t}.}
+
+On any finite horizon with bounded axial deviation from \texttt{L\_em(a\_t)}, bounded reference term \texttt{n\_ref(a\_t,K\_t)}, and \texttt{u\_t in [0,1]\textasciicircum{}5}, the trajectories \texttt{C\_t} and \texttt{N\_t} admit explicit affine envelopes.\\
+\textbf{Proof idea.} Unroll the two affine recurrences and bound \texttt{\textbackslash{}beta\_C\textasciicircum{}T u\_t} and \texttt{\textbackslash{}beta\_N\textasciicircum{}T u\_t} by \texttt{\textbackslash{}ell\_1} norms. The explicit envelope derivation is omitted in this deposit.
+
+\subsection*{Proposition 3 (\texttt{proof sketch}). Regime-dependent identifiability ceiling.}
+
+Regimes \texttt{A} and \texttt{B} do not support \texttt{AL}-equivalent structural identification, regime \texttt{C} can contract the structural state with paired \texttt{AL} and \texttt{SER}, and regime \texttt{D} can only bound \texttt{\textbackslash{}xi} when treatment history, adherence closure, and provenance are sufficiently informative.\\
+\textbf{Proof sketch.} The ceiling follows from which channels are observed, how the observation operator mixes structure and refractive readout, and whether treatment history is informative enough to break parameter equivalence classes.
+
+\subsection*{Proposition 4 (\texttt{proof sketch}). Non-uniqueness implies set-valued inference.}
+
+If more than one admissible pair \texttt{(x\_0,\textbackslash{}theta\_\{child\})} satisfies the observation operator, admissibility constraints, and residual tolerance under the active regime, then the data do not license a unique child-level parameterization and the correct inferential object is \texttt{\textbackslash{}mathcal\{F\}(Y\_\{0:T\})}.\\
+\textbf{Proof sketch.} This is immediate from the definition of the feasible set; once non-uniqueness persists after applying the active constraints, any single point estimate would add information not supplied by the data.
+
+\subsection*{Proposition 5 (\texttt{proof sketch}). Refractive-only orthokeratology cannot identify structural slowing.}
+
+Under refractive-only observation with \texttt{\textbackslash{}beta\_N\textasciicircum{}\{OK\} != 0}, structural slowing in \texttt{L\_t} is not uniquely identifiable from refractive observations alone.\\
+\textbf{Proof sketch.} The refractive channel depends on the combination \texttt{-\textbackslash{}gamma\_L L\_t + N\_t}, so admissible perturbations in \texttt{L\_t} and \texttt{N\_t} can preserve the refractive readout while changing the latent structural interpretation. A fuller algebraic construction is reserved for an extended version.
+
+\subsection*{Proposition 6 (\texttt{operational conjecture}). Multimodal restriction can contract feasible sets without changing dynamics.}
+
+Additional modality-specific information may reduce the width of \texttt{\textbackslash{}mathcal\{F\}(Y\_\{0:T\})} by improving initialization or canonicality restrictions while leaving the three-state monthly dynamics unchanged.\\
+\textbf{Reason for status.} This reading is operationally consistent with the current formulation, but its contraction value is not proved in full generality and remains a target for later empirical study.
+
+\section*{Verifiable Predictions}
+
+\begin{enumerate}
+\item Under orthokeratology initiation, early \texttt{SER} change should outpace latent \texttt{AL} change.
+\item Adding informative \texttt{AL} visits should contract the feasible set more strongly than adding refractive visits alone.
+\item Canonical same-device and cycloplegic provenance should reduce residual ambiguity in \texttt{SER} interpretation.
+\item Informative treatment switching in regime \texttt{D} should contract the feasible set for \texttt{\textbackslash{}xi}.
+\item Synthetic misspecification tests with hidden rebound or unresolved orthokeratology contamination should produce abstention or falsification signals rather than smooth degradation.
+\end{enumerate}
+
+\section*{References}
+
+\begin{enumerate}
+\item Liang et al. \textit{Global prevalence, trend and projection of myopia in children and adolescents from 1990 to 2050}. 2025. PubMed PMID: 39317432.
+\item \textit{IMI Defining and Classifying Myopia}. 2019. PubMed PMID: 30817826.
+\item Jonas JB, Ang M, Cho P, et al. \textit{IMI Pathologic Myopia}. 2021. PubMed PMID: 33909033.
+\item \textit{IMI Impact of Myopia}. 2021. PubMed PMID: 33909036.
+\item Wolffsohn JS, Flitcroft DI, Gifford KL, et al. \textit{IMI Clinical Myopia Control Trials and Instrumentation Report}. \textit{IOVS}. 2019;60:M132-M160. PubMed PMID: 30817830.
+\item \textit{IMI Instrumentation for Myopia Management}. 2025. PubMed PMID: 40600762.
+\item Mutti et al. \textit{CLEERE axial-length percentile work}. 2025. PubMed PMID: 41129327.
+\item Tideman et al. \textit{Axial length growth and risk of developing myopia in European children}. 2018. PubMed PMID: 29265742.
+\item Liu et al. \textit{Axial length and spherical equivalent association}. 2022. PubMed PMID: 35766199.
+\item Guo et al. \textit{Axial length and ocular optics in preschool children}. 2017. PubMed PMID: 28711218.
+\item Pe\~naranda et al. \textit{Cycloplegia and axial-versus-refractive repeatability}. 2024. PubMed PMID: 39090603.
+\item \textit{Cochrane living systematic review and network meta-analysis for myopia control}. 2025. PubMed PMID: 39945354.
+\item \textit{IMI Interventions for Controlling Myopia Onset and Progression}. 2025. PubMed PMID: 40960225.
+\item \textit{IMI Risk Factors for Myopia}. 2021. PubMed PMID: 33909035.
+\item \textit{IMI Prevention of Myopia and Its Progression}. 2021. PubMed PMID: 33909032.
+\item Mutti et al. \textit{CLEERE onset model}. 2024. PubMed PMID: 38684060.
+\item Jones-Jordan et al. \textit{Childhood progression heterogeneity}. 2021. PubMed PMID: 34463720.
+\end{enumerate}
+
+
+\clearpage
+\section*{Integrated Figures}
+
+\subsection*{Figure 1. Conceptual framing of the clinical problem addressed by Paper 1.}
+\begin{center}
+\includegraphics[width=0.96\textwidth]{figures/P1_Fig01_Clinical_Problem_And_Scope.pdf}
+\end{center}
+Conceptual framing of the clinical problem addressed by Paper 1. The manuscript is concerned with longitudinal structural and refractive interpretation in pediatric axial myopia under sparse follow-up, not with clinical validation or treatment recommendation.
+
+\subsection*{Figure 2. Canonical deterministic state-space backbone of the model.}
+\begin{center}
+\includegraphics[width=0.96\textwidth]{figures/P1_Fig02_Canonical_State_Space_Backbone.pdf}
+\end{center}
+Canonical deterministic state-space backbone of the model. The eye-level monthly state is defined as $x_t = [L_t, C_t, N_t]^T$, with axial length as the primary structural endpoint, spherical equivalent as a required secondary output, and $\mu_t$ as a slow parametric excess-growth drive.
+
+\subsection*{Figure 3. Observation and control semantics of the model.}
+\begin{center}
+\includegraphics[width=0.88\textwidth]{figures/P1_Fig03A_State_vs_Observation.pdf}
+
+\vspace{0.7em}
+
+\includegraphics[width=0.88\textwidth]{figures/P1_Fig03B_Control_and_OrthoK_Branch.pdf}
+\end{center}
+Observation and control semantics of the model. Figure 3A separates internal state from clinical readout, while Figure 3B keeps treatment exposure and the orthokeratology-specific optical/corneal branch explicit so that refractive change is not automatically interpreted as structural slowing.
+
+\subsection*{Figure 4. Inference boundary and counterfactual boundary.}
+\begin{center}
+{\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{0.96\textwidth}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Regime} & \textbf{Minimum data} & \textbf{Can support} & \textbf{Must not claim}\\
+\midrule
+A & SE only & refractive offset & AL precision; $q_{eff}/\xi$\\
+B & SE + keratometry & better refractive read & AL-equivalent observability\\
+C & AL + SE & state contraction & validation / causality\\
+D & AL + SE + history & bounded $\xi$ inference & superiority / readiness\\
+\bottomrule
+\end{tabularx}
+}
+\end{center}
+\begin{center}
+\small\textbf{Inference boundary, not validation ladder.} Counterfactuals remain model-conditioned, not causal.
+\end{center}
+Inference boundary and counterfactual boundary. Regimes A through D define what may be inferred under different observational conditions, while counterfactual outputs remain explicitly model-conditioned rather than causal.
+
+
+\clearpage
+\section*{Main-text Tables}
+
+\subsection*{Table 1A. Canonical state, observations, and controls used in Paper 1.}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{1.35cm}P{2.45cm}P{1.45cm}YY@{}}
+\toprule
+\textbf{Item} & \textbf{Role} & \textbf{Unit} & \textbf{How to read in Paper 1} & \textbf{Must not be read as}\\
+\midrule
+$L_t$ & Axial length & mm & Primary structural endpoint. & A secondary output.\\
+$C_t$ & Fast inhibitory structural term & mm/month & Effective growth-inhibition signal in the canonical state. & A directly observed physiological variable.\\
+$N_t$ & Non-axial refractive component & D & Refractive component kept separate from axial structure. & Axial length or structural slowing.\\
+AL & Structural clinical observation & mm & Structural anchor when measured canonically. & Interchangeable with SE.\\
+SE & Required secondary clinical output & D & Clinically necessary, provenance-sensitive refractive readout. & Structurally equivalent to AL in every context.\\
+$u_t$ & Effective exposure vector & $[0,1]^5$ & Adherence-weighted treatment and environmental input. & A causal treatment effect.\\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{0.9em}
+
+\subsection*{Table 1B. Key parameter roles and non-claims used in Paper 1.}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{1.55cm}P{2.35cm}P{1.65cm}YY@{}}
+\toprule
+\textbf{Item} & \textbf{Role} & \textbf{Unit} & \textbf{How to read in Paper 1} & \textbf{Must not be read as}\\
+\midrule
+$\mu_t$ & Slow parametric drive & mm/month & Design choice for slow excess-growth drive. & Directly observed physiology.\\
+$q_{eff}$ & Effective feedback gain & 1/month & Child-level feedback term when the regime supports it. & Guaranteed identifiable in every regime.\\
+$\xi$ & Structural response magnitude & relative scale & Bounded child-level structural response term under informative treatment history. & Therapeutic superiority.\\
+$\beta_C$ & Relative structural signature & dimensionless & Frozen relative treatment signature. & Absolute clinical efficacy.\\
+$\beta_N$ & Direct optical/corneal signature & dimensionless & Orthokeratology-specific optical channel. & Structural efficacy term.\\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+\subsection*{Table 2. Frozen population layer and reading rules.}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{3.1cm}p{2.1cm}XX}
+\toprule
+\textbf{Symbol family} & \textbf{Status} & \textbf{How to read} & \textbf{Must not be read as}\\
+\midrule
+$L_{em}(a)$, $g_{em}(a)$, $SE_{em}(a)$, $n_{ref}(a,K)$ & Frozen reference families & Versioned operating-point context for reproducible simulation and constrained inference. & External clinical norm or universal percentile atlas.\\
+$\gamma_L$, $\rho_C$, $\rho_N$, $\lambda_\mu$, $\kappa_N$ & Frozen dynamic terms & Fixed v1 operating-point terms used to keep the canonical model reproducible. & Universal truth across all sites, populations, or devices.\\
+$\beta_C$ & Frozen treatment signature & Relative and adimensional structural signature inside the operating point. & Absolute efficacy claim.\\
+$\beta_N$ & Frozen treatment signature & Direct optical/corneal orthokeratology channel kept explicit in the model. & Structural slowing coefficient.\\
+Population layer as a whole & Operating point & Context-setting layer for simulation and constrained inference. & Mandatory clinical norm or cutoff system.\\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+\subsection*{Table 3. Claims boundary for Paper 1, organized by established evidence, working hypothesis, design decision, and speculation.}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{2.6cm}XX}
+\toprule
+\textbf{Truth status} & \textbf{Manuscript-safe claim examples} & \textbf{Must not be upgraded to}\\
+\midrule
+Established evidence & AL is the primary structural endpoint; SE is a required secondary clinical output; orthokeratology requires a direct optical/corneal channel to remain separate from structural slowing. & Clinical validation badge or settled comparative-efficacy claim.\\
+Working hypothesis & Low-dimensional deterministic dynamics can remain scientifically useful under sparse follow-up; set-valued inference and abstention are appropriate when observability is weak. & Proved identifiability everywhere or routine-care readiness.\\
+Design decision & Monthly eye-level grid; canonical state $x_t=[L_t,C_t,N_t]^T$; frozen operating point; no extra latent states in v1. & Physiological truth independent of the repository canon.\\
+Speculation / not permitted & Clinical readiness, causal treatment effects, therapeutic superiority, and universal normative transportability remain outside the claim surface of this paper. & Any affirmative scientific claim in v1.\\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+\subsection*{Table 4. Limitations and falsifiers of the Paper 1 framework.}
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{p{2.1cm}p{3.2cm}XX}
+\toprule
+\textbf{Category} & \textbf{Item} & \textbf{Why it matters} & \textbf{What would count against the framework}\\
+\midrule
+Limitation & Sparse-data tractability remains bounded by regime & Weak observability can require set-valued inference or abstention rather than forced point claims. & Repeated failure to contract feasible sets even under informative AL series.\\
+Limitation & Refractive interpretation depends on provenance and protocol quality & Device context, cycloplegia, and orthokeratology washout change what SE means. & Structural claims that rely on noncanonical refractive provenance.\\
+Limitation & Operating-point transportability remains unresolved & The frozen layer is a versioned operating point, not a universal atlas. & Need for systematic recalibration before broader use.\\
+Falsifier & Systematic need for latent axial shortening & Violates the hard structural monotonicity boundary. & Repeated fits that require biologically implausible structural shortening.\\
+Falsifier & Persistent nonpositive effective feedback under canonical data & Undermines the intended structural-control semantics. & Recurrent inference of nonpositive $q_{eff}$ under informative canonical follow-up.\\
+Falsifier & Apparent structural slowing fully reproducible through the optical channel & Would erase the orthokeratology structural-versus-optical distinction. & Claimed structural effects that can be explained by refractive-only ortho-k behavior.\\
+Falsifier & Informative treatment variation fails to constrain $\xi$ & Weakens structural-response interpretation in Regime D. & No practical contraction of $\xi$ despite informative AL plus treatment changes.\\
+\bottomrule
+\end{tabularx}
+}
+
+\end{document}

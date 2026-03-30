@@ -1,0 +1,16 @@
+{
+  "study_subject_id": "SUBJ-001",
+  "site_id": "SITE-MADRID-01",
+  "event_id": "AE-2026-0003",
+  "related_visit_id": "VISIT-2026-0001",
+  "event_date": "2026-03-16",
+  "event_type": "dry_eye",
+  "severity": "mild",
+  "serious_event": false,
+  "suspected_related_to": "measurement_process",
+  "action_taken": "observation",
+  "referral_required": false,
+  "outcome_status": "recovering",
+  "narrative_deidentified": "Mild transient ocular dryness reported after study visit. No vision loss. Managed with routine site observation.",
+  "reported_by_role": "parent"
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "low_confidence_choroid_case",
+  "translator_id": "summarized_choroid_oct_v1",
+  "payload": {
+    "source_id": "oct-eval-002",
+    "acquisition_quality": "limited",
+    "provenance_complete": false,
+    "choroid_thickness_um": 228.0,
+    "cvi": 0.51,
+    "thickness_interpretation": "thin_for_context",
+    "cvi_interpretation": "low_for_context"
+  },
+  "pilot_freeze_request_path": "../pilot_freeze_mock/freeze_candidate_example.json"
+}

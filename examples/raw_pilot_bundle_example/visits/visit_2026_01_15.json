@@ -1,0 +1,103 @@
+{
+  "study_subject_id": "SUBJ-001",
+  "site_id": "SITE-MADRID-01",
+  "visit_id": "VISIT-2026-0001",
+  "visit_date": "2026-01-15",
+  "visit_order": 1,
+  "patient_age_years": 10.0,
+  "environment_context": {
+    "outdoor_time_band": "2-3",
+    "near_work_band": "1-2",
+    "light_exposure_context": "mixed_school_day",
+    "school_intensity_proxy": "standard_school_term"
+  },
+  "refraction_context": {
+    "refraction_class": "canonical",
+    "cycloplegia_status": "complete",
+    "time_of_day_band": "morning",
+    "canonical_deviation_reason": null,
+    "cycloplegia_exception": {
+      "status": "not_applicable",
+      "reason_code": null,
+      "note_deidentified": null
+    }
+  },
+  "device_session_context": {
+    "mixed_device_with_previous_visits": false,
+    "software_changed_since_previous_visit": false
+  },
+  "device_metadata": [
+    {
+      "device_role": "axial_length",
+      "manufacturer": "DemoCorp",
+      "model": "AXL-1000",
+      "software_version": "3.2.1",
+      "site_device_id": "AXL-MAD-01",
+      "operator_code": "OP-17",
+      "measurement_order": 1,
+      "time_of_day_local": "09:10",
+      "harmonization_status": "canonical_same_stack"
+    },
+    {
+      "device_role": "refraction",
+      "manufacturer": "DemoCorp",
+      "model": "REF-200",
+      "software_version": "5.0.0",
+      "site_device_id": "REF-MAD-03",
+      "operator_code": "OP-17",
+      "measurement_order": 2,
+      "time_of_day_local": "09:25",
+      "harmonization_status": "canonical_same_stack"
+    },
+    {
+      "device_role": "keratometry",
+      "manufacturer": "DemoCorp",
+      "model": "KER-300",
+      "software_version": "2.4.0",
+      "site_device_id": "KER-MAD-02",
+      "operator_code": "OP-17",
+      "measurement_order": 3,
+      "time_of_day_local": "09:35",
+      "harmonization_status": "canonical_same_stack"
+    }
+  ],
+  "treatment_context": {
+    "current_treatment_class": "observation",
+    "adherence_band": "not_applicable",
+    "source_of_adherence": "not_applicable",
+    "adherence_source_instrument": "not_applicable",
+    "ortho_k_status": {
+      "current_or_recent_use": false,
+      "washout_status": "not_applicable",
+      "washout_hours": null,
+      "optical_contamination_status": "none"
+    }
+  },
+  "adverse_event_context": {
+    "status": "none_reported",
+    "event_ids": []
+  },
+  "quality_flags": [
+    "canonical_refraction",
+    "device_metadata_recorded",
+    "software_version_recorded",
+    "measurement_order_recorded",
+    "time_of_day_recorded",
+    "adherence_source_recorded",
+    "operator_recorded"
+  ],
+  "eyes": [
+    {
+      "eye": "OD",
+      "spherical_equivalent_D": -1.00,
+      "axial_length_mm": 23.30,
+      "keratometry_D": 43.1
+    },
+    {
+      "eye": "OS",
+      "spherical_equivalent_D": -1.10,
+      "axial_length_mm": 23.42,
+      "keratometry_D": 43.0
+    }
+  ]
+}

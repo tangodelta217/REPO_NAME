@@ -1,0 +1,50 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  >={Latex[length=2mm]},
+  statebox/.style={draw=black, rounded corners=3pt, fill=black!4, align=left, text width=3.2cm, minimum height=1.75cm, inner sep=7pt},
+  inputbox/.style={draw=black, rounded corners=3pt, fill=black!8, align=left, text width=3.0cm, minimum height=1.0cm, inner sep=6pt},
+  boundary/.style={draw=black, rounded corners=3pt, fill=black!6, align=left, text width=12.6cm, minimum height=1.1cm, inner sep=7pt}
+]
+\node[inputbox] (head) at (0,0) {\textbf{Canonical core}\\eye-level, monthly};
+\node[inputbox, right=0.35cm of head] (state) {\textbf{$x_t = [L_t, C_t, N_t]^T$}\\No extra latent states in v1};
+\node[inputbox, right=0.35cm of state] (inputs) {\textbf{Inputs}\\$\mu_t$, frozen operating references, effective exposure $u_t$};
+
+\node[statebox, below=0.55cm of head] (lbox) {
+\textbf{$L_t$}\\
+Axial length\\
+Primary structural endpoint\\[2pt]
+$L_{t+1}=L_t+(g_{em}+\mu_t-C_t)$
+};
+
+\node[statebox, right=0.45cm of lbox] (cbox) {
+\textbf{$C_t$}\\
+Fast inhibitory structural term\\[2pt]
+$C_{t+1}=\rho_C C_t + (1-\rho_C)(q_{eff}(L_t-L_{em})+\xi\beta_C^\top u_t)$
+};
+
+\node[statebox, right=0.45cm of cbox] (nbox) {
+\textbf{$N_t$}\\
+Non-axial refractive component\\[2pt]
+$N_{t+1}=\rho_N N_t + (1-\rho_N)n_{ref}+\kappa_N\beta_N^\top u_t$
+};
+
+\coordinate (inputdrop) at ($(inputs.south)+(0,-0.24)$);
+\coordinate (ntop) at ($(nbox.north)+(0,0.18)$);
+
+\draw[->, line width=0.9pt, rounded corners=4pt, shorten >=2pt, shorten <=2pt]
+  (inputs.south) -- (inputdrop) -| (ntop) -- (nbox.north);
+\draw[->, line width=0.9pt, shorten >=2pt, shorten <=2pt]
+  ($(lbox.east)+(0.10,0)$) -- ($(cbox.west)+(-0.10,0)$);
+\draw[->, line width=0.9pt, shorten >=2pt, shorten <=2pt]
+  ($(cbox.east)+(0.10,0)$) -- ($(nbox.west)+(-0.10,0)$);
+
+\node[boundary, below=0.45cm of cbox.south] (mono) {
+\textbf{Boundary block:} hard structural monotonicity $g_{em}(a_t)+\mu_t-C_t \geq 0$. This figure is the canonical backbone, not a performance result.
+};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,95 @@
+{
+  "contract_version": "legacy-residual-status-v1",
+  "evaluated_on": "2026-03-29",
+  "overall_status": "residuals_narrowed_not_fully_closed",
+  "posture_change_required": false,
+  "public_release_paths_checked": [
+    "README.md",
+    "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+    "docs/implementation/RELEASE_POSTURE_REBASELINE_v2.md",
+    "docs/implementation/PAPER2_BUNDLE_CONTRACT_v1.md",
+    "docs/implementation/PAPER2_ROCRATE_PROFILE_v1.md",
+    "src/myopia_twin/report/__init__.py",
+    "src/myopia_twin/reporting/__init__.py"
+  ],
+  "residuals": {
+    "B02": {
+      "status": "still_open_narrowed",
+      "current_severity": "P1",
+      "residual_kind": "legacy_release_language",
+      "why_open": "Historical rc1 release artifacts remain in-repo for audit/regression value, but current posture is now redirected to the machine-readable release posture and rebaseline docs.",
+      "classified_paths": [
+        {
+          "path": "docs/implementation/V1_CERTIFICATION_MATRIX.md",
+          "classification": "legacy_doc_only",
+          "current_release_surface": false,
+          "notes": "Historical rc1 certification matrix; now explicitly redirected to current posture artifacts."
+        },
+        {
+          "path": "docs/implementation/TAG_DECISION_v0.1.0-rc1.md",
+          "classification": "legacy_doc_only",
+          "current_release_surface": false,
+          "notes": "Historical rc1 tag decision kept for audit traceability only."
+        },
+        {
+          "path": "docs/implementation/RELEASE_CHECKLIST_v0.1.0-rc1.md",
+          "classification": "legacy_doc_only",
+          "current_release_surface": false,
+          "notes": "Historical checklist retained as archival context, not current release posture."
+        },
+        {
+          "path": "docs/implementation/KNOWN_LIMITATIONS_v0.1.0-rc1.md",
+          "classification": "legacy_doc_only",
+          "current_release_surface": false,
+          "notes": "Historical rc1 limitations remain for audit context only."
+        },
+        {
+          "path": "release/research_rc1_manifest.json",
+          "classification": "explicitly_regression_only",
+          "current_release_surface": false,
+          "notes": "Historical release manifest retained for regression/audit coverage."
+        }
+      ],
+      "verifying_tests": [
+        "tests/test_release_manifest_v1.py",
+        "tests/test_no_rc1_language_in_public_release_paths.py"
+      ],
+      "next_cleanup_target": "Archive or relocate the remaining rc1 packet once historical regression coverage is no longer needed."
+    },
+    "B06": {
+      "status": "still_open_narrowed",
+      "current_severity": "P2",
+      "residual_kind": "paper2_compatibility_collection_tooling",
+      "why_open": "Compatibility validation still preserves `legacy_flat_fallback` when no aggregated manifest exists, but the aggregated assembler no longer advertises that fallback and the release builder still blocks it from release packaging.",
+      "classified_paths": [
+        {
+          "path": "src/myopia_twin/paper2/acceptance_input_assembler.py",
+          "classification": "non_release_surface",
+          "current_release_surface": false,
+          "notes": "Aggregated collection assembler now writes `allow_legacy_flat_fallback = false`."
+        },
+        {
+          "path": "src/myopia_twin/paper2/artifact_contracts.py",
+          "classification": "explicitly_regression_only",
+          "current_release_surface": false,
+          "notes": "The fallback is preserved only for conservative regression validation when no collection manifest and no aggregated layout are present."
+        },
+        {
+          "path": "tests/test_paper2_artifact_contracts.py",
+          "classification": "explicitly_regression_only",
+          "current_release_surface": false,
+          "notes": "Legacy fallback stays covered only as a regression guard."
+        }
+      ],
+      "release_guards": [
+        "src/myopia_twin/paper2/release_builder.py",
+        "docs/implementation/PAPER2_BUNDLE_CONTRACT_v1.md",
+        "docs/implementation/PAPER2_ROCRATE_PROFILE_v1.md",
+        "tests/test_paper2_release_builder.py",
+        "tests/test_paper2_compat_surfaces_regression_only.py"
+      ],
+      "next_cleanup_target": "Retire `legacy_flat_fallback` entirely after all remaining regression consumers move to assembled collection manifests."
+    }
+  },
+  "next_recommended_action": "P028_CANONICAL_PILOT_FREEZE_ADJUDICATION_MOCK"
+}

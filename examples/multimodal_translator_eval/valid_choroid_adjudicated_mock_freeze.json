@@ -1,0 +1,14 @@
+{
+  "case_id": "valid_choroid_adjudicated_mock_freeze",
+  "translator_id": "summarized_choroid_oct_v1",
+  "payload": {
+    "source_id": "oct-eval-001",
+    "acquisition_quality": "usable",
+    "provenance_complete": true,
+    "choroid_thickness_um": 215.0,
+    "cvi": 0.56,
+    "thickness_interpretation": "thin_for_context",
+    "cvi_interpretation": "low_for_context"
+  },
+  "pilot_freeze_request_path": "../pilot_freeze_mock/adjudicated_mock_freeze_example.json"
+}

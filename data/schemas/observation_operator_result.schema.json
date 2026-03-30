@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Observation operator result contract with explicit observation classes and support status.",
+  "x_schema_dialect_policy": {
+    "policy_version": "schema-dialect-and-naming-normalization-v1",
+    "mode": "bilingual_schema_policy",
+    "policy_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+    "dialect_role": "reporting_runtime_compat_contract"
+  },
+  "title": "ObservationOperatorResultV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "overall_support_status",
+    "reason_codes",
+    "provenance",
+    "channels"
+  ],
+  "properties": {
+    "contract_version": {"type": "string", "const": "observation-operator-v1"},
+    "overall_support_status": {"type": "string", "enum": ["supported", "low_confidence", "blocked"]},
+    "reason_codes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "provenance": {"$ref": "#/definitions/provenance"},
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axial_length", "spherical_equivalent", "keratometry"],
+      "properties": {
+        "axial_length": {"$ref": "#/definitions/channelResult"},
+        "spherical_equivalent": {"$ref": "#/definitions/channelResult"},
+        "keratometry": {"$ref": "#/definitions/channelResult"}
+      }
+    }
+  },
+  "definitions": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol_id",
+        "refraction_class",
+        "cycloplegia_status",
+        "cycloplegia_exception_status",
+        "orthokeratology_current_or_recent",
+        "washout_status",
+        "optical_contamination_status",
+        "adherence_state",
+        "session_metadata",
+        "device_metadata",
+        "axial_length_observable",
+        "spherical_equivalent_observable",
+        "keratometry_observable",
+        "device_axial_length_bias_mm",
+        "refractive_bias_D",
+        "keratometry_bias_D"
+      ],
+      "properties": {
+        "protocol_id": {"type": "string"},
+        "refraction_class": {"type": "string", "enum": ["canonical", "noncanonical"]},
+        "cycloplegia_status": {"type": "string", "enum": ["complete", "partial", "none", "unknown"]},
+        "cycloplegia_exception_status": {
+          "type": "string",
+          "enum": ["not_applicable", "documented_exception", "unknown"]
+        },
+        "cycloplegia_exception_reason_code": {"type": ["string", "null"]},
+        "orthokeratology_current_or_recent": {"type": "boolean"},
+        "orthokeratology_on_treatment": {"type": ["boolean", "null"]},
+        "washout_status": {"type": "string", "enum": ["not_applicable", "complete", "incomplete", "unknown"]},
+        "washout_hours": {"type": ["number", "null"], "minimum": 0},
+        "optical_contamination_status": {"type": "string", "enum": ["none", "possible", "present", "unknown"]},
+        "adherence_state": {"type": "string", "enum": ["none", "partial", "full", "unknown"]},
+        "source_of_adherence": {"type": ["string", "null"]},
+        "adherence_source_instrument": {"type": ["string", "null"]},
+        "session_metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mixed_device_with_previous_visits",
+            "software_changed_since_previous_visit"
+          ],
+          "properties": {
+            "mixed_device_with_previous_visits": {"type": "boolean"},
+            "software_changed_since_previous_visit": {"type": "boolean"}
+          }
+        },
+        "device_metadata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "device_role",
+              "manufacturer",
+              "model",
+              "software_version",
+              "site_device_id",
+              "operator_code",
+              "measurement_order",
+              "time_of_day_local",
+              "harmonization_status",
+              "same_hardware_as_previous_visit",
+              "same_software_as_previous_visit",
+              "calibration_date",
+              "serial_hash"
+            ],
+            "properties": {
+              "device_role": {"type": "string", "enum": ["axial_length", "refraction", "keratometry"]},
+              "manufacturer": {"type": "string"},
+              "model": {"type": "string"},
+              "software_version": {"type": "string"},
+              "site_device_id": {"type": "string"},
+              "operator_code": {"type": "string"},
+              "measurement_order": {"type": "integer", "minimum": 1},
+              "time_of_day_local": {"type": "string"},
+              "harmonization_status": {"type": "string", "enum": ["canonical_same_stack", "harmonized_cross_stack", "mixed_unharmonized", "unknown"]},
+              "same_hardware_as_previous_visit": {"type": ["boolean", "null"]},
+              "same_software_as_previous_visit": {"type": ["boolean", "null"]},
+              "calibration_date": {"type": ["string", "null"]},
+              "serial_hash": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "axial_length_observable": {"type": "boolean"},
+        "spherical_equivalent_observable": {"type": "boolean"},
+        "keratometry_observable": {"type": "boolean"},
+        "device_axial_length_bias_mm": {"type": "number"},
+        "refractive_bias_D": {"type": "number"},
+        "keratometry_bias_D": {"type": "number"}
+      }
+    },
+    "residualTolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "observation_class",
+        "unit",
+        "nominal_sigma",
+        "heteroscedastic_hooks",
+        "notes"
+      ],
+      "properties": {
+        "channel": {"type": "string", "enum": ["axial_length", "spherical_equivalent", "keratometry"]},
+        "observation_class": {
+          "type": "string",
+          "enum": [
+            "AL_CANONICAL_SAME_DEVICE",
+            "AL_MIXED_DEVICE",
+            "SER_CYCLO_CANONICAL",
+            "SER_NONCYCLO",
+            "SER_ORTHO_K_CONTAMINATED",
+            "K_CANONICAL",
+            "K_ORTHO_K_ON_TREATMENT",
+            "UNKNOWN_PROVENANCE"
+          ]
+        },
+        "unit": {"type": "string"},
+        "nominal_sigma": {"type": ["number", "null"]},
+        "heteroscedastic_hooks": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "channelResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "observation_class",
+        "support_status",
+        "canonical_for_fit",
+        "partial_constraint_only",
+        "blocks_structural_claims",
+        "observed_value",
+        "fit_value",
+        "residual_tolerance",
+        "reason_codes"
+      ],
+      "properties": {
+        "channel": {"type": "string", "enum": ["axial_length", "spherical_equivalent", "keratometry"]},
+        "observation_class": {
+          "type": "string",
+          "enum": [
+            "AL_CANONICAL_SAME_DEVICE",
+            "AL_MIXED_DEVICE",
+            "SER_CYCLO_CANONICAL",
+            "SER_NONCYCLO",
+            "SER_ORTHO_K_CONTAMINATED",
+            "K_CANONICAL",
+            "K_ORTHO_K_ON_TREATMENT",
+            "UNKNOWN_PROVENANCE"
+          ]
+        },
+        "support_status": {"type": "string", "enum": ["supported", "low_confidence", "blocked"]},
+        "canonical_for_fit": {"type": "boolean"},
+        "partial_constraint_only": {"type": "boolean"},
+        "blocks_structural_claims": {"type": "boolean"},
+        "observed_value": {"type": ["number", "null"]},
+        "fit_value": {"type": ["number", "null"]},
+        "residual_tolerance": {"$ref": "#/definitions/residualTolerance"},
+        "reason_codes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "config_signature": "3d283654dc9e99ad",
+  "contract_version": "paper2-regression-snapshot-v1",
+  "round_digits": 6,
+  "rows": [
+    {
+      "al_forecast_mae_mm": 0.694386,
+      "cell_key": "A_v1_stable_unknown",
+      "low_confidence_flags": {
+        "degraded_structural_mode": 2,
+        "fewer_than_3_visits_for_q_eff": 2,
+        "treatment_history_unavailable": 2
+      },
+      "low_confidence_rate": 1.0,
+      "parameter_recovery_error": 0.277233,
+      "ranking_stability": 0.166667,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.044604,
+      "seed": 18,
+      "status": "blocked"
+    },
+    {
+      "al_forecast_mae_mm": 0.80777,
+      "cell_key": "B_v2_stable_known",
+      "low_confidence_flags": {
+        "degraded_structural_mode": 2,
+        "fewer_than_3_visits_for_q_eff": 2,
+        "orthokeratology_without_axial_length": 1,
+        "treatment_history_unavailable": 1
+      },
+      "low_confidence_rate": 1.0,
+      "parameter_recovery_error": 0.340855,
+      "ranking_stability": 0.166667,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.23046,
+      "seed": 37,
+      "status": "blocked"
+    },
+    {
+      "al_forecast_mae_mm": 0.01327,
+      "cell_key": "C_v3_stable_known",
+      "low_confidence_flags": {
+        "treatment_history_unavailable": 2
+      },
+      "low_confidence_rate": 1.0,
+      "parameter_recovery_error": 0.324731,
+      "ranking_stability": 0.791667,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.016773,
+      "seed": 57,
+      "status": "blocked"
+    },
+    {
+      "al_forecast_mae_mm": 0.0,
+      "cell_key": "D_v4_stable_known",
+      "low_confidence_flags": {
+        "xi_not_identifiable_without_switch": 2
+      },
+      "low_confidence_rate": 1.0,
+      "parameter_recovery_error": 0.290976,
+      "ranking_stability": 1.0,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.008276,
+      "seed": 77,
+      "status": "blocked"
+    },
+    {
+      "al_forecast_mae_mm": 0.0,
+      "cell_key": "D_v4_switch_known",
+      "low_confidence_flags": {},
+      "low_confidence_rate": 0.0,
+      "parameter_recovery_error": 0.141404,
+      "ranking_stability": 1.0,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.00651,
+      "seed": 79,
+      "status": "blocked"
+    },
+    {
+      "al_forecast_mae_mm": 0.000146,
+      "cell_key": "D_v4_switch_unknown",
+      "low_confidence_flags": {
+        "adherence_unknown": 2
+      },
+      "low_confidence_rate": 1.0,
+      "parameter_recovery_error": 0.28582,
+      "ranking_stability": 0.583333,
+      "reasons": [
+        "missing_threshold_for_al_forecast_mae_mm",
+        "missing_threshold_for_low_confidence_rate",
+        "missing_threshold_for_parameter_recovery_error",
+        "missing_threshold_for_ranking_stability",
+        "missing_threshold_for_se_forecast_mae_D"
+      ],
+      "se_forecast_mae_D": 0.006767,
+      "seed": 80,
+      "status": "blocked"
+    }
+  ],
+  "threshold_policy": "missing_threshold_is_blocking"
+}

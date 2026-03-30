@@ -1,0 +1,134 @@
+{
+  "contract_version": "release-posture-status-v1",
+  "evaluated_on": "2026-03-29",
+  "release_scope": "internal_research_v1_non_clinical",
+  "canonical_contract_cutover_status": "acceptable_shim_complete",
+  "release_gates_status": "active",
+  "pilot_qc_closure_status": "site_policy_and_starter_packet_closed_research_only",
+  "paper2_release_bundle_status": "governed_bundle_present_contract_hardened",
+  "remaining_p0_count": 0,
+  "remaining_p1_count": 1,
+  "remaining_p2_count": 1,
+  "optional_research_layer_gate": {
+    "status": "unblocked_by_release_posture",
+    "why": "No remaining P0 blocker is recorded after rebaseline; future research-only optional layers may proceed if they preserve canon and satisfy their own scope-specific preconditions.",
+    "p7_style_optional_layer_can_proceed": true
+  },
+  "blockers": {
+    "B01": {
+      "family": "canonical contract cutover",
+      "previous_severity": "P0",
+      "current_severity": "none",
+      "status": "closed",
+      "why": "Public CLI and schemas now emit the canonical reporting/output contract, with legacy wrappers reduced to explicit shims.",
+      "evidence_paths": [
+        "src/myopia_twin/cli/report_patient.py",
+        "src/myopia_twin/reporting/output_contract.py",
+        "src/myopia_twin/report/counterfactual_report.py",
+        "tests/test_report_patient_cli.py",
+        "tests/test_counterfactual_outputs.py",
+        "docs/implementation/LEGACY_QUARANTINE_AND_CUTOVER_v1.md"
+      ]
+    },
+    "B02": {
+      "family": "legacy quarantine / deprecation",
+      "previous_severity": "P0",
+      "current_severity": "P1",
+      "status": "degraded_not_release_blocking",
+      "why": "Legacy is explicitly out of v1 certification and `certify-v1` does not invoke legacy tests, but older rc1 docs still mention `make test-legacy` and legacy-adjacent release material.",
+      "evidence_paths": [
+        "Makefile",
+        "docs/implementation/V1_CERTIFICATION_MATRIX.md",
+        "docs/implementation/RELEASE_CHECKLIST_v0.1.0-rc1.md",
+        "docs/implementation/KNOWN_LIMITATIONS_v0.1.0-rc1.md",
+        "tests/test_release_manifest_v1.py"
+      ]
+    },
+    "B03": {
+      "family": "VVUQ and release gates",
+      "previous_severity": "P1",
+      "current_severity": "none",
+      "status": "closed_by_machine_readable_rebaseline",
+      "why": "Release-gate logic and release posture now have explicit machine-readable artifacts instead of being inferable only from dispersed docs.",
+      "evidence_paths": [
+        "data/contracts/release_gate_registry_v1.json",
+        "data/contracts/release_posture_status_v1.json",
+        "data/contracts/context_of_use_registry_v1.json",
+        "src/myopia_twin/governance/release_gates.py",
+        "src/myopia_twin/governance/release_posture.py",
+        "docs/implementation/VVUQ_AND_RELEASE_GATES_v1.md",
+        "docs/implementation/RELEASE_POSTURE_REBASELINE_v2.md"
+      ]
+    },
+    "B04": {
+      "family": "coefficient-level provenance",
+      "previous_severity": "P1",
+      "current_severity": "none",
+      "status": "closed_by_lineage_and_credibility_pack",
+      "why": "Coefficient-level lineage now covers frozen population leaves and runtime-only closure terms, and the credibility pack cites those manifests as release-facing audit surfaces.",
+      "evidence_paths": [
+        "data/priors/frozen_population_v1_provenance.json",
+        "data/priors/frozen_population_v1_lineage.json",
+        "data/priors/frozen_runtime_terms_v1_lineage.json",
+        "src/myopia_twin/governance/prior_lineage.py",
+        "docs/implementation/PRIOR_NUMERIC_TRACEABILITY_v1.md",
+        "data/contracts/credibility_evidence_index_v1.json",
+        "tests/test_prior_lineage.py"
+      ]
+    },
+    "B05": {
+      "family": "pilot-grade provenance/QC closure",
+      "previous_severity": "P1",
+      "current_severity": "none",
+      "status": "closed_for_repo_scope_with_local_execution_residual",
+      "why": "The repo now ships machine-readable site/device qualification and harmonization policy plus a validated pilot site starter packet. Remaining pilot limitations are local execution and real-cohort adjudication, not missing release-surface governance.",
+      "evidence_paths": [
+        "docs/implementation/PILOT_DATA_CLOSURE_v1.md",
+        "docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md",
+        "data/contracts/device_harmonization_policy_v1.json",
+        "src/myopia_twin/io/device_harmonization.py",
+        "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
+        "data/schemas/pilot_site_packet.schema.json",
+        "src/myopia_twin/io/pilot_site_packet.py",
+        "src/myopia_twin/io/qc_rules.py",
+        "src/myopia_twin/io/patient_loader.py",
+        "tests/test_qc_rules.py",
+        "tests/test_patient_loader.py",
+        "tests/test_device_harmonization_policy.py",
+        "tests/test_pilot_site_packet.py"
+      ]
+    },
+    "B06": {
+      "family": "Paper 2 artifact governance",
+      "previous_severity": "P1",
+      "current_severity": "P2",
+      "status": "release_block_closed_compatibility_residual",
+      "why": "Release-grade Paper 2 assembly fail-closes on `legacy_flat_fallback`, and the governed synthetic release bundle is now schema-validated; collection assembly still exposes the compatibility flag for non-release tooling.",
+      "evidence_paths": [
+        "src/myopia_twin/paper2/release_builder.py",
+        "src/myopia_twin/paper2/acceptance_input_assembler.py",
+        "src/myopia_twin/paper2/release_bundle.py",
+        "src/myopia_twin/paper2/bundle_contract.py",
+        "tests/test_paper2_release_builder.py",
+        "tests/test_paper2_release_bundle.py",
+        "tests/test_paper2_bundle_contract.py",
+        "data/contracts/release_gate_registry_v1.json"
+      ]
+    },
+    "B07": {
+      "family": "external data registry drift",
+      "previous_severity": "P1",
+      "current_severity": "none",
+      "status": "closed",
+      "why": "Docs, machine-readable registry, and sync tests now move together and fail if they drift.",
+      "evidence_paths": [
+        "docs/data/REAL_DATA_REGISTRY.md",
+        "docs/data/DATASET_PRIORITY_RANKING.md",
+        "docs/data/REGISTRY_SYNC_POLICY_v1.md",
+        "data/external/registry.yaml",
+        "src/myopia_twin/data_registry/doc_sync.py",
+        "tests/test_registry_doc_sync.py"
+      ]
+    }
+  }
+}

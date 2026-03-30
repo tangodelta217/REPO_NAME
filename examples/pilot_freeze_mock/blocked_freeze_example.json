@@ -1,0 +1,14 @@
+{
+  "contract_version": "pilot-freeze-mock-input-v1",
+  "freeze_id": "MOCK-FREEZE-BLOCKED-001",
+  "site_id": "SITE-TEMPLATE-01",
+  "freeze_decision_requested": true,
+  "expected_status": "blocked",
+  "site_opening_request_path": "../pilot_site_opening_mock_audit/site_opening_blocked_example.json",
+  "requested_attachments": [
+    "pilot_ingestion",
+    "bounded_research_reporting",
+    "multimodal_translator_research_only_attachment"
+  ],
+  "notes_deidentified": "Synthetic blocked example: site-opening remains blocked by unresolved qualification and harmonization."
+}

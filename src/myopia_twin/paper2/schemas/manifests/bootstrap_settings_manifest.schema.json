@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.manifests.bootstrap_settings_manifest.v1",
+  "schema_id": "paper2.bootstrap_settings_manifest.schema",
+  "schema_version": "1.0.0",
+  "artifact_kind": "bootstrap_settings_manifest",
+  "contract_id": "paper2.bootstrap_settings_manifest.v1",
+  "type": "object",
+  "required": ["settings"],
+  "properties": {
+    "settings": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

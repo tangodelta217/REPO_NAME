@@ -1,0 +1,13 @@
+{
+  "case_id": "rejected_image_like_case",
+  "translator_id": "summarized_choroid_oct_v1",
+  "payload": {
+    "source_id": "oct-eval-raw-001",
+    "acquisition_quality": "usable",
+    "provenance_complete": true,
+    "image_path": "./opaque_oct_volume.bin",
+    "image_sha256": "deadbeef",
+    "thickness_interpretation": "thin_for_context",
+    "cvi_interpretation": "low_for_context"
+  }
+}

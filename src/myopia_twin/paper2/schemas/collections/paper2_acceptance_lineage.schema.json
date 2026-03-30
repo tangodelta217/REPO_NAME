@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "myopia_twin.paper2.schemas.collections.paper2_acceptance_lineage.v1",
+  "schema_id": "paper2.acceptance_lineage.schema",
+  "schema_version": "1.0.0",
+  "lineage_contract_id": "paper2.acceptance_lineage.v1",
+  "expected_lineage_contract_version": "paper2-acceptance-lineage-v1",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lineage_contract_id",
+    "lineage_contract_version",
+    "collection_contract_id",
+    "collection_contract_version",
+    "collection_manifest_sha256",
+    "lineage_mode",
+    "assembled_at_utc",
+    "assembler_id",
+    "assembler_version",
+    "run_family_id",
+    "bundles",
+    "coherence_assertions"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "paper2.acceptance_lineage.schema"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "lineage_contract_id": {
+      "const": "paper2.acceptance_lineage.v1"
+    },
+    "lineage_contract_version": {
+      "const": "paper2-acceptance-lineage-v1"
+    },
+    "collection_contract_id": {
+      "type": "string"
+    },
+    "collection_contract_version": {
+      "type": "string"
+    },
+    "collection_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "lineage_mode": {
+      "type": "string"
+    },
+    "assembled_at_utc": {
+      "type": "string"
+    },
+    "assembler_id": {
+      "type": "string"
+    },
+    "assembler_version": {
+      "type": "string"
+    },
+    "run_family_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "bundle_slot",
+          "relative_path",
+          "bundle_contract_id",
+          "bundle_contract_version",
+          "bundle_kind",
+          "producer_id",
+          "producer_version",
+          "run_id",
+          "source_revision_state",
+          "provenance_sidecar_filename",
+          "bundle_provenance_sha256"
+        ],
+        "properties": {
+          "bundle_slot": {
+            "enum": [
+              "analysis_bundle",
+              "ranking_bundle",
+              "synthetic_recovery_bundle"
+            ]
+          },
+          "relative_path": {
+            "type": "string"
+          },
+          "bundle_contract_id": {
+            "type": "string"
+          },
+          "bundle_contract_version": {
+            "type": "string"
+          },
+          "bundle_kind": {
+            "type": "string"
+          },
+          "producer_id": {
+            "type": "string"
+          },
+          "producer_version": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "source_revision_state": {
+            "enum": [
+              "available",
+              "unavailable",
+              "not_applicable"
+            ]
+          },
+          "source_revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parameter_fingerprint_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "provenance_sidecar_filename": {
+            "type": "string"
+          },
+          "bundle_provenance_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "coherence_assertions": {
+      "type": "object",
+      "required": [
+        "source_revision_coherence_state",
+        "bundle_slot_uniqueness_state",
+        "producer_compatibility_state",
+        "collection_binding_state",
+        "lineage_validation_mode"
+      ],
+      "properties": {
+        "source_revision_coherence_state": {
+          "type": "string"
+        },
+        "bundle_slot_uniqueness_state": {
+          "type": "string"
+        },
+        "producer_compatibility_state": {
+          "type": "string"
+        },
+        "collection_binding_state": {
+          "type": "string"
+        },
+        "lineage_validation_mode": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

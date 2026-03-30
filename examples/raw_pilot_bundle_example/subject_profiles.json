@@ -1,0 +1,14 @@
+{
+  "bundle_id": "raw-pilot-demo-001",
+  "site_id": "SITE-MADRID-01",
+  "patients": [
+    {
+      "study_subject_id": "SUBJ-001",
+      "patient_id": "demo-raw-001",
+      "date_of_birth": "2016-01-15",
+      "sex": "female",
+      "ethnicity_bucket": "unspecified",
+      "parental_myopia_count": 1
+    }
+  ]
+}

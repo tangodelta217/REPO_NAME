@@ -1,0 +1,161 @@
+{
+  "manifest_version": "research-rc1-manifest-v1",
+  "tag_candidate": "v0.1.0-rc1",
+  "certification_scope": "v1_only_internal_research",
+  "overall_decision": "ready_to_tag_internal_rc1",
+  "legacy_scope": "explicitly_out_of_scope_of_v1_certification",
+  "paper2_quantitative_threshold_status": "explicitly_blocked_not_omitted",
+  "required_canonical_documents": [
+    "spec/MASTER_SPEC_v0.md",
+    "spec/MATH_MODEL_v1.md",
+    "spec/INFERENCE_SPEC_v1.md",
+    "spec/POPULATION_LAYER_v1.md",
+    "docs/adr/ADR-0001-primary-endpoint-axial-length.md",
+    "docs/adr/ADR-0002-deterministic-state-space-core.md",
+    "docs/adr/ADR-0003-eye-as-unit-monthly-grid.md",
+    "docs/adr/ADR-0004-minimal-publicable-dynamics.md",
+    "docs/adr/ADR-0005-inference-tiering-by-data-regime.md",
+    "docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md",
+    "docs/implementation/FITTER_NOTES.md",
+    "docs/implementation/CLINICAL_INPUT_BRIDGE.md",
+    "docs/implementation/REPORT_CONTRACT_v1.md",
+    "docs/implementation/COUNTERFACTUAL_OUTPUT_POLICY_v1.md",
+    "docs/implementation/PAPER2_ACCEPTANCE_v1.md",
+    "docs/implementation/PAPER2_THRESHOLD_GOVERNANCE_v1.md",
+    "docs/implementation/V1_CERTIFICATION_MATRIX.md",
+    "docs/implementation/TAG_DECISION_v0.1.0-rc1.md",
+    "docs/clinical/CLINICAL_PROTOCOL_v1.md",
+    "docs/clinical/PILOT_MEASUREMENT_PROTOCOL_v1.md",
+    "docs/research/FROZEN_PRIOR_PROVENANCE_v1.md",
+    "docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md",
+    "docs/research/PAPER2_THRESHOLD_EVIDENCE_TABLE_v1.csv",
+    "README.md"
+  ],
+  "certification_commands": [
+    "pytest tests/test_release_manifest_v1.py",
+    "pytest tests/test_fit_result_schema.py tests/test_counterfactual_report_schema.py",
+    "pytest tests/test_patient_schema_validation.py tests/test_patient_loader.py tests/test_regime_classifier.py tests/test_qc_rules.py",
+    "pytest tests/test_frozen_prior_provenance.py tests/test_paper2_acceptance.py tests/test_paper2_threshold_governance.py",
+    "make test-e2e",
+    "make test-v1"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "canonical_documents_present",
+      "status": "pass",
+      "summary": "The v1-only certification bundle includes the required canonical science, clinical, implementation, and research documents.",
+      "evidence_paths": [
+        "spec/MATH_MODEL_v1.md",
+        "spec/INFERENCE_SPEC_v1.md",
+        "spec/POPULATION_LAYER_v1.md",
+        "docs/implementation/V1_CERTIFICATION_MATRIX.md",
+        "docs/clinical/CLINICAL_PROTOCOL_v1.md",
+        "docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md"
+      ]
+    },
+    {
+      "criterion_id": "test_v1_green",
+      "status": "pass",
+      "summary": "Canonical v1 suite is isolated and green through the dedicated test-v1 target.",
+      "evidence_paths": [
+        "Makefile",
+        "pyproject.toml",
+        "tests/conftest.py"
+      ],
+      "command": "make test-v1"
+    },
+    {
+      "criterion_id": "e2e_green",
+      "status": "pass",
+      "summary": "The patient-to-fit-report and patient-to-counterfactual-report end-to-end paths are green.",
+      "evidence_paths": [
+        "tests/test_e2e_patient_to_fit_report.py",
+        "tests/test_e2e_patient_to_counterfactual_report.py",
+        "tests/golden/clinical_pipeline_fit_v1.json",
+        "tests/golden/clinical_pipeline_counterfactual_v1.json"
+      ],
+      "command": "make test-e2e"
+    },
+    {
+      "criterion_id": "reporting_contracts_green",
+      "status": "pass",
+      "summary": "Fit and counterfactual reporting contracts validate against their schemas.",
+      "evidence_paths": [
+        "data/schemas/fit_result.schema.json",
+        "data/schemas/counterfactual_report.schema.json",
+        "tests/test_fit_result_schema.py",
+        "tests/test_counterfactual_report_schema.py"
+      ]
+    },
+    {
+      "criterion_id": "clinical_input_contracts_green",
+      "status": "pass",
+      "summary": "Clinical input schema, loader, classifier, and QC rules are green for the v1 bridge.",
+      "evidence_paths": [
+        "data/schemas/patient_longitudinal.schema.json",
+        "src/myopia_twin/io/patient_loader.py",
+        "src/myopia_twin/io/regime_classifier.py",
+        "src/myopia_twin/io/qc_rules.py",
+        "tests/test_patient_schema_validation.py",
+        "tests/test_patient_loader.py",
+        "tests/test_regime_classifier.py",
+        "tests/test_qc_rules.py"
+      ]
+    },
+    {
+      "criterion_id": "prior_provenance_green",
+      "status": "pass",
+      "summary": "Frozen prior JSON and provenance manifest are present, linked, and validated.",
+      "evidence_paths": [
+        "data/priors/frozen_population_v1.json",
+        "data/priors/frozen_population_v1.provenance.json",
+        "docs/research/FROZEN_PRIOR_PROVENANCE_v1.md",
+        "tests/test_frozen_prior_provenance.py"
+      ]
+    },
+    {
+      "criterion_id": "paper2_acceptance_harness_present",
+      "status": "pass",
+      "summary": "Paper 2 acceptance harness, config, and acceptance tests are present and operational.",
+      "evidence_paths": [
+        "src/myopia_twin/experiments/acceptance.py",
+        "config/paper2_acceptance_v1.json",
+        "docs/implementation/PAPER2_ACCEPTANCE_v1.md",
+        "tests/test_paper2_acceptance.py"
+      ]
+    },
+    {
+      "criterion_id": "paper2_thresholds_explicitly_blocked",
+      "status": "pass",
+      "summary": "Paper 2 thresholds remain numerically null but are explicitly governed, documented, and tested as blocked rather than omitted.",
+      "evidence_paths": [
+        "config/paper2_acceptance_v1.json",
+        "docs/research/PAPER2_THRESHOLD_DOSSIER_v1.md",
+        "docs/research/PAPER2_THRESHOLD_EVIDENCE_TABLE_v1.csv",
+        "docs/implementation/PAPER2_THRESHOLD_GOVERNANCE_v1.md",
+        "tests/test_paper2_threshold_governance.py"
+      ]
+    },
+    {
+      "criterion_id": "legacy_out_of_scope_of_v1_certification",
+      "status": "pass",
+      "summary": "Legacy bootstrap code remains in-repo but is explicitly excluded from the v1-only certification seal.",
+      "evidence_paths": [
+        "pyproject.toml",
+        "tests/conftest.py",
+        "docs/implementation/KNOWN_LIMITATIONS_v0.1.0-rc1.md",
+        "docs/implementation/TAG_DECISION_v0.1.0-rc1.md"
+      ]
+    },
+    {
+      "criterion_id": "no_clinical_recommendation_automation_language_explicit",
+      "status": "pass",
+      "summary": "The repo explicitly states that this internal rc1 does not authorize automated clinical recommendation or deployment.",
+      "evidence_paths": [
+        "docs/implementation/RELEASE_CHECKLIST_v0.1.0-rc1.md",
+        "docs/implementation/KNOWN_LIMITATIONS_v0.1.0-rc1.md",
+        "docs/implementation/TAG_DECISION_v0.1.0-rc1.md"
+      ]
+    }
+  ]
+}

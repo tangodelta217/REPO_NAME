@@ -1,0 +1,9 @@
+{
+  "case_id": "rejected_unknown_translator_case",
+  "translator_id": "unknown_translator_v0",
+  "payload": {
+    "source_id": "unknown-eval-001",
+    "acquisition_quality": "usable",
+    "provenance_complete": true
+  }
+}

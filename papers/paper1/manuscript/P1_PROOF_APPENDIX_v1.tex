@@ -1,0 +1,167 @@
+\section*{Appendix A. Proof Notes for the Formal Propositions}
+
+\subsection*{Scope and boundary}
+
+This appendix is subordinate to the canonical repo surfaces:
+\texttt{spec/MATH\_MODEL\_v2.md},
+\texttt{spec/INFERENCE\_SPEC\_v2.md},
+\texttt{spec/POPULATION\_LAYER\_v1.md},
+\texttt{docs/research/P1\_CLAIM\_ARTIFACT\_TEST\_CROSSWALK\_v1.md},
+and \texttt{preprints/arxiv\_p1/P1\_ARXIV\_MAIN.md}.
+
+It does not change the equations, add latent states, or promote Proposition~6 into a theorem.
+
+\subsection*{Status summary}
+
+\begin{itemize}
+\item Proposition 1: \texttt{proved}
+\item Proposition 2: \texttt{proved}
+\item Proposition 3: \texttt{proof sketch}
+\item Proposition 4: \texttt{proved}
+\item Proposition 5: \texttt{proof sketch}
+\item Proposition 6: \texttt{operational conjecture}
+\end{itemize}
+
+\subsection*{Proposition 1 (\texttt{proved}). Structural monotonicity}
+
+Assume
+\[
+g_{em}(a_t)+\mu_t-C_t \ge 0
+\quad \text{for all } t=0,\dots,T-1.
+\]
+From the canonical recurrence,
+\[
+L_{t+1}-L_t = \Delta\big(g_{em}(a_t)+\mu_t-C_t\big),
+\qquad \Delta = 1 \text{ month}.
+\]
+Hence `Delta > 0` and the assumption implies `L_{t+1}-L_t \ge 0`. Therefore
+\[
+L_{t+1} \ge L_t
+\quad \text{for all } t.
+\]
+If `L_0 > 0`, then `L_t \ge L_0 > 0` for every `t`. QED.
+
+\subsection*{Proposition 2 (\texttt{proved}). Finite-horizon affine envelopes of $C_t$ and $N_t$}
+
+For
+\[
+C_{t+1} = \rho_C C_t + (1-\rho_C)\Big(q_{eff}(L_t-L_{em}(a_t)) + \xi\,\beta_C^\top u_t\Big),
+\]
+define
+\[
+F_t := q_{eff}(L_t-L_{em}(a_t)) + \xi\,\beta_C^\top u_t.
+\]
+Unrolling gives
+\[
+C_t
+=
+\rho_C^t C_0
++
+(1-\rho_C)\sum_{s=0}^{t-1}\rho_C^{t-1-s}F_s.
+\]
+If `|L_t-L_{em}(a_t)| \le \bar\delta_L(T)` and `u_t \in [0,1]^5`, then
+\[
+|F_t|
+\le
+q_{eff}\bar\delta_L(T)+\xi\|\beta_C\|_1.
+\]
+Therefore
+\[
+|C_t|
+\le
+\rho_C^t |C_0|
++
+\big(1-\rho_C^t\big)\Big(q_{eff}\bar\delta_L(T)+\xi\|\beta_C\|_1\Big).
+\]
+
+For
+\[
+N_{t+1} = \rho_N N_t + (1-\rho_N)n_{ref}(a_t,K_t) + \kappa_N\,\beta_N^\top u_t,
+\]
+unrolling gives
+\[
+N_t
+=
+\rho_N^t N_0
++
+(1-\rho_N)\sum_{s=0}^{t-1}\rho_N^{t-1-s}n_{ref}(a_s,K_s)
++
+\kappa_N\sum_{s=0}^{t-1}\rho_N^{t-1-s}\beta_N^\top u_s.
+\]
+If `|n_{ref}(a_t,K_t)| \le \bar n_{ref}(T)` and `u_t \in [0,1]^5`, then
+\[
+|N_t|
+\le
+\rho_N^t |N_0|
++
+\big(1-\rho_N^t\big)\bar n_{ref}(T)
++
+\frac{1-\rho_N^t}{1-\rho_N}\kappa_N\|\beta_N\|_1.
+\]
+These are the required finite-horizon affine envelopes. QED.
+
+\subsection*{Proposition 3 (\texttt{proof sketch}). Regime-dependent observability ceiling}
+
+This remains a proof sketch rather than a global theorem because the repo does not freeze one universal observation schedule or one universal operator family.
+
+\begin{itemize}
+\item Regime `A`: only `SER_t = -\gamma_L L_t + N_t` is observed, so `L_t` and `N_t` are not structurally separated.
+\item Regime `B`: keratometry improves refractive interpretation but still does not restore direct structural observation equivalent to `AL`.
+\item Regime `C`: paired canonical `AL` and `SER` visits materially contract the structural state and the net drive.
+\item Regime `D`: `xi` only becomes estimable when exposure variation, adherence closure, and provenance are informative enough.
+\end{itemize}
+
+The runtime tests support this ceiling, but not a universal theorem.
+
+\subsection*{Proposition 4 (\texttt{proved}). Non-uniqueness implies set-valued inference}
+
+Let
+\[
+\mathcal{F}(Y_{0:T})
+=
+\Big\{(x_0,\theta_{child}) :
+\text{the deterministic rollout satisfies the active observation operator, admissibility constraints, and residual tolerance}\Big\}.
+\]
+If there exist two distinct admissible pairs in `\mathcal{F}(Y_{0:T})`, then the observations license at least two different admissible explanations. Under the repo's inference semantics, the correct inferential object is therefore the feasible set and its envelopes rather than a forced unique point estimate. This is a complete proof inside the repo contract, not a theorem about every possible external estimator. QED.
+
+\subsection*{Proposition 5 (\texttt{proof sketch}). Refractive-only ortho-k cannot identify structural slowing}
+
+In the ideal refractive channel,
+\[
+SER_t = -\gamma_L L_t + N_t.
+\]
+Under ortho-k,
+\[
+\beta_N^{OK} \neq 0,
+\]
+so the non-axial path contains a direct optical/corneal contribution. For any admissible perturbation sequence `\delta_t`, define
+\[
+L_t' = L_t + \delta_t,
+\qquad
+N_t' = N_t + \gamma_L \delta_t.
+\]
+Then
+\[
+-\gamma_L L_t' + N_t' = -\gamma_L L_t + N_t.
+\]
+Thus refractive observations alone do not uniquely identify structural slowing. A fully general theorem would require the full provenance-aware operator family and residual model, so the honest status remains `proof sketch`.
+
+\subsection*{Proposition 6 (\texttt{operational conjecture}). Multimodal restriction without dynamic change}
+
+This is intentionally not promoted to theorem status.
+
+What the repo supports:
+\begin{itemize}
+\item multimodal sidecars can contract feasible boxes through explicit restriction hints;
+\item multimodal sidecars can leave the feasible set unchanged while restricting canonicality only;
+\item multimodal sidecars can conflict with the feasible set and block the restricted surface.
+\end{itemize}
+
+What the repo does not support:
+\begin{itemize}
+\item a general theorem of monotone multimodal contraction;
+\item universal contraction across sites, devices, or sidecar families;
+\item any change to the three-state transition law.
+\end{itemize}
+
+Therefore the correct label remains \texttt{operational conjecture}.

@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Site/device qualification contract for pilot-facing harmonization evidence. Classification only; no numeric correction contract is implied.",
+  "x_schema_dialect_policy": {
+    "policy_version": "schema-dialect-and-naming-normalization-v1",
+    "mode": "bilingual_schema_policy",
+    "policy_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+    "dialect_role": "pilot_visit_runtime_compat_contract"
+  },
+  "title": "SiteDeviceQualificationV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "site_id",
+    "qualification_record_id",
+    "protocol_id",
+    "review_date",
+    "reviewer_role",
+    "site_protocol_status",
+    "canonical_measurement_sequence",
+    "qualified_devices",
+    "harmonization_records"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "site-device-qualification-v1"
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualification_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewer_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_protocol_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    },
+    "operator_training_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "complete",
+        "partial",
+        "not_started",
+        "unknown",
+        null
+      ]
+    },
+    "canonical_measurement_sequence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_role",
+          "expected_order"
+        ],
+        "properties": {
+          "device_role": {
+            "type": "string",
+            "enum": [
+              "axial_length",
+              "refraction",
+              "keratometry"
+            ]
+          },
+          "expected_order": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "qualified_devices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_role",
+          "manufacturer",
+          "model",
+          "software_version",
+          "site_device_id",
+          "qualification_status",
+          "calibration_date",
+          "serial_hash"
+        ],
+        "properties": {
+          "device_role": {
+            "type": "string",
+            "enum": [
+              "axial_length",
+              "refraction",
+              "keratometry"
+            ]
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "software_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "site_device_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualification_status": {
+            "type": "string",
+            "enum": [
+              "qualified_same_stack",
+              "qualified_after_software_review",
+              "provisional_review_only",
+              "not_qualified"
+            ]
+          },
+          "calibration_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "serial_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "harmonization_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "device_role",
+          "previous_site_device_id",
+          "current_site_device_id",
+          "harmonization_status",
+          "evidence_ref",
+          "local_numeric_correction_available"
+        ],
+        "properties": {
+          "device_role": {
+            "type": "string",
+            "enum": [
+              "axial_length",
+              "refraction",
+              "keratometry"
+            ]
+          },
+          "previous_site_device_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current_site_device_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "harmonization_status": {
+            "type": "string",
+            "enum": [
+              "harmonized_cross_stack",
+              "mixed_unharmonized"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_numeric_correction_available": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "notes_deidentified": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

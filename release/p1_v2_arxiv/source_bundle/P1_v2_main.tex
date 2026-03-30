@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{needspace}
+\usepackage[strings]{underscore}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\LARGE\bfseries A Deterministic Three-State Digital Twin for Pediatric Axial Myopia: Provenance-Aware Observation, Set-Valued Inference, and Model-Conditioned Scenario Analysis\par}
+\vspace{1.0cm}
+{\large Carolina Picotti\\Hospital Santa B\'arbara, Puertollano, Spain\par}
+\vspace{0.3cm}
+{\large Mariano Milla\~nanco\\Universidad de Sevilla, Seville, Spain\par}
+\vspace{0.7cm}
+{\normalsize Corresponding author: Mariano Milla\~nanco (\texttt{marmilfer@alum.us.es})\par}
+\vspace{0.6cm}
+{\normalsize Manuscript status: \texttt{P1_v2} working source, not for external submission.\par}
+{\normalsize Scientific boundary: research-only, non-clinical, non-causal.\par}
+\vspace{0.8cm}
+{\small Companion artifact note: this manuscript is accompanied by governed companion artifacts covering software metadata, credibility and release posture, prior lineage, and bounded pilot/multimodal policy surfaces. These materials support reproducibility and claim-boundary auditability, but they do not imply DOI-backed archiving, validated software, or clinical readiness.\par}
+\end{titlepage}
+
+\input{sections/01_abstract.tex}
+\input{sections/02_introduction_scope.tex}
+\input{sections/03_canonical_state_space.tex}
+\input{sections/04_observation_treatment_semantics.tex}
+\input{sections/05_inferential_boundary.tex}
+\input{sections/06_scenarios_multimodal_boundary.tex}
+\input{sections/07_falsifiability_limitations.tex}
+\input{sections/08_discussion.tex}
+\input{sections/09_software_companion.tex}
+
+\appendix
+\input{sections/10_appendix_proofs.tex}
+\input{sections/11_appendix_artifacts.tex}
+\input{sections/12_appendix_crosswalk.tex}
+\input{sections/13_references.tex}
+
+\end{document}

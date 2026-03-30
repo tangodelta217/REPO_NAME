@@ -1,0 +1,53 @@
+{
+  "contract_version": "field-aliases-v1",
+  "policy_doc": "docs/implementation/NAMING_AND_ALIAS_POLICY_v1.md",
+  "adr_doc": "docs/adr/ADR-0011-schema-dialect-and-naming-normalization.md",
+  "aliases_by_scope": {
+    "parameter_names": {
+      "xi": {
+        "deprecated_aliases": [
+          "response_gain_mm_per_month"
+        ],
+        "unit": "mm/month",
+        "status": "deprecated_legacy_alias"
+      },
+      "kappa_N": {
+        "deprecated_aliases": [
+          "optical_nuisance_scale_D"
+        ],
+        "unit": "D",
+        "status": "deprecated_legacy_alias"
+      },
+      "beta_C": {
+        "deprecated_aliases": [
+          "beta_C_signature"
+        ],
+        "unit": "dimensionless",
+        "status": "deprecated_legacy_alias"
+      },
+      "beta_N": {
+        "deprecated_aliases": [
+          "beta_N_signature"
+        ],
+        "unit": "dimensionless",
+        "status": "deprecated_legacy_alias"
+      }
+    },
+    "patient_input_environment_context": {
+      "environment_context.outdoor_time_band": {
+        "deprecated_aliases": [
+          "outdoor_hours_per_day_band"
+        ],
+        "status": "accepted_deprecated_input_alias",
+        "passthrough_only": true
+      },
+      "environment_context.near_work_band": {
+        "deprecated_aliases": [
+          "nearwork_hours_per_day_band"
+        ],
+        "status": "accepted_deprecated_input_alias",
+        "passthrough_only": true
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# P1 Source Map
+
+## Purpose
+
+Map each major manuscript section to the artifacts that govern wording, evidence type, and claim scope after source-pack integration.
+
+| manuscript section | primary repo source | secondary repo source | external framing source | support sufficiency | notes |
+|---|---|---|---|---|---|
+| Abstract | `papers/paper1/manuscript/P1_MASTER.md` | `papers/paper1/manuscript/P1_ABSTRACT.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md`; `docs/paper1/PAPER1_SOURCE_SPINE_v1.md` | `sufficient for conservative foundational framing` | keep unstructured and non-validating tone |
+| Introduction | `papers/paper1/manuscript/P1_MASTER.md` | `docs/research/PAPER_1_THEORY.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md`; `papers/common/research/MYOPIA_SOURCEPACK_CLAIMS_MATRIX_v1.md` | `sufficient` | use pediatric burden and boundary language without drifting into validation |
+| Clinical problem and intended use | `docs/research/PAPER_1_THEORY.md` | `docs/paper1/PAPER1_CLOSEOUT_PACKAGE_v1.md` | `docs/paper1/PAPER1_SOURCE_SPINE_v1.md` | `sufficient` | intended non-use must remain explicit |
+| Epidemiology, burden, and windows of intervention | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `papers/common/research/MYOPIA_SOURCEPACK_CLAIMS_MATRIX_v1.md` | Liang 2025; IMI Impact of Myopia; IMI risk/prevention framing | `sufficient` | keep pediatric-specific framing and preserve heterogeneity |
+| High myopia as a risk state, not pathologic myopia | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md` | IMI Defining and Classifying Myopia; IMI Pathologic Myopia | `sufficient` | do not collapse risk state into structural disease |
+| Axial length as the primary structural endpoint | `spec/MATH_MODEL_v1.md`; `docs/adr/ADR-0001-primary-endpoint-axial-length.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | IMI trials/instrumentation; IMI instrumentation 2025; CLEERE AL framing | `sufficient` | AL primary, SE secondary, no superiority rhetoric |
+| Normative axial-length framing | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `spec/POPULATION_LAYER_v1.md` | CLEERE AL percentiles; Tideman 2018 curves | `sufficient with conservative wording` | percentiles are contextual, not universal thresholds |
+| Intervention landscape and heterogeneity of response | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `papers/common/research/MYOPIA_SOURCEPACK_CLAIMS_MATRIX_v1.md` | Cochrane 2025; IMI Interventions 2025 | `sufficient` | use to justify control-space breadth, not therapeutic ranking |
+| Measurement and instrumentation | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `spec/MATH_MODEL_v1.md`; `docs/clinical/CLINICAL_PROTOCOL_v1.md` | IMI trials/instrumentation; cycloplegia and device literature | `sufficient` | preserve observation-versus-state distinction |
+| Positioning against calculators and prior models | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `docs/paper1/PAPER1_SOURCE_SPINE_v1.md` | BHVI; PreMO; CLEERE onset context | `sufficient with conservative wording` | scope-and-representation distinction only, no superiority claim |
+| Why a deterministic digital twin | `spec/MATH_MODEL_v1.md` | `docs/adr/ADR-0002-deterministic-state-space-core.md` | `docs/paper1/PAPER1_SOURCE_SPINE_v1.md` | `sufficient` | design claim, not physiological law |
+| Canonical state-space specification | `spec/MATH_MODEL_v1.md` | `docs/adr/ADR-0004-minimal-publicable-dynamics.md` | `none required` | `sufficient` | primary canon section |
+| Observation and control semantics | `spec/MATH_MODEL_v1.md` | `spec/INFERENCE_SPEC_v1.md`; `docs/clinical/CLINICAL_PROTOCOL_v1.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `sufficient` | avoid causal reading of controls or observations |
+| Population layer as frozen operating point | `spec/POPULATION_LAYER_v1.md` | `docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `sufficient` | explicitly non-normative and non-efficacy-reading |
+| Inference boundary by regimes A/B/C/D | `spec/INFERENCE_SPEC_v1.md` | `docs/adr/ADR-0005-inference-tiering-by-data-regime.md` | TRIPOD+AI as framing only | `sufficient` | boundary only, not validation |
+| Counterfactual semantics as model-conditioned | `docs/research/PAPER_1_THEORY.md` | `spec/INFERENCE_SPEC_v1.md`; `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md` | prediction-versus-causality methodology; PROBAST+AI as caution only | `sufficient` | no causal language |
+| Claims permitted / claims not permitted | `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md` | `papers/common/research/MYOPIA_SOURCEPACK_CLAIMS_MATRIX_v1.md` | `docs/paper1/PAPER1_SOURCE_SPINE_v1.md` | `sufficient` | use ledger and claims matrix as wording ceiling |
+| Discussion | `papers/paper1/manuscript/P1_MASTER.md` | `docs/research/PAPER_1_THEORY.md`; `docs/paper1/PAPER1_CLOSEOUT_PACKAGE_v1.md` | `papers/paper1/sources/P1_SOURCEPACK_EVIDENCE_v1.md` | `sufficient` | emphasize contribution and non-use together |
+| Limitations and falsifiers | `docs/research/PAPER_1_THEORY.md` | `docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md`; `spec/INFERENCE_SPEC_v1.md` | `papers/common/research/MYOPIA_SOURCEPACK_CLAIMS_MATRIX_v1.md` | `sufficient` | do not convert limits into new empirical analysis |
+| References | `papers/paper1/manuscript/P1_MASTER.md` | `papers/paper1/sources/P1_REFERENCE_GAP_AUDIT.md`; `papers/common/REFERENCE_POLICY.md` | `public primary sources only` | `partial for journal-style completeness` | final human reference pass still required |

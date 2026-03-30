@@ -1,0 +1,110 @@
+{
+  "contract_version": "release-gate-registry-v1",
+  "scope": "v1_public_reporting_and_paper2_release_governance",
+  "public_output_statuses": {
+    "supported": {
+      "truth_status": "design_choice",
+      "description": "Output is supportable under current provenance, regime, set-valued support, and abstention-aware rules.",
+      "individualized_ranking_allowed": true
+    },
+    "low_confidence": {
+      "truth_status": "design_choice",
+      "description": "Output may be shown with warnings, but uncertainty or support gaps prevent fully supported interpretation.",
+      "individualized_ranking_allowed": false
+    },
+    "unsupported_for_individual_fit": {
+      "truth_status": "design_choice",
+      "description": "Regime or evidence structure does not support individual structural fitting or ranking.",
+      "individualized_ranking_allowed": false
+    },
+    "data_quality_blocked": {
+      "truth_status": "design_choice",
+      "description": "Observation provenance or quality blockers prevent canonical structural use.",
+      "individualized_ranking_allowed": false
+    }
+  },
+  "data_quality_blockers": [
+    "age_unavailable_without_date_of_birth",
+    "cycloplegia_incomplete",
+    "device_metadata_incomplete",
+    "device_role_coverage_incomplete",
+    "measurement_order_missing",
+    "mixed_device_without_harmonization",
+    "noncanonical_refraction",
+    "operator_metadata_missing",
+    "ortho_k_optical_contamination",
+    "software_version_missing",
+    "time_of_day_missing",
+    "visit_spacing_below_one_month",
+    "washout_incomplete"
+  ],
+  "non_individual_regimes": [
+    "A",
+    "B"
+  ],
+  "individual_ranking_requirements": {
+    "truth_status": "design_choice",
+    "required_public_status": "supported",
+    "required_fit_support_status": "supported",
+    "required_set_valued_support_status": "supported",
+    "required_robust_counterfactual_status": "evaluable",
+    "required_ranking_basis": "axial_length_primary",
+    "forbidden_regimes": [
+      "A",
+      "B"
+    ],
+    "threshold_policy_note": "No clinical superiority threshold is frozen here; release ranking requires support semantics only."
+  },
+  "paper2_artifact_release": {
+    "truth_status": "design_choice",
+    "release_contract_id": "paper2.release.v1",
+    "release_contract_version": "paper2-release-v1",
+    "required_acceptance_snapshot_contract_version": "paper2-acceptance-snapshot-v1",
+    "required_collection_contract_version": "paper2-acceptance-input-collection-v1",
+    "required_lineage_contract_version": "paper2-acceptance-lineage-v1",
+    "required_warning": "research_use_only_unapproved_pending_governance_not_validated_for_care",
+    "required_bundle_slots": [
+      "analysis_bundle",
+      "ranking_bundle",
+      "synthetic_recovery_bundle"
+    ],
+    "required_root_artifacts": [
+      "paper2_acceptance_input_manifest.json",
+      "paper2_acceptance_lineage_manifest.json",
+      "paper2_acceptance_snapshot.json",
+      "paper2_acceptance_table.csv",
+      "paper2_threshold_note.md",
+      "paper2_release_manifest.json"
+    ],
+    "legacy_flat_fallback_release_eligible": false,
+    "threshold_state": "provisional_design_decision_until_governance_freeze"
+  },
+  "mandatory_provenance_fields": {
+    "prior_traceability_entry": [
+      "parameter_name",
+      "json_pointer",
+      "units",
+      "truth_status",
+      "why_frozen_now",
+      "uncertainty_note"
+    ],
+    "fit_output": [
+      "fit_support_status",
+      "set_valued_support_status",
+      "low_confidence_reasons",
+      "provenance_warnings"
+    ],
+    "counterfactual_output": [
+      "final_status",
+      "warnings_and_disclaimers",
+      "ranking_basis",
+      "set_valued_fit_summary"
+    ],
+    "paper2_release": [
+      "warning",
+      "collection_contract_version",
+      "lineage_contract_version",
+      "release_contract_version"
+    ]
+  }
+}

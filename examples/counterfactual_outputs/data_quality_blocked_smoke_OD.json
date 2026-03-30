@@ -1,0 +1,202 @@
+{
+  "contract_version": "counterfactual-output-contract-v1",
+  "counterfactual_scenarios": [],
+  "eye": "OD",
+  "fit_summary": null,
+  "fitted_or_fixed_parameters": {
+    "child_level": [],
+    "frozen_population": [
+      {
+        "name": "beta_c_library_key",
+        "status": "frozen_population",
+        "unit": "label",
+        "value": "class_agnostic_default"
+      },
+      {
+        "absolute_clinical_efficacy_claim": false,
+        "interpretation_guardrail": "relative_signature_only_not_absolute_clinical_efficacy",
+        "name": "beta_C",
+        "status": "frozen_population",
+        "unit": "dimensionless",
+        "value": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.25
+        ]
+      },
+      {
+        "absolute_clinical_efficacy_claim": false,
+        "interpretation_guardrail": "direct_optical_channel_not_structural_efficacy",
+        "name": "beta_N",
+        "status": "frozen_population",
+        "unit": "dimensionless",
+        "value": [
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "observed_data": [
+    {
+      "adherence_effective": null,
+      "age_years": 8.9995,
+      "axial_length_mm": 23.2,
+      "cycloplegia_status": "partial",
+      "environment_context": {
+        "light_exposure_context": "mixed_school_day",
+        "near_work_band": "1-2",
+        "normalization_flags": [],
+        "outdoor_time_band": "2-3",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "keratometry_D": 43.0,
+      "months_from_baseline": 0.0,
+      "observational_quality_flags": [
+        "cycloplegia_incomplete",
+        "device_metadata_recorded",
+        "measurement_order_recorded",
+        "noncanonical_refraction",
+        "operator_recorded",
+        "software_version_recorded",
+        "time_of_day_recorded"
+      ],
+      "refraction_class": "noncanonical",
+      "spherical_equivalent_D": -0.7,
+      "treatment_class": "observation",
+      "visit_index": 0
+    },
+    {
+      "adherence_effective": null,
+      "age_years": 9.497799,
+      "axial_length_mm": 23.320041,
+      "cycloplegia_status": "partial",
+      "environment_context": {
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "near_work_band": "2-4",
+        "normalization_flags": [],
+        "outdoor_time_band": "1-2",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "keratometry_D": 43.0,
+      "months_from_baseline": 5.979589,
+      "observational_quality_flags": [
+        "cycloplegia_incomplete",
+        "device_metadata_recorded",
+        "measurement_order_recorded",
+        "noncanonical_refraction",
+        "operator_recorded",
+        "software_version_recorded",
+        "time_of_day_recorded"
+      ],
+      "refraction_class": "noncanonical",
+      "spherical_equivalent_D": -0.850051,
+      "treatment_class": "observation",
+      "visit_index": 1
+    },
+    {
+      "adherence_effective": 1.0,
+      "age_years": 10.001574,
+      "axial_length_mm": 23.424758,
+      "cycloplegia_status": "partial",
+      "environment_context": {
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "near_work_band": "2-4",
+        "normalization_flags": [],
+        "outdoor_time_band": "1-2",
+        "school_intensity_proxy": "standard_school_term"
+      },
+      "keratometry_D": 43.0,
+      "months_from_baseline": 12.024888,
+      "observational_quality_flags": [
+        "cycloplegia_incomplete",
+        "device_metadata_recorded",
+        "measurement_order_recorded",
+        "noncanonical_refraction",
+        "operator_recorded",
+        "software_version_recorded",
+        "time_of_day_recorded"
+      ],
+      "refraction_class": "noncanonical",
+      "spherical_equivalent_D": -1.062291,
+      "treatment_class": "atropine",
+      "visit_index": 2
+    },
+    {
+      "adherence_effective": 1.0,
+      "age_years": 10.497135,
+      "axial_length_mm": 23.513562,
+      "cycloplegia_status": "partial",
+      "environment_context": {
+        "light_exposure_context": "mostly_indoor_with_outdoor_breaks",
+        "near_work_band": ">4",
+        "normalization_flags": [],
+        "outdoor_time_band": "1-2",
+        "school_intensity_proxy": "exam_period_high_load"
+      },
+      "keratometry_D": 43.0,
+      "months_from_baseline": 17.971622,
+      "observational_quality_flags": [
+        "cycloplegia_incomplete",
+        "device_metadata_recorded",
+        "measurement_order_recorded",
+        "noncanonical_refraction",
+        "operator_recorded",
+        "software_version_recorded",
+        "time_of_day_recorded"
+      ],
+      "refraction_class": "noncanonical",
+      "spherical_equivalent_D": -1.173777,
+      "treatment_class": "atropine",
+      "visit_index": 3
+    }
+  ],
+  "output_scope": "model_conditioned_non_causal",
+  "patient_id": "smoke-abstain-noncanonical-001",
+  "ranking": {
+    "basis": "axial_length_primary",
+    "co_reported_secondary_output": "spherical_equivalent_secondary",
+    "excluded_from_default_ranking": [],
+    "individualized_ranking_emitted": false,
+    "ordered_scenarios": [],
+    "preview_order_not_for_individual_ranking": [],
+    "ranked_rows": [],
+    "robust_counterfactual_reasons": [],
+    "robust_counterfactual_status": "abstain"
+  },
+  "regime_detected": "D",
+  "status": "data_quality_blocked",
+  "traceability": {
+    "counterfactual_runner": "src/myopia_twin/counterfactual/runner.py::run_model_conditioned_counterfactuals",
+    "markdown_renderer": "src/myopia_twin/reporting/render_markdown.py::render_counterfactual_output_markdown",
+    "observed_data": "src/myopia_twin/reporting/output_contract.py::_observed_data",
+    "robust_ranking": "src/myopia_twin/analysis/robust_ranking.py::run_robust_counterfactual_ranking",
+    "set_valued_basis": "src/myopia_twin/inference/feasible_set.py::fit_feasible_set"
+  },
+  "unsupported_reason": "cycloplegia_incomplete",
+  "warnings_and_disclaimers": {
+    "disclaimers": [
+      "research_use_only_not_for_clinical_decision_making",
+      "outputs_are_model_conditioned_not_causal_effect_estimates",
+      "ranking_basis_is_axial_length_primary_with_SE_co_reported_only",
+      "beta_C_is_a_relative_signature_not_absolute_clinical_efficacy",
+      "orthokeratology_SE_can_include_a_direct_optical_or_corneal_component",
+      "experimental_modalities_are_excluded_from_individualized_ranking_by_default"
+    ],
+    "identifiability_warnings": [],
+    "low_confidence_reasons": [
+      "cycloplegia_incomplete",
+      "noncanonical_refraction"
+    ],
+    "non_identifiability_causes": [
+      "cycloplegia_incomplete",
+      "noncanonical_refraction"
+    ],
+    "provenance_warnings": []
+  }
+}

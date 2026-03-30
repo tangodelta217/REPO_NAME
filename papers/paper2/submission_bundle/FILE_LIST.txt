@@ -1,0 +1,41 @@
+P2_ABSTRACT.md <- papers/paper2/manuscript/P2_ABSTRACT.md
+P2_CAPTIONS.md <- papers/paper2/figures/P2_CAPTIONS.md
+P2_CLAIM_TO_SOURCE_MAP.md <- papers/paper2/sources/P2_CLAIM_TO_SOURCE_MAP.md
+P2_COVER_LETTER.md <- papers/paper2/manuscript/P2_COVER_LETTER.md
+P2_DATA_CODE_AVAILABILITY_DRAFT.md <- papers/paper2/submission/P2_DATA_CODE_AVAILABILITY_DRAFT.md
+P2_DISCLOSURES.md <- papers/paper2/submission/P2_DISCLOSURES.md
+P2_ETHICS_GOVERNANCE_DRAFT.md <- papers/paper2/submission/P2_ETHICS_GOVERNANCE_DRAFT.md
+P2_FIGURE_INVENTORY.md <- papers/paper2/figures/P2_FIGURE_INVENTORY.md
+P2_FIGURE_TABLE_SELECTION.md <- papers/paper2/figures/P2_FIGURE_TABLE_SELECTION.md
+P2_GRAPHICAL_ABSTRACT_NOTES.md <- papers/paper2/manuscript/P2_GRAPHICAL_ABSTRACT_NOTES.md
+P2_HUMAN_INPUTS_FORM.md <- papers/paper2/submission/P2_HUMAN_INPUTS_FORM.md
+P2_JOURNAL_ADAPTATION.md <- papers/paper2/submission/P2_JOURNAL_ADAPTATION.md
+P2_MASTER.md <- papers/paper2/manuscript/P2_MASTER.md
+P2_REFERENCE_GAP_AUDIT.md <- papers/paper2/sources/P2_REFERENCE_GAP_AUDIT.md
+P2_REFERENCE_STYLE_NOTES.md <- papers/paper2/sources/P2_REFERENCE_STYLE_NOTES.md
+P2_RESPONSE_TO_REVIEWERS_SEED.md <- papers/paper2/submission/P2_RESPONSE_TO_REVIEWERS_SEED.md
+P2_SOURCE_MAP.md <- papers/paper2/sources/P2_SOURCE_MAP.md
+P2_SUBMISSION_ASSEMBLY_PLAN.md <- papers/paper2/figures/P2_SUBMISSION_ASSEMBLY_PLAN.md
+P2_TABLE_INVENTORY.md <- papers/paper2/figures/P2_TABLE_INVENTORY.md
+P2_TITLE_PAGE.md <- papers/paper2/manuscript/P2_TITLE_PAGE.md
+README.md <- papers/paper2/README.md
+common/AI_USE_DISCLOSURE.md <- papers/common/AI_USE_DISCLOSURE.md
+common/CROSS_PAPER_BOUNDARY_CHECK.md <- papers/common/CROSS_PAPER_BOUNDARY_CHECK.md
+common/CROSS_PAPER_TERMINOLOGY.md <- papers/common/CROSS_PAPER_TERMINOLOGY.md
+common/FIGURE_STYLE_GUIDE.md <- papers/common/FIGURE_STYLE_GUIDE.md
+common/FINAL_SUBMISSION_AUDIT.md <- papers/common/FINAL_SUBMISSION_AUDIT.md
+common/HUMAN_INPUTS_PACKET.md <- papers/common/HUMAN_INPUTS_PACKET.md
+common/JOURNAL_TARGET_MATRIX.md <- papers/common/JOURNAL_TARGET_MATRIX.md
+common/REFERENCE_POLICY.md <- papers/common/REFERENCE_POLICY.md
+common/REPO_RELEASE_AND_AVAILABILITY_PACKET.md <- papers/common/REPO_RELEASE_AND_AVAILABILITY_PACKET.md
+common/SUBMISSION_MASTER_CHECKLIST.md <- papers/common/SUBMISSION_MASTER_CHECKLIST.md
+
+# Final staged figure/table assets
+# none
+
+# Expected but not staged final assets
+# Figure 2 <- missing final exported file
+# Figure 3 <- missing final exported file
+# Figure 4 <- missing final exported file
+# Figure 5 <- missing final exported file
+# Table 4 <- missing final exported file

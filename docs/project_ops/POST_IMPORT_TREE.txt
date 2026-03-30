@@ -1,0 +1,150 @@
+POST-IMPORT TREE
+Generated: 2026-03-21 20:36:09 CET
+
+## spec
+spec
+spec/INFERENCE_SPEC_v1.md
+spec/MASTER_SPEC_v0.md
+spec/MATH_MODEL_v1.md
+spec/POPULATION_LAYER_v1.md
+
+## docs
+docs
+docs/adr
+docs/adr/ADR-0001-primary-endpoint-axial-length.md
+docs/adr/ADR-0002-deterministic-state-space-core.md
+docs/adr/ADR-0003-eye-as-unit-monthly-grid.md
+docs/adr/ADR-0004-minimal-publicable-dynamics.md
+docs/adr/ADR-0005-inference-tiering-by-data-regime.md
+docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md
+docs/backlog
+docs/backlog/BACKLOG_30_DIAS.md
+docs/implementation
+docs/implementation/README.md
+docs/project_ops
+docs/project_ops/CODEX_CLI_START.md
+docs/project_ops/NON_BLOCKING_PENDING_ARTIFACTS.md
+docs/project_ops/POST_IMPORT_TREE.txt
+docs/project_ops/ZIP_IMPORT_REPORT.md
+docs/research
+docs/research/PAPER_1_THEORY.md
+docs/research/PAPER_2_IDENTIFIABILITY.md
+docs/research/PAPER_3_PILOT.md
+
+## docs/adr
+docs/adr
+docs/adr/ADR-0001-primary-endpoint-axial-length.md
+docs/adr/ADR-0002-deterministic-state-space-core.md
+docs/adr/ADR-0003-eye-as-unit-monthly-grid.md
+docs/adr/ADR-0004-minimal-publicable-dynamics.md
+docs/adr/ADR-0005-inference-tiering-by-data-regime.md
+docs/adr/ADR-0006-frozen-population-layer-and-relative-treatment-signatures.md
+
+## docs/research
+docs/research
+docs/research/PAPER_1_THEORY.md
+docs/research/PAPER_2_IDENTIFIABILITY.md
+docs/research/PAPER_3_PILOT.md
+
+## docs/project_ops
+docs/project_ops
+docs/project_ops/CODEX_CLI_START.md
+docs/project_ops/NON_BLOCKING_PENDING_ARTIFACTS.md
+docs/project_ops/POST_IMPORT_TREE.txt
+docs/project_ops/ZIP_IMPORT_REPORT.md
+
+## data
+data
+data/priors
+data/priors/frozen_population_v1.json
+data/README.md
+data/schemas
+data/schemas/patient_longitudinal.schema.json
+data/synthetic
+data/synthetic/README.md
+
+## data/priors
+data/priors
+data/priors/frozen_population_v1.json
+
+## data/schemas
+data/schemas
+data/schemas/patient_longitudinal.schema.json
+
+## src
+src
+src/myopia_twin
+src/myopia_twin/config.py
+src/myopia_twin/domain
+src/myopia_twin/domain/types.py
+src/myopia_twin/evaluation
+src/myopia_twin/evaluation/metrics.py
+src/myopia_twin/inference
+src/myopia_twin/inference/fit_individual.py
+src/myopia_twin/inference/reduced_model.py
+src/myopia_twin/__init__.py
+src/myopia_twin/model
+src/myopia_twin/model/analysis.py
+src/myopia_twin/model/dynamics.py
+src/myopia_twin/model/minimal.py
+src/myopia_twin/model/observation.py
+src/myopia_twin/model/state.py
+src/myopia_twin/population
+src/myopia_twin/population/frozen.py
+src/myopia_twin/population/__init__.py
+src/myopia_twin/simulation
+src/myopia_twin/simulation/simulate.py
+src/myopia_twin/treatment
+src/myopia_twin/treatment/ontology.py
+
+## src/myopia_twin
+src/myopia_twin
+src/myopia_twin/config.py
+src/myopia_twin/domain
+src/myopia_twin/domain/types.py
+src/myopia_twin/evaluation
+src/myopia_twin/evaluation/metrics.py
+src/myopia_twin/inference
+src/myopia_twin/inference/fit_individual.py
+src/myopia_twin/inference/reduced_model.py
+src/myopia_twin/__init__.py
+src/myopia_twin/model
+src/myopia_twin/model/analysis.py
+src/myopia_twin/model/dynamics.py
+src/myopia_twin/model/minimal.py
+src/myopia_twin/model/observation.py
+src/myopia_twin/model/state.py
+src/myopia_twin/population
+src/myopia_twin/population/frozen.py
+src/myopia_twin/population/__init__.py
+src/myopia_twin/simulation
+src/myopia_twin/simulation/simulate.py
+src/myopia_twin/treatment
+src/myopia_twin/treatment/ontology.py
+
+## tests
+tests
+tests/test_minimal_model.py
+tests/test_observability_analysis.py
+tests/test_observation.py
+tests/test_population_layer.py
+tests/test_simulation.py
+
+## prompts
+prompts
+prompts/chatgpt_project
+prompts/chatgpt_project/REVIEWER_PROMPT.txt
+prompts/codex_cli
+prompts/codex_cli/01_gap_audit_prompt.txt
+prompts/codex_cli/02_paper2_simulations_prompt.txt
+prompts/codex_cli/03_constrained_fit_prompt.txt
+
+## prompts/codex_cli
+prompts/codex_cli
+prompts/codex_cli/01_gap_audit_prompt.txt
+prompts/codex_cli/02_paper2_simulations_prompt.txt
+prompts/codex_cli/03_constrained_fit_prompt.txt
+
+## prompts/chatgpt_project
+prompts/chatgpt_project
+prompts/chatgpt_project/REVIEWER_PROMPT.txt

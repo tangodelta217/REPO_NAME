@@ -1,0 +1,245 @@
+{
+  "contract_version": "p1-ancillary-manifest-v1",
+  "built_at": "2026-03-29T15:37:04Z",
+  "paper_id": "P1",
+  "pack_purpose": "arxiv_ready_companion_or_ancillary_bundle",
+  "source_index_path": "data/contracts/p1_artifact_index_v1.json",
+  "included_artifact_count": 29,
+  "excluded_artifact_count": 7,
+  "copied_artifacts": [
+    {
+      "artifact_id": "P1_THEORY_BACKBONE",
+      "category": "paper1_backbone",
+      "source_path": "docs/research/PAPER_1_THEORY.md",
+      "copied_to": "contents/docs/research/PAPER_1_THEORY.md"
+    },
+    {
+      "artifact_id": "P1_CLAIMS_LEDGER",
+      "category": "paper1_claim_boundary",
+      "source_path": "docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md",
+      "copied_to": "contents/docs/paper1/PAPER1_CLAIMS_LEDGER_v1.md"
+    },
+    {
+      "artifact_id": "P1_FREEZE_MANIFEST",
+      "category": "paper1_freeze_boundary",
+      "source_path": "docs/paper1/PAPER1_FREEZE_MANIFEST_v1.md",
+      "copied_to": "contents/docs/paper1/PAPER1_FREEZE_MANIFEST_v1.md"
+    },
+    {
+      "artifact_id": "P1_RELEASE_CHECKLIST",
+      "category": "paper1_release_boundary",
+      "source_path": "docs/paper1/PAPER1_RELEASE_CHECKLIST_v1.md",
+      "copied_to": "contents/docs/paper1/PAPER1_RELEASE_CHECKLIST_v1.md"
+    },
+    {
+      "artifact_id": "P1_SOURCE_SPINE",
+      "category": "paper1_source_boundary",
+      "source_path": "docs/paper1/PAPER1_SOURCE_SPINE_v1.md",
+      "copied_to": "contents/docs/paper1/PAPER1_SOURCE_SPINE_v1.md"
+    },
+    {
+      "artifact_id": "P1_ARXIV_SOURCE_BUNDLE_INVENTORY",
+      "category": "paper1_submission_support",
+      "source_path": "preprints/arxiv_p1/P1_ARXIV_SOURCE_BUNDLE_INVENTORY.md",
+      "copied_to": "contents/preprints/arxiv_p1/P1_ARXIV_SOURCE_BUNDLE_INVENTORY.md"
+    },
+    {
+      "artifact_id": "SOFTWARE_METADATA_PACK",
+      "category": "software_metadata",
+      "source_path": "docs/implementation/RESEARCH_SOFTWARE_METADATA_PACK_v1.md",
+      "copied_to": "contents/docs/implementation/RESEARCH_SOFTWARE_METADATA_PACK_v1.md"
+    },
+    {
+      "artifact_id": "CITATION_CFF",
+      "category": "software_metadata",
+      "source_path": "CITATION.cff",
+      "copied_to": "contents/CITATION.cff"
+    },
+    {
+      "artifact_id": "CODEMETA",
+      "category": "software_metadata",
+      "source_path": "codemeta.json",
+      "copied_to": "contents/codemeta.json"
+    },
+    {
+      "artifact_id": "ARCHIVE_READINESS",
+      "category": "archive_boundary",
+      "source_path": "docs/implementation/ARCHIVE_AND_DOI_READINESS_v1.md",
+      "copied_to": "contents/docs/implementation/ARCHIVE_AND_DOI_READINESS_v1.md"
+    },
+    {
+      "artifact_id": "CREDIBILITY_EVIDENCE_PACK",
+      "category": "governance",
+      "source_path": "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
+      "copied_to": "contents/docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md"
+    },
+    {
+      "artifact_id": "CREDIBILITY_EVIDENCE_INDEX",
+      "category": "governance_machine_readable",
+      "source_path": "data/contracts/credibility_evidence_index_v1.json",
+      "copied_to": "contents/data/contracts/credibility_evidence_index_v1.json"
+    },
+    {
+      "artifact_id": "RELEASE_POSTURE",
+      "category": "governance_machine_readable",
+      "source_path": "data/contracts/release_posture_status_v1.json",
+      "copied_to": "contents/data/contracts/release_posture_status_v1.json"
+    },
+    {
+      "artifact_id": "CONTEXT_OF_USE_REGISTRY",
+      "category": "governance_machine_readable",
+      "source_path": "data/contracts/context_of_use_registry_v1.json",
+      "copied_to": "contents/data/contracts/context_of_use_registry_v1.json"
+    },
+    {
+      "artifact_id": "PRIOR_LINEAGE_POPULATION",
+      "category": "prior_lineage",
+      "source_path": "data/priors/frozen_population_v1_lineage.json",
+      "copied_to": "contents/data/priors/frozen_population_v1_lineage.json"
+    },
+    {
+      "artifact_id": "PRIOR_LINEAGE_RUNTIME_TERMS",
+      "category": "prior_lineage",
+      "source_path": "data/priors/frozen_runtime_terms_v1_lineage.json",
+      "copied_to": "contents/data/priors/frozen_runtime_terms_v1_lineage.json"
+    },
+    {
+      "artifact_id": "PAPER2_BUNDLE_CONTRACT",
+      "category": "research_artifact_packaging",
+      "source_path": "docs/implementation/PAPER2_BUNDLE_CONTRACT_v1.md",
+      "copied_to": "contents/docs/implementation/PAPER2_BUNDLE_CONTRACT_v1.md"
+    },
+    {
+      "artifact_id": "PAPER2_ROCRATE_PROFILE",
+      "category": "research_artifact_packaging",
+      "source_path": "docs/implementation/PAPER2_ROCRATE_PROFILE_v1.md",
+      "copied_to": "contents/docs/implementation/PAPER2_ROCRATE_PROFILE_v1.md"
+    },
+    {
+      "artifact_id": "PAPER2_SURFACE_CONFORMANCE",
+      "category": "research_artifact_packaging_machine_readable",
+      "source_path": "data/contracts/paper2_release_surface_conformance_v1.json",
+      "copied_to": "contents/data/contracts/paper2_release_surface_conformance_v1.json"
+    },
+    {
+      "artifact_id": "SITE_DEVICE_QUALIFICATION",
+      "category": "pilot_policy",
+      "source_path": "docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md",
+      "copied_to": "contents/docs/clinical/SITE_DEVICE_QUALIFICATION_v1.md"
+    },
+    {
+      "artifact_id": "PILOT_SITE_STARTER_PACKET",
+      "category": "pilot_policy",
+      "source_path": "docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md",
+      "copied_to": "contents/docs/clinical/PILOT_SITE_STARTER_PACKET_v1.md"
+    },
+    {
+      "artifact_id": "PILOT_SITE_OPENING_CHECKLIST",
+      "category": "pilot_policy",
+      "source_path": "docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md",
+      "copied_to": "contents/docs/clinical/PILOT_SITE_OPENING_CHECKLIST_v1.md"
+    },
+    {
+      "artifact_id": "CANONICAL_PILOT_FREEZE_POLICY",
+      "category": "pilot_policy",
+      "source_path": "docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md",
+      "copied_to": "contents/docs/clinical/CANONICAL_PILOT_FREEZE_POLICY_v1.md"
+    },
+    {
+      "artifact_id": "MULTIMODAL_GATE_V2",
+      "category": "multimodal_governance",
+      "source_path": "data/contracts/multimodal_translator_gate_status_v2.json",
+      "copied_to": "contents/data/contracts/multimodal_translator_gate_status_v2.json"
+    },
+    {
+      "artifact_id": "MULTIMODAL_GATE_SUPERSESSION_DOC",
+      "category": "multimodal_governance",
+      "source_path": "docs/implementation/MULTIMODAL_TRANSLATOR_GATE_SUPERSESSION_v2.md",
+      "copied_to": "contents/docs/implementation/MULTIMODAL_TRANSLATOR_GATE_SUPERSESSION_v2.md"
+    },
+    {
+      "artifact_id": "MULTIMODAL_TRANSLATOR_EVAL_PROTOCOL",
+      "category": "multimodal_governance",
+      "source_path": "docs/research/MULTIMODAL_TRANSLATOR_EVALUATION_PROTOCOL_v1.md",
+      "copied_to": "contents/docs/research/MULTIMODAL_TRANSLATOR_EVALUATION_PROTOCOL_v1.md"
+    },
+    {
+      "artifact_id": "RELEASE_GATE_CHECK_SCRIPT",
+      "category": "reproducibility_check",
+      "source_path": "scripts/run_release_gate_check.sh",
+      "copied_to": "contents/scripts/run_release_gate_check.sh"
+    },
+    {
+      "artifact_id": "RESEARCH_METADATA_CHECK_SCRIPT",
+      "category": "reproducibility_check",
+      "source_path": "scripts/check_research_metadata.py",
+      "copied_to": "contents/scripts/check_research_metadata.py"
+    },
+    {
+      "artifact_id": "ARCHIVE_READINESS_CHECK_SCRIPT",
+      "category": "reproducibility_check",
+      "source_path": "scripts/check_archive_readiness.py",
+      "copied_to": "contents/scripts/check_archive_readiness.py"
+    }
+  ],
+  "excluded_artifacts": [
+    {
+      "artifact_id": "P1_ARXIV_MAIN_SOURCE",
+      "category": "primary_submission_asset",
+      "path": "preprints/arxiv_p1/P1_ARXIV_MAIN.md",
+      "exclusion_reason": "Primary manuscript source belongs to the paper submission itself, not the ancillary companion pack."
+    },
+    {
+      "artifact_id": "P1_CLOSURE_AUDIT_HISTORICAL",
+      "category": "historical_internal_audit",
+      "path": "docs/paper1/PAPER1_CLOSURE_AUDIT_v1.md",
+      "exclusion_reason": "Historical internal audit is not needed as companion reader material."
+    },
+    {
+      "artifact_id": "P1_FREEZE_GAPS_HISTORICAL",
+      "category": "historical_internal_audit",
+      "path": "docs/paper1/PAPER1_FREEZE_GAPS_v1.md",
+      "exclusion_reason": "Historical gap log is superseded by the frozen Paper 1 package and adds unnecessary editorial noise."
+    },
+    {
+      "artifact_id": "PUBLIC_RELEASE_CANDIDATE_PACKET",
+      "category": "software_release_packaging",
+      "path": "docs/implementation/PUBLIC_RELEASE_CANDIDATE_PACKET_v1.md",
+      "exclusion_reason": "Public software RC packet belongs to software-release packaging, not the Paper 1 companion bundle."
+    },
+    {
+      "artifact_id": "PUBLIC_RELEASE_CANDIDATE_STATUS",
+      "category": "software_release_packaging",
+      "path": "data/contracts/public_release_candidate_status_v1.json",
+      "exclusion_reason": "Machine-readable public software RC status is out of scope for the Paper 1 ancillary bundle."
+    },
+    {
+      "artifact_id": "LEGACY_RC1_MANIFEST",
+      "category": "legacy_non_canonical",
+      "path": "release/research_rc1_manifest.json",
+      "exclusion_reason": "Legacy rc1 material is non-canonical and should not enter the Paper 1 claim surface."
+    },
+    {
+      "artifact_id": "PAPER2_OUTPUT_BUNDLES",
+      "category": "paper2_results",
+      "path": "artifacts/paper2/*",
+      "exclusion_reason": "Paper 1 needs Paper 2 governance contracts, not full synthetic benchmark outputs."
+    }
+  ],
+  "blocked_claims": [
+    "clinical_readiness_or_validation",
+    "clinical_decision_support",
+    "causal_treatment_claims",
+    "clinically_settled_therapeutic_ranking",
+    "validated_multimodal_translator",
+    "doi_already_assigned",
+    "license_already_fixed"
+  ],
+  "research_boundary": [
+    "research_only_companion_material",
+    "no_phi",
+    "no_clinical_outputs_as_validation",
+    "paper2_contracts_included_for_governance_not_for_clinical_evidence",
+    "multimodal_surfaces_remain_research_only_and_non_causal"
+  ]
+}
