@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This document freezes the final editorial and consistency pass applied to `P1_v2`
-through point1 human-review closeout.
+This document freezes the final editorial and consistency work applied to `P1_v2`
+through point3 proof-status editorial freeze.
 
 It is not a scientific changelog for the model.
 It records manuscript-surface closure only.
@@ -13,7 +13,8 @@ It records manuscript-surface closure only.
 - tone and clarity cleanup only;
 - no reopening of equations, priors, inference policy, or claim surface;
 - no new validation, archive, DOI, license, or clinical-readiness facts;
-- no new sections beyond manuscript-supporting checklist/changelog material.
+- no new sections beyond manuscript-supporting checklist/changelog material;
+- no new external references unless they are explicitly cited in the live manuscript source and independently verified.
 
 ## Final Editorial Adjustments
 
@@ -21,8 +22,19 @@ It records manuscript-surface closure only.
 
 - The title page manuscript-status line was tightened from a generic `working source`
   label to:
-  - `final human review completed; submission-freeze candidate created; not yet for external submission pending bibliography hardening and final editorial submission assembly`
-- This keeps the manuscript honest while reflecting that point1 is now closed without promoting external submission readiness.
+  - `final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly`
+- This keeps the manuscript honest while reflecting that point1 and point2 are now closed without promoting external submission readiness.
+
+### Bibliography Hardening
+
+- Added inline citations only where the live manuscript makes external literature claims that require support.
+- Replaced the placeholder references note with a formal `thebibliography` block in `papers/paper1/p1_v2/sections/13_references.tex`.
+- Created the canonical bibliographic source files:
+  - `papers/paper1/sources/P1_REFERENCES_MASTER.bib`
+  - `papers/paper1/sources/P1_REFERENCES_RESOLVED_v1.json`
+  - `papers/paper1/sources/P1_CITATION_CROSSWALK_v1.csv`
+  - `papers/paper1/sources/P1_BIB_HARDENING_AUDIT_v1.md`
+- Updated the source spine and style notes so they reflect the live manuscript rather than a hypothetical future bibliography pass.
 
 ### Proof Appendix
 
@@ -31,6 +43,15 @@ It records manuscript-surface closure only.
 - Proposition 6 heading wording was simplified typographically while preserving the
   same truth label:
   - `operational conjecture`
+
+### Proof Status Editorial Freeze
+
+- Added an explicit editorial-freeze sentence to Appendix A so the live manuscript now states that:
+  - Proposition 1, Proposition 2, and Proposition 4 remain `proved`;
+  - Proposition 3 and Proposition 5 remain `proof sketch`;
+  - Proposition 6 remains `operational conjecture`.
+- Added `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` as the governed closeout record for the proposition-by-proposition decision.
+- Preserved the asymmetry intentionally: point3 closes by freezing unequal proof levels honestly, not by promoting every proposition to theorem status.
 
 ### Crosswalk Appendix
 
@@ -80,10 +101,9 @@ It records manuscript-surface closure only.
 
 ## Human Review Boundary
 
-Point1 is now closed.
+Point1, point2, and point3 are now closed.
 This pass still leaves later editorial/submission items such as:
 
-- bibliography hardening;
 - final editorial submission assembly;
 - platform-side upload actions;
 - archive/public-release facts that remain outside the manuscript closeout.

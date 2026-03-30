@@ -647,6 +647,33 @@ Every future prompt in this repo must:
   - archive/DOI/license/public-URL invention beyond what humans explicitly close;
   - clinical-readiness or validated-software claims.
 
+### P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY
+
+- `goal`: assemble the post-bibliography `P1_v2` submission package from the frozen manuscript and hardened reference surfaces without changing science or inventing external-release facts.
+- `entry_rule`: editorial packaging task only; start from the point1+point2-closed manuscript, keep the bibliography fixed unless a direct metadata error is found, and do not reopen equations, proofs, figures, or claims.
+- `success_rule`:
+  - the manuscript source, reference spine, arXiv bundle, and submission-status contract remain synchronized;
+  - portal-facing asset assembly blockers are either closed or reduced to explicit human decisions;
+  - `data/contracts/p1_manuscript_submission_status_v1.json` remains honest about `external_submission_ready`.
+- `do_not_expand_into`:
+  - new scientific rewrites;
+  - new bibliography research beyond correcting direct metadata mistakes;
+  - DOI/license/public-repository-url invention;
+  - clinical-readiness or validated-software claims.
+
+### P113_P1_PROOF_STATUS_EDITORIAL_FREEZE
+
+- `goal`: close P1 point3 by freezing the final editorial status of Propositions 1--6 across the live manuscript appendix, extended proof surfaces, and submission-status contract without inflating theorem claims.
+- `entry_rule`: proof-surface editorial synchronization only; start from the point1+point2-closed manuscript, do not change equations, bibliography, or scientific claim boundaries, and prefer keeping Proposition 3 and Proposition 5 as sketches and Proposition 6 as an operational conjecture unless stronger support already exists everywhere.
+- `success_rule`:
+  - every proposition has one explicit final status across manuscript and extended proof surfaces;
+  - no surface implies that `proof sketch` is equivalent to `proved` or `theorem`;
+  - the proof-status decision is machine-readable and editorially frozen while `external_submission_ready` remains unchanged.
+- `do_not_expand_into`:
+  - new proofs invented just to equalize theorem status;
+  - bibliography edits or release/archive claim changes;
+  - clinical, causal, identifiability, or deployment overclaim.
+
 ## Reusable Prompt Header
 
 ```text

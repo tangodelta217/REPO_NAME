@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This checklist records repo-local readiness of `P1_v2` after the point1 final human review closeout.
+This checklist records repo-local readiness of `P1_v2` after the point1 final human review closeout, point2 bibliography hardening, and point3 proof-status editorial freeze.
 
 It does not claim journal acceptance readiness, archive closure, or public software release.
 
@@ -28,9 +28,10 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | item | status | note |
 |---|---|---|
 | proof appendix integrated | `READY` | `app:proofs` present and referenced |
+| proof status editorial decision frozen | `READY` | Proposition 1/2/4 remain `proved`, Proposition 3/5 remain `proof sketch`, and Proposition 6 remains `operational conjecture` across manuscript and extended surfaces |
 | artifact availability appendix integrated | `READY` | `app:artifacts` present and referenced |
 | compact claim-artifact crosswalk integrated | `READY` | `app:crosswalk` present and referenced |
-| references section consistent with no-inline-cite posture | `READY` | no invented `.bib`, PMIDs, or DOIs |
+| references section bibliographically hardened | `READY` | live source now uses inline citations plus a formal external reference list with verified metadata only |
 | figure/table numbering coherent in current source | `READY` | tables render sequentially in compiled manuscript; no unresolved appendix references |
 
 ## Availability / Release Boundary
@@ -59,10 +60,11 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 |---|---|---|
 | final human review of manuscript surface completed | `READY` | point1 closeout now freezes the live manuscript source as human-reviewed for the current repo scope |
 | submission-freeze candidate created | `READY` | the packet closes point1 without claiming external submission readiness |
-| bibliography hardening | `OUT_OF_SCOPE_FOR_THIS_PASS` | explicit later editorial step, preserved outside point1 |
+| bibliography hardening | `READY` | live manuscript bibliography now includes only explicitly cited external sources with verified metadata |
+| proof-status editorial decision | `READY` | point3 closes with explicit proposition-by-proposition statuses and no theorem inflation |
 | final editorial submission assembly | `OUT_OF_SCOPE_FOR_THIS_PASS` | portal-facing asset assembly remains a later step |
 | archive/DOI/public software facts | `OUT_OF_SCOPE_FOR_THIS_PASS` | still blocked by external facts outside the manuscript-editing scope |
 
 ## Decision
 
-`P1_v2` has completed point1 final human review and now exists as a submission-freeze candidate, while bibliography hardening and final editorial submission assembly remain outside this pass.
+`P1_v2` has completed point1 final human review, point2 bibliography hardening, and point3 proof-status editorial freeze, while final editorial submission assembly still remains outside this pass.

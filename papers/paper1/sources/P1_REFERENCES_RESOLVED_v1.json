@@ -1,0 +1,179 @@
+{
+  "contract_version": "p1-references-resolved-v1",
+  "generated_on": "2026-03-30",
+  "manuscript_id": "P1_v2",
+  "active_manuscript_reference_route": "inline_cite_plus_manual_thebibliography",
+  "canonical_bibliography_source": "papers/paper1/sources/P1_REFERENCES_MASTER.bib",
+  "total_cited_entries": 5,
+  "resolved_verified_count": 5,
+  "resolved_partial_count": 0,
+  "unresolved_human_check_count": 0,
+  "entries": [
+    {
+      "citation_key": "Wolffsohn2019IMITrials",
+      "status": "resolved_verified",
+      "type": "external_literature",
+      "authors": [
+        "James S. Wolffsohn",
+        "Pete S. Kollbaum",
+        "David A. Berntsen",
+        "David A. Atchison",
+        "Alexandra Benavente",
+        "Arthur Bradley",
+        "Hetal Buckhurst",
+        "Michael Collins",
+        "Takashi Fujikado",
+        "Takahiro Hiraoka",
+        "Masakazu Hirota",
+        "Debbie Jones",
+        "Nicola S. Logan",
+        "Linda Lundstrom",
+        "Hidemasa Torii",
+        "Scott A. Read",
+        "Kovin Naidoo"
+      ],
+      "title": "IMI - Clinical Myopia Control Trials and Instrumentation Report",
+      "venue": "Investigative Ophthalmology & Visual Science",
+      "year": 2019,
+      "volume": "60",
+      "issue": "3",
+      "pages_or_article_number": "M132-M160",
+      "doi": "10.1167/iovs.18-25955",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1167/iovs.18-25955",
+        "https://pubmed.ncbi.nlm.nih.gov/30817830/"
+      ]
+    },
+    {
+      "citation_key": "Wildsoet2019IMIInterventions",
+      "status": "resolved_verified",
+      "type": "external_literature",
+      "authors": [
+        "Christine F. Wildsoet",
+        "Audrey Chia",
+        "Pauline Cho",
+        "Jeremy A. Guggenheim",
+        "Jan Roelof Polling",
+        "Scott Read",
+        "Padmaja Sankaridurg",
+        "Seang-Mei Saw",
+        "Klaus Trier",
+        "Jeffrey J. Walline",
+        "Pei-Chang Wu",
+        "James S. Wolffsohn"
+      ],
+      "title": "IMI - Interventions for Controlling Myopia Onset and Progression Report",
+      "venue": "Investigative Ophthalmology & Visual Science",
+      "year": 2019,
+      "volume": "60",
+      "issue": "3",
+      "pages_or_article_number": "M106-M131",
+      "doi": "10.1167/iovs.18-25958",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1167/iovs.18-25958",
+        "https://pubmed.ncbi.nlm.nih.gov/30817829/"
+      ]
+    },
+    {
+      "citation_key": "Jones2025IMIInstrumentation",
+      "status": "resolved_verified",
+      "type": "external_literature",
+      "authors": [
+        "Deborah Jones",
+        "Amy Chow",
+        "Daddi Fadel",
+        "Jose Manuel Gonzalez Meijome",
+        "Andrzej Grzybowski",
+        "Pete Kollbaum",
+        "James Loughman",
+        "James Wolffsohn"
+      ],
+      "title": "IMI-Instrumentation for Myopia Management",
+      "venue": "Investigative Ophthalmology & Visual Science",
+      "year": 2025,
+      "volume": "66",
+      "issue": "9",
+      "pages_or_article_number": "7",
+      "doi": "10.1167/iovs.66.9.7",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1167/iovs.66.9.7",
+        "https://pubmed.ncbi.nlm.nih.gov/40600762/"
+      ]
+    },
+    {
+      "citation_key": "Penaranda2024Cycloplegia",
+      "status": "resolved_verified",
+      "type": "external_literature",
+      "authors": [
+        "Agustin Penaranda",
+        "Oscar Torrado",
+        "Ana Marquez",
+        "Antonio M. Baptista",
+        "Pedro Miguel Serra"
+      ],
+      "title": "The effect of cycloplegia in the accuracy of autorefraction, keratometry and axial length using the Myopia Master",
+      "venue": "BMC Ophthalmology",
+      "year": 2024,
+      "volume": "24",
+      "issue": "1",
+      "pages_or_article_number": "321",
+      "doi": "10.1186/s12886-024-03529-z",
+      "verified_sources": [
+        "https://doi.org/10.1186/s12886-024-03529-z",
+        "https://pubmed.ncbi.nlm.nih.gov/39090603/",
+        "https://bmcophthalmol.biomedcentral.com/articles/10.1186/s12886-024-03529-z"
+      ]
+    },
+    {
+      "citation_key": "Wu2009ResidualFlattening",
+      "status": "resolved_verified",
+      "type": "external_literature",
+      "authors": [
+        "Richard Wu",
+        "Fiona Stapleton",
+        "Helen A. Swarbrick"
+      ],
+      "title": "Residual Corneal Flattening After Discontinuation of Long-Term Orthokeratology Lens Wear in Asian Children",
+      "venue": "Eye & Contact Lens: Science & Clinical Practice",
+      "year": 2009,
+      "volume": "35",
+      "issue": "6",
+      "pages_or_article_number": "333-337",
+      "doi": "10.1097/ICL.0b013e3181bdc41f",
+      "verified_sources": [
+        "https://api.crossref.org/works/10.1097/ICL.0b013e3181bdc41f",
+        "https://pubmed.ncbi.nlm.nih.gov/19816186/"
+      ]
+    }
+  ],
+  "excluded_spine_items": [
+    {
+      "label": "Liang 2025 global prevalence framing",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "IMI Impact of Myopia",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "IMI Defining and Classifying Myopia",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "IMI Pathologic Myopia",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "CLEERE 2025 axial-length percentiles",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "Tideman et al. 2018 percentile curves",
+      "reason": "not explicitly cited in the live manuscript"
+    },
+    {
+      "label": "TRIPOD / TRIPOD+AI / PROBAST+AI",
+      "reason": "not explicitly cited in the live manuscript"
+    }
+  ]
+}

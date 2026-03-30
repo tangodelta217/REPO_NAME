@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point3_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -24,6 +24,9 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_closeout()
     assert payload["repo_local_human_review_ready"] is True
     assert payload["submission_freeze_candidate"] is True
     assert payload["external_submission_ready"] is False
+    assert payload["proof_surface_editorially_frozen"] is True
+    assert payload["proof_status_decision_closed"] is True
+    assert payload["proof_residual_blockers"] == []
     assert payload["manuscript_status_line_synced"] is True
     assert payload["public_release_boundary_snapshot"]["archive_readiness_status"] == (
         "metadata_ready_not_archivable"
@@ -32,11 +35,7 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_closeout()
         "release_candidate_blocked"
     )
 
-    for blocker in (
-        "bibliography_hardening_pending",
-        "final_editorial_submission_assembly_pending",
-    ):
-        assert blocker in payload["open_blockers"]
+    assert payload["open_blockers"] == ["final_editorial_submission_assembly_pending"]
 
 
 def test_p1_submission_status_contract_stays_aligned_with_current_source_and_artifacts() -> None:

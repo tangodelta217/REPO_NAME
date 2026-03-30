@@ -334,3 +334,97 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `STOP_FOR_HUMAN_REVIEW`
 - `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
 - `rationale`: the point1 closeout is now technically coherent and validated, but the requested freeze commit/tag cannot be executed from this directory because `git rev-parse --show-toplevel` fails with `not a git repository`.
+
+### step_id: S0049_P107_P1_BIBLIOGRAPHY_HARDENING
+
+- `prompt_goal`: close P1 point2 by hardening the live manuscript bibliography, synchronizing the source spine and arXiv bundle, and preserving the non-clinical/non-causal claim boundary.
+- `scope_boundary`: `papers/paper1/p1_v2/`, `papers/paper1/sources/`, closely adjacent P1 editorial status docs/contracts, arXiv package sync, tests for the P1 manuscript/reference surfaces, and protocol handoff only; no equation, proof, figure, bibliography-invention, or scientific-claim changes.
+- `blockers_found`:
+  - the live references section was still a placeholder that explicitly stated there were no inline citations or hardened bibliography.
+  - the source spine still described a hypothetical future reference pass rather than the live manuscript.
+  - the point1 status contract and status-line helper still reported `bibliography hardening` as pending.
+  - the generated `release/p1_v2_arxiv/source_bundle/` still mirrored the old placeholder references surface.
+- `opportunistic_improvements_done`:
+  - synchronized the active manuscript status line and the point2-related P1 status surfaces to reflect `bibliography hardened` while preserving `external_submission_ready=false`.
+  - regenerated the repo-local arXiv package so the working source bundle matches the hardened manuscript and no longer carries the placeholder references block.
+  - added canonical `.bib` / JSON / CSV / audit artifacts so downstream editorial workflows have one verified bibliography spine.
+- `deferred_items`:
+  - do not resolve the remaining `paper2` full-suite failures tied to `source_revision_state` expectations in this prompt; they are outside the P1 bibliography-hardening objective.
+  - do not close final editorial submission assembly, figure/table export packaging, or portal upload actions here.
+  - do not invent DOI, archive-completion, public-release, or clinical-readiness facts.
+- `files_changed`:
+  - `papers/paper1/p1_v2/P1_v2_main.tex`
+  - `papers/paper1/p1_v2/sections/02_introduction_scope.tex`
+  - `papers/paper1/p1_v2/sections/04_observation_treatment_semantics.tex`
+  - `papers/paper1/p1_v2/sections/05_inferential_boundary.tex`
+  - `papers/paper1/p1_v2/sections/06_scenarios_multimodal_boundary.tex`
+  - `papers/paper1/p1_v2/sections/07_falsifiability_limitations.tex`
+  - `papers/paper1/p1_v2/sections/13_references.tex`
+  - `papers/paper1/sources/P1_REFERENCES_MASTER.bib`
+  - `papers/paper1/sources/P1_REFERENCES_RESOLVED_v1.json`
+  - `papers/paper1/sources/P1_CITATION_CROSSWALK_v1.csv`
+  - `papers/paper1/sources/P1_BIB_HARDENING_AUDIT_v1.md`
+  - `papers/paper1/sources/P1_SOURCE_MAP.md`
+  - `papers/paper1/sources/P1_REFERENCE_GAP_AUDIT.md`
+  - `papers/paper1/sources/P1_REFERENCE_STYLE_NOTES.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `papers/paper1/submission/P1_STATUS_LINE_OPTIONS_v1.md`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `tests/test_p1_v2_references.py`
+  - `tests/test_p1_submission_status.py`
+  - `release/p1_v2_arxiv/p1_v2_arxiv_manifest.json`
+  - `release/p1_v2_arxiv/source_bundle/`
+- `tests_run`:
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `python scripts/build_p1_arxiv_package.py --output-dir release/p1_v2_arxiv`
+  - `pytest -q tests/test_p1_v2_references.py tests/test_p1_submission_status.py tests/test_p1_v2_front_matter.py tests/test_p1_v2_discussion_sections.py`
+  - `pytest -q tests/test_p1_arxiv_package.py`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `pytest -q`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; the diff stays on bibliography/editorial surfaces, the manuscript now cites only verified external sources, repo artifacts remain outside the numbered bibliography, the arXiv bundle is synchronized, and the only full-suite failures are unrelated `paper2` source-revision expectation tests outside this prompt scope.
+- `go_no_go_status`: `STOP_FOR_HUMAN_REVIEW`
+- `next_prompt_id`: `P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY`
+- `rationale`: point2 is closed for `P1_v2` at the manuscript and source-spine level, but final editorial submission assembly still remains open and the full-suite residuals lie outside the P1 bibliography-hardening objective.
+
+### step_id: S0050_P113_P1_PROOF_STATUS_EDITORIAL_FREEZE
+
+- `prompt_goal`: close P1 point3 by freezing the final editorial status of the formal propositions across the live appendix, extended proof surfaces, and the manuscript submission-status contract without inflating theorem claims.
+- `scope_boundary`: proof-status editorial synchronization for `P1` only; allowed surfaces were the live Appendix A, governed extended proof appendices, submission-status/checklist/changelog docs, one new editorial-decision artifact, and the proof/status tests plus local manuscript build; no bibliography, proof invention, equation, or claim-boundary changes.
+- `blockers_found`:
+  - there was no dedicated proposition-by-proposition editorial decision record for the final mixed proof-status surface.
+  - the point1/point2 status contract and checklist surfaces did not yet declare point3 proof-status closure.
+  - the live Appendix A stated the conservative statuses already, but it did not explicitly freeze the asymmetric status hierarchy in one sentence.
+- `opportunistic_improvements_done`:
+  - added a governed submission-surface decision file for Proposition 1 through Proposition 6.
+  - tightened the live and extended proof appendices so they now say explicitly that Proposition 3 and Proposition 5 remain `proof sketch` and that Proposition 6 remains `operational conjecture`.
+  - extended the proof/status tests so future edits must preserve the non-inflated hierarchy.
+- `deferred_items`:
+  - do not reopen final editorial submission assembly, figure/table export packaging, or portal upload work in this prompt.
+  - do not alter bibliography, equations, proofs beyond editorial status wording, or any clinical/archive/public-release posture.
+  - do not address unrelated repo-level Paper 2 residuals in the full test suite here.
+- `files_changed`:
+  - `papers/paper1/p1_v2/sections/10_appendix_proofs.tex`
+  - `papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex`
+  - `docs/research/P1_PROOF_APPENDIX_v1.md`
+  - `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md`
+  - `papers/paper1/submission/P1_FINAL_HUMAN_REVIEW_CHECKLIST_v1.md`
+  - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `tests/test_p1_proof_consistency.py`
+  - `tests/test_p1_v2_appendices.py`
+  - `tests/test_p1_submission_status.py`
+  - `PLANS.md`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `pytest -q tests/test_p1_proof_consistency.py tests/test_p1_v2_appendices.py tests/test_p1_v2_backbone_sections.py tests/test_p1_submission_status.py`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; point3 is closed editorially with an explicit mixed proof-status decision, no proposition was promoted above its supported level, the live manuscript builds, and the requested P1 proof/status tests pass.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY`
+- `rationale`: the proof-status surface is now frozen and validated, while the remaining work is later editorial submission assembly rather than proof-policy ambiguity.

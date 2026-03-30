@@ -42,8 +42,13 @@ Let
 \[
 \mathcal{F}(Y_{0:T})
 =
-\Big\{(x_0,\theta_{child}) :
-\text{the deterministic rollout satisfies the active observation operator, admissibility constraints, and residual tolerance}\Big\}.
+\left\{
+\begin{array}{l}
+(x_0,\theta_{child}) : \\
+\text{the deterministic rollout satisfies the active observation operator,} \\
+\text{admissibility constraints, and residual tolerance}
+\end{array}
+\right\}.
 \]
 If there exist two distinct admissible pairs in $\mathcal{F}(Y_{0:T})$, then the observations license at least two different admissible explanations. Under the repo contract, the correct inferential object is therefore the feasible set and its envelopes rather than a forced unique point estimate.
 
@@ -60,7 +65,7 @@ N_t' = N_t + \gamma_L \delta_t
 \]
 preserves the refractive observation and shows why refractive-only data do not uniquely identify structural slowing.
 
-\paragraph*{Proposition 6 (\texttt{operational conjecture}). Multimodal restriction without dynamic change.}
+\paragraph*{Proposition 6 (operational conjecture). Multimodal restriction without dynamic change.}
 What the repo supports is narrower than a theorem: multimodal sidecars can contract feasible boxes through explicit restriction hints, can restrict canonicality without changing the feasible set, and can conflict with the admissible surface strongly enough to block it. What the repo does not support is a theorem of universal multimodal contraction, universal transportability, or any change to the three-state transition law. Proposition~6 therefore remains an \texttt{operational conjecture}.
 
 \subsection*{Extended version}

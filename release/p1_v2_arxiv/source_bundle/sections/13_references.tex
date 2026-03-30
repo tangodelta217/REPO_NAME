@@ -1,20 +1,37 @@
 \section*{References}
 
-\paragraph*{Current working-source status.}
-This \texttt{P1_v2} working manuscript currently emits no inline bibliographic commands and therefore no generated journal-style bibliography. That is intentional. The rewritten main text no longer carries inherited references from \texttt{arXiv v1} unless they are explicitly cited in the present source, and this pass does not invent a new \texttt{.bib} file or new citation keys to simulate completeness.
+This bibliography contains only the external literature explicitly cited in the live \texttt{P1_v2} source. Repo-internal documents remain companion materials for design, governance, provenance, and release posture, and are therefore not numbered here as external evidence.
 
-\paragraph*{External literature spine.}
-Potential external references relevant to \texttt{Paper 1} remain tracked outside the manuscript in the governed source-spine materials:
-\begin{itemize}
-\item \texttt{papers/paper1/sources/P1_SOURCE_MAP.md}
-\item \texttt{papers/paper1/sources/P1_REFERENCE_GAP_AUDIT.md}
-\item \texttt{papers/paper1/sources/P1_REFERENCE_STYLE_NOTES.md}
-\item \texttt{papers/common/REFERENCE_POLICY.md}
-\end{itemize}
-Those files distinguish what is already complete locally, what remains only partially complete, and what still requires a final human bibliographic pass. References such as IMI consensus statements, instrumentation papers, and methodological framing sources should only be promoted back into the formal bibliography when the \texttt{P1_v2} text cites them explicitly.
+\begin{thebibliography}{9}
 
-\paragraph*{Companion and software materials.}
-Repo-internal documents referenced in this manuscript are not cited here as external clinical evidence. They are companion materials describing design, governance, provenance, release posture, and reproducibility boundaries. Their short summary appears in Appendix~\ref{app:artifacts} and Appendix~\ref{app:crosswalk}, while the extended governed versions remain in the ancillary pack.
+\bibitem{Wolffsohn2019IMITrials}
+Wolffsohn JS, Kollbaum PS, Berntsen DA, Atchison DA, Benavente A, Bradley A, et al.
+IMI - Clinical Myopia Control Trials and Instrumentation Report.
+\textit{Investigative Ophthalmology \& Visual Science}. 2019;60(3):M132--M160.
+doi:\href{https://doi.org/10.1167/iovs.18-25955}{10.1167/iovs.18-25955}.
 
-\paragraph*{Boundary for the next pass.}
-The next bibliography-hardening step may add formal references only for sources that the \texttt{P1_v2} text actually cites at that time. It must not reintroduce uncited legacy entries, invent PMIDs or DOIs, or blur external literature with governed repo artifacts.
+\bibitem{Wildsoet2019IMIInterventions}
+Wildsoet CF, Chia A, Cho P, Guggenheim JA, Polling JR, Read S, et al.
+IMI - Interventions for Controlling Myopia Onset and Progression Report.
+\textit{Investigative Ophthalmology \& Visual Science}. 2019;60(3):M106--M131.
+doi:\href{https://doi.org/10.1167/iovs.18-25958}{10.1167/iovs.18-25958}.
+
+\bibitem{Jones2025IMIInstrumentation}
+Jones D, Chow A, Fadel D, Gonzalez Meijome JM, Grzybowski A, Kollbaum P, Loughman J, Wolffsohn J.
+IMI--Instrumentation for Myopia Management.
+\textit{Investigative Ophthalmology \& Visual Science}. 2025;66(9):7.
+doi:\href{https://doi.org/10.1167/iovs.66.9.7}{10.1167/iovs.66.9.7}.
+
+\bibitem{Penaranda2024Cycloplegia}
+Pe{\~n}aranda A, Torrado O, M{\'a}rquez A, Baptista AM, Serra PM.
+The effect of cycloplegia in the accuracy of autorefraction, keratometry and axial length using the Myopia Master.
+\textit{BMC Ophthalmology}. 2024;24(1):321.
+doi:\href{https://doi.org/10.1186/s12886-024-03529-z}{10.1186/s12886-024-03529-z}.
+
+\bibitem{Wu2009ResidualFlattening}
+Wu R, Stapleton F, Swarbrick HA.
+Residual Corneal Flattening After Discontinuation of Long-Term Orthokeratology Lens Wear in Asian Children.
+\textit{Eye \& Contact Lens}. 2009;35(6):333--337.
+doi:\href{https://doi.org/10.1097/ICL.0b013e3181bdc41f}{10.1097/ICL.0b013e3181bdc41f}.
+
+\end{thebibliography}

@@ -2,50 +2,40 @@
 
 ## Purpose
 
-Minimal guide for the final human reference pass for `Paper 1` under the current `Vision Research` target.
+Freeze the bibliographic route used by the hardened live `P1_v2` manuscript.
 
-This note is conservative by design.
-It does not add new references or new metadata.
+## Active route
 
-## What was cleaned locally in this pass
+- The live manuscript uses inline `\cite{...}` commands plus an explicit `thebibliography` block in `papers/paper1/p1_v2/sections/13_references.tex`.
+- The canonical machine-readable reference spine is `papers/paper1/sources/P1_REFERENCES_MASTER.bib`.
+- The resolved metadata ledger is `papers/paper1/sources/P1_REFERENCES_RESOLVED_v1.json`.
 
-- The `References` section in `papers/paper1/manuscript/P1_MASTER.md` now states explicitly that only locally verified metadata has been normalized.
-- `P1-REF-01` now carries the locally verified journal, year, volume, and pages already present elsewhere in the repo.
-- `P1-REF-06` now carries the locally verified journal, year, volume, and article identifier already present elsewhere in the repo.
-- Numbering remains stable at `7` drafting-spine items.
+This split is intentional:
 
-## What is already sufficiently clean for a final human style pass
+- `thebibliography` keeps the active manuscript and arXiv bundle stable under plain `pdflatex`;
+- the `.bib` file remains the canonical editorial source for reuse in later journal-specific workflows.
 
-- Reference order in `P1_MASTER.md`
-- Author-leading style for all `7` drafting-spine entries
-- Local normalization of `P1-REF-01`
-- Local normalization of `P1-REF-06`
-- Separation between bibliography work and claims-boundary work
+## What is complete in this pass
 
-## What is not sufficiently clean yet
+- only externally cited sources appear in the numbered bibliography;
+- all live bibliography entries carry verified author, title, venue, year, volume, issue, and page/article-number metadata when available;
+- DOI fields are present only when verified from primary metadata sources;
+- repo/internal governance documents remain outside the numbered reference list.
 
-- `P1-REF-02`, `P1-REF-03`, `P1-REF-04`, and `P1-REF-05` still lack journal-style completion data.
-- `P1-REF-07` is still a composite drafting note rather than a clean single-reference entry.
-- No DOI completion was attempted.
-- No URL insertion was attempted inside `P1_MASTER.md`.
-- No venue abbreviation harmonization beyond locally explicit strings was attempted.
+## What remains intentionally out of scope
 
-## Human pass still required
+- venue-specific abbreviation rules beyond the conservative journal strings used in the live source;
+- adding PMIDs, PMCIDs, or URLs unless they are needed by a downstream submission workflow;
+- carrying uncited legacy spine items into the live bibliography.
 
-- Confirm the final bibliographic record for `P1-REF-02` through `P1-REF-05`.
-- Decide whether `P1-REF-07` should remain a generic spine note in drafting only, or be split into one or more formal references in the final journal version.
-- Apply the final `Vision Research` reference style after the missing metadata is supplied.
-- Add DOI, PMID, or URL fields only if the final submission workflow or journal style actually requires them and the metadata is independently confirmed by the human submission pass.
+## Editorial cautions
 
-## Journal-style caution notes
+- Do not use IMI or instrumentation references as validation badges for the repo.
+- Do not let bibliography normalization upgrade design decisions into established external evidence.
+- Do not convert repo artifacts into numbered references.
+- Keep the live bibliography subordinate to `papers/common/REFERENCE_POLICY.md`.
 
-- Do not use IMI, TRIPOD, TRIPOD+AI, or PROBAST+AI as compliance badges.
-- Do not let bibliography cleanup strengthen the manuscript into validation or causal framing.
-- Keep repo-internal design sources in the source maps and claim maps; do not silently convert them into external evidence references.
-- Keep the reference pass subordinate to `papers/common/REFERENCE_POLICY.md`.
+## Current status
 
-## File-path note from this pass
-
-- The requested review path `papers/paper1/submission/P1_COVER_LETTER.md` was not present locally.
-- The active cover-letter artifact reviewed here was `papers/paper1/manuscript/P1_COVER_LETTER.md`.
-- No bibliography edits were needed there because it contains no explicit references.
+- bibliography hardening for the live `P1_v2` manuscript: `complete`
+- unresolved citation metadata for live manuscript entries: `0`
