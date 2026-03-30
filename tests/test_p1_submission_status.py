@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point3_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point4_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -27,6 +27,14 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point3_
     assert payload["proof_surface_editorially_frozen"] is True
     assert payload["proof_status_decision_closed"] is True
     assert payload["proof_residual_blockers"] == []
+    assert payload["repo_facing_language_editorially_cleaned"] is True
+    assert payload["point4_ready"] is True
+    assert payload["main_text_repo_facing_residuals"] == [
+        "Myopia Digital Twin",
+        "version 0.1.0",
+        "governed companion materials",
+        "ancillary pack",
+    ]
     assert payload["manuscript_status_line_synced"] is True
     assert payload["public_release_boundary_snapshot"]["archive_readiness_status"] == (
         "metadata_ready_not_archivable"

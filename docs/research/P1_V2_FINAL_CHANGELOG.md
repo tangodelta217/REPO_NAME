@@ -3,7 +3,7 @@
 ## Purpose
 
 This document freezes the final editorial and consistency work applied to `P1_v2`
-through point3 proof-status editorial freeze.
+through point4 repo-facing language cleanup.
 
 It is not a scientific changelog for the model.
 It records manuscript-surface closure only.
@@ -53,6 +53,19 @@ It records manuscript-surface closure only.
 - Added `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` as the governed closeout record for the proposition-by-proposition decision.
 - Preserved the asymmetry intentionally: point3 closes by freezing unequal proof levels honestly, not by promoting every proposition to theorem status.
 
+### Repo-Facing Language Editorial Cleanup
+
+- Rewrote the priority main-text sections so the scientific narrative no longer depends on repository paths, JSON filenames, status-contract names, or test inventories.
+- Recast companion, availability, and release wording into paper-facing prose:
+  - `archive-readiness posture remains incomplete`
+  - `public software release remains blocked`
+  - `clinical decision support remains blocked`
+- Preserved auditability by keeping Appendix B as a short availability annex with bounded audit labels while moving raw repository specificity out of the manuscript prose and into governed companion materials.
+- Rewrote Appendix C from a path-and-test inventory into a compact claim-to-audit summary.
+- Added explicit submission-support artifacts for this decision:
+  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md`
+  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md`
+
 ### Crosswalk Appendix
 
 - The compact crosswalk table was reduced to a tighter presentation so the appendix
@@ -84,6 +97,7 @@ It records manuscript-surface closure only.
 - multimodal as restriction, not dynamics;
 - blocked claims for clinical decision support, validated multimodal translation,
   therapeutic superiority, causal ranking, and archive/public-release closure.
+- the honesty of the availability boundary, which still does not claim DOI, archive completion, canonical public repository URL freeze, or software-license closure.
 
 ## Compile Result
 
@@ -101,7 +115,7 @@ It records manuscript-surface closure only.
 
 ## Human Review Boundary
 
-Point1, point2, and point3 are now closed.
+Point1, point2, point3, and point4 are now closed.
 This pass still leaves later editorial/submission items such as:
 
 - final editorial submission assembly;

@@ -38,10 +38,12 @@ def test_p1_v2_appendices_define_labels_and_short_vs_extended_boundaries() -> No
     assert "extended companion version" in artifacts
     assert "`metadata_ready_not_archivable`" in artifacts
     assert "`release_candidate_blocked`" in artifacts
+    assert "the machine-readable archive- and release-status records" in artifacts
 
     assert "\\label{app:crosswalk}" in crosswalk
     assert "compact crosswalk summary" in crosswalk
-    assert "the full machine-readable crosswalk remains external to the main manuscript" in crosswalk
+    assert "the full governed crosswalk remains external to the main manuscript" in crosswalk
+    assert "repository-specific anchors, executable checks, residual risks" in crosswalk
 
 
 def test_p1_v2_main_text_references_appendices() -> None:

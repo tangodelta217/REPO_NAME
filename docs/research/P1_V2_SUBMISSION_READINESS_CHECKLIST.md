@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This checklist records repo-local readiness of `P1_v2` after the point1 final human review closeout, point2 bibliography hardening, and point3 proof-status editorial freeze.
+This checklist records repo-local readiness of `P1_v2` after the point1 final human review closeout, point2 bibliography hardening, point3 proof-status editorial freeze, and point4 repo-facing language cleanup.
 
 It does not claim journal acceptance readiness, archive closure, or public software release.
 
@@ -22,6 +22,7 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | inferential boundary and abstention wording aligned with repo | `READY` | feasible set, profile classes, support semantics, and abstention remain visible |
 | multimodal section remains bounded | `READY` | translators remain `research_only`, `non_causal`, summarized/raw-light only |
 | discussion and limitations preserve blocked claims | `READY` | no clinical decision support, no validation, no public archive closure claims |
+| main-text repo-facing language editorially cleaned | `READY` | scientific narrative no longer depends on JSON names, repository paths, or test inventories; audit detail is bounded to appendix/ancillary surfaces |
 
 ## Appendices And Back Matter
 
@@ -30,7 +31,9 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | proof appendix integrated | `READY` | `app:proofs` present and referenced |
 | proof status editorial decision frozen | `READY` | Proposition 1/2/4 remain `proved`, Proposition 3/5 remain `proof sketch`, and Proposition 6 remains `operational conjecture` across manuscript and extended surfaces |
 | artifact availability appendix integrated | `READY` | `app:artifacts` present and referenced |
+| artifact availability appendix remains short and legible | `READY` | Appendix B now keeps bounded audit labels without duplicating repository-path inventories |
 | compact claim-artifact crosswalk integrated | `READY` | `app:crosswalk` present and referenced |
+| compact crosswalk no longer reads as repo inventory | `READY` | Appendix C now summarizes audit routes without raw test-file or path lists |
 | references section bibliographically hardened | `READY` | live source now uses inline citations plus a formal external reference list with verified metadata only |
 | figure/table numbering coherent in current source | `READY` | tables render sequentially in compiled manuscript; no unresolved appendix references |
 
@@ -62,9 +65,10 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | submission-freeze candidate created | `READY` | the packet closes point1 without claiming external submission readiness |
 | bibliography hardening | `READY` | live manuscript bibliography now includes only explicitly cited external sources with verified metadata |
 | proof-status editorial decision | `READY` | point3 closes with explicit proposition-by-proposition statuses and no theorem inflation |
+| repo-facing language editorial cleanup | `READY` | point4 closes with paper-facing main text, bounded audit appendices, and explicit ancillary delegation |
 | final editorial submission assembly | `OUT_OF_SCOPE_FOR_THIS_PASS` | portal-facing asset assembly remains a later step |
 | archive/DOI/public software facts | `OUT_OF_SCOPE_FOR_THIS_PASS` | still blocked by external facts outside the manuscript-editing scope |
 
 ## Decision
 
-`P1_v2` has completed point1 final human review, point2 bibliography hardening, and point3 proof-status editorial freeze, while final editorial submission assembly still remains outside this pass.
+`P1_v2` has completed point1 final human review, point2 bibliography hardening, point3 proof-status editorial freeze, and point4 repo-facing language cleanup, while final editorial submission assembly still remains outside this pass.

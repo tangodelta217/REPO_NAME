@@ -428,3 +428,53 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `GO_NEXT_PROMPT`
 - `next_prompt_id`: `P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY`
 - `rationale`: the proof-status surface is now frozen and validated, while the remaining work is later editorial submission assembly rather than proof-policy ambiguity.
+
+### step_id: S0051_P114_P1_REPO_FACING_LANGUAGE_CLEANUP
+
+- `prompt_goal`: close P1 point4 by cleaning repository-facing language out of the manuscript main text while preserving auditability, honest availability boundaries, and the governed non-claim posture.
+- `scope_boundary`: `papers/paper1/p1_v2/` editorial language only plus closely adjacent P1 submission/checklist/status artifacts, targeted manuscript tests, local submission preflight, local manuscript build, and ledger update; no equation changes, no proof changes, no bibliography changes, no archive/public-release fact changes, and no scientific claim promotion.
+- `blockers_found`:
+  - the priority main-text sections still used repository-internal language such as JSON status names, `COU_*` labels, pack/file inventories, and `repo/runtime` phrasing.
+  - Appendix B still carried too much repository-path detail for a short manuscript-facing availability annex.
+  - Appendix C still read like a repo crosswalk inventory because it listed file/test surfaces directly rather than functioning as a compact audit bridge.
+- `opportunistic_improvements_done`:
+  - cleaned additional non-priority main-text residues in Sections 2 through 5 so the scientific narrative no longer depends on `repo/runtime` phrasing.
+  - removed the new float-placement `LaTeX Warning` entries introduced during the rewrite by normalizing the affected tables from `[h]` to `[ht]`.
+  - added explicit P1 submission-support artifacts for the audit and the editorial surface decision so point4 closure is itself auditable.
+- `deferred_items`:
+  - do not reopen final editorial submission assembly, portal packaging, or human venue-specific asset decisions in this prompt.
+  - do not invent DOI, frozen software-license, or canonical public repository URL facts; those remain external blockers outside point4.
+  - minor non-blocking `pdfTeX warning` / `Underfull/Overfull \hbox` diagnostics remain typographic and were not expanded into a formatting-refactor prompt.
+- `files_changed`:
+  - `papers/paper1/p1_v2/sections/02_introduction_scope.tex`
+  - `papers/paper1/p1_v2/sections/03_canonical_state_space.tex`
+  - `papers/paper1/p1_v2/sections/04_observation_treatment_semantics.tex`
+  - `papers/paper1/p1_v2/sections/05_inferential_boundary.tex`
+  - `papers/paper1/p1_v2/sections/06_scenarios_multimodal_boundary.tex`
+  - `papers/paper1/p1_v2/sections/07_falsifiability_limitations.tex`
+  - `papers/paper1/p1_v2/sections/08_discussion.tex`
+  - `papers/paper1/p1_v2/sections/09_software_companion.tex`
+  - `papers/paper1/p1_v2/sections/11_appendix_artifacts.tex`
+  - `papers/paper1/p1_v2/sections/12_appendix_crosswalk.tex`
+  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md`
+  - `papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md`
+  - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `tests/test_p1_v2_discussion_sections.py`
+  - `tests/test_p1_v2_appendices.py`
+  - `tests/test_p1_submission_status.py`
+  - `tests/test_p1_v2_inferential_sections.py`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `pytest -q tests/test_p1_v2_discussion_sections.py tests/test_p1_v2_appendices.py tests/test_p1_submission_status.py tests/test_p1_availability_statement_consistency.py tests/test_p1_v2_inferential_sections.py tests/test_p1_v2_backbone_sections.py tests/test_p1_v2_bootstrap.py tests/test_p1_v2_front_matter.py tests/test_p1_v2_references.py`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && ! rg -n 'LaTeX Warning' P1_v2_main.log`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; scope stayed editorial, no equations/proofs/bibliography moved, the claim boundary and availability honesty remain intact, Appendix B and Appendix C still provide a bounded audit bridge, the new point4 status fields/tests are synchronized, and the manuscript builds cleanly with no `LaTeX Warning` lines in the final log.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY`
+- `rationale`: point4 is now closed: the main text reads as a scientific manuscript rather than a repository inventory, the appendices preserve bounded auditability, the governed ancillary materials retain full specificity, and the validated remaining work is later submission assembly rather than further main-text cleanup.

@@ -12,7 +12,7 @@
     "submission_blocked"
   ],
   "status": "submission_freeze_candidate",
-  "status_reason": "Point1, point2, and point3 are closed: the live P1_v2 manuscript source states that final human review is completed, bibliography hardening is complete, and the submission-freeze candidate is maintained, while the proof appendix surfaces are now editorially frozen at their final proposition-by-proposition status labels. The bibliography spine, proof surfaces, manuscript source, and status contract are synchronized. External submission still remains blocked because final editorial submission assembly is preserved as the remaining later step.",
+  "status_reason": "Point1, point2, point3, and point4 are closed: the live P1_v2 manuscript source states that final human review is completed, bibliography hardening is complete, the submission-freeze candidate is maintained, the proof appendix surfaces are editorially frozen at their final proposition-by-proposition status labels, and the main-text repo-facing language has been editorially cleaned without weakening auditability. The bibliography spine, proof surfaces, manuscript source, companion-language decision surfaces, and status contract are synchronized. External submission still remains blocked because final editorial submission assembly is preserved as the remaining later step.",
   "human_review_completed": true,
   "submission_freeze_status": "candidate_frozen",
   "repo_local_human_review_ready": true,
@@ -24,6 +24,14 @@
   "proof_surface_editorially_frozen": true,
   "proof_status_decision_closed": true,
   "proof_residual_blockers": [],
+  "repo_facing_language_editorially_cleaned": true,
+  "main_text_repo_facing_residuals": [
+    "Myopia Digital Twin",
+    "version 0.1.0",
+    "governed companion materials",
+    "ancillary pack"
+  ],
+  "point4_ready": true,
   "manuscript_status_line_synced": true,
   "current_source_status_line": "Manuscript status: final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly.",
   "manuscript_surface": {
@@ -70,6 +78,8 @@
     "The active manuscript source now states that final human review is completed and that a submission-freeze candidate has been created.",
     "The live manuscript bibliography is now hardened and contains only explicitly cited external sources with verified metadata.",
     "The proof appendix surfaces now freeze Proposition 1, Proposition 2, and Proposition 4 as proved, Proposition 3 and Proposition 5 as proof sketches, and Proposition 6 as an operational conjecture.",
+    "The main text has been rewritten so repository-facing detail is bounded and no longer required for scientific readability.",
+    "Appendix B and Appendix C now act as short audit bridges while the governed ancillary materials retain full repository specificity.",
     "A compiled P1_v2 PDF exists in the repo.",
     "An arXiv-style source bundle exists in the repo.",
     "The local submission bundle can be built and the point1 submission preflight now passes.",
@@ -79,9 +89,10 @@
     "The current manuscript source can move to external submission without reopening the scientific core once final editorial submission assembly is closed."
   ],
   "design_decision": [
-    "Track the current repo state as a candidate_frozen manuscript closeout through points 1 to 3 rather than as external_submission_ready.",
+    "Track the current repo state as a candidate_frozen manuscript closeout through points 1 to 4 rather than as external_submission_ready.",
     "Keep the manuscript status line synchronized to the point1+point2 closeout wording.",
-    "Freeze the proof appendix at an intentionally mixed formal-status surface rather than inflating Proposition 3, Proposition 5, or Proposition 6."
+    "Freeze the proof appendix at an intentionally mixed formal-status surface rather than inflating Proposition 3, Proposition 5, or Proposition 6.",
+    "Keep the main text paper-facing, keep Appendix B and Appendix C as bounded audit bridges, and delegate full repository-specific detail to governed companion materials."
   ],
   "speculation": [
     "The eventual external submission may happen before DOI/public software archive closure, but that pathway is not frozen by the current repo state."
@@ -94,6 +105,8 @@
     "papers/paper1/sources/P1_CITATION_CROSSWALK_v1.csv",
     "papers/paper1/sources/P1_BIB_HARDENING_AUDIT_v1.md",
     "papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md",
+    "papers/paper1/submission/P1_REPO_FACING_LANGUAGE_AUDIT_v1.md",
+    "papers/paper1/submission/P1_REPO_FACING_LANGUAGE_DECISION_v1.md",
     "papers/paper1/manuscript/P1_PROOF_APPENDIX_v1.tex",
     "docs/research/P1_PROOF_APPENDIX_v1.md",
     "docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md",
@@ -106,6 +119,6 @@
     "data/contracts/public_release_candidate_status_v1.json",
     "data/contracts/p1_claim_crosswalk_v1.json"
   ],
-  "last_verified_by_prompt": "P113_P1_PROOF_STATUS_EDITORIAL_FREEZE",
+  "last_verified_by_prompt": "P114_P1_REPO_FACING_LANGUAGE_CLEANUP",
   "next_recommended_action": "P112_P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY"
 }
