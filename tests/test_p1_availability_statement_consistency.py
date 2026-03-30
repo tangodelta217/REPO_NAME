@@ -31,6 +31,7 @@ def test_p1_software_companion_statement_tracks_current_release_and_archive_stat
 def test_p1_variants_cover_required_editorial_contexts_and_boundaries() -> None:
     text = _read("docs/research/P1_AVAILABILITY_STATEMENT_VARIANTS.md").lower()
 
+    assert "current frozen variant for the submission freeze" in text
     assert "recommended variant for arxiv preprint" in text
     assert "recommended variant for journal submission without public doi yet" in text
     assert "recommended variant for companion release note" in text
@@ -39,6 +40,7 @@ def test_p1_variants_cover_required_editorial_contexts_and_boundaries() -> None:
     assert "clinical decision support remains blocked" in text
     assert "research-only" in text
     assert "non-causal" in text
+    assert "final author confirmation" in text
 
 
 def test_p1_availability_docs_name_companion_artifacts_without_inventing_archive_facts() -> None:
@@ -60,6 +62,24 @@ def test_p1_availability_docs_name_companion_artifacts_without_inventing_archive
     assert "validated software" in combined
     assert "licensed under" in combined
     assert "do not say" in combined.lower()
+
+
+def test_p1_active_availability_surfaces_share_the_same_holding_route_language() -> None:
+    combined = "\n".join(
+        [
+            _read("papers/paper1/p1_v2/sections/09_software_companion.tex"),
+            _read("papers/paper1/p1_v2/sections/11_appendix_artifacts.tex"),
+            _read("papers/paper1/submission/P1_DISCLOSURES.md"),
+            _read("papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md"),
+            _read("papers/paper1/manuscript/P1_TITLE_PAGE.md"),
+            _read("papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md"),
+        ]
+    ).lower()
+
+    assert "version-controlled repository" in combined
+    assert "final author confirmation" in combined
+    assert "canonical public repository url" in combined
+    assert "completed public software release" in combined
 
 
 def test_p1_availability_docs_keep_no_dataset_and_multimodal_boundaries_visible() -> None:

@@ -34,6 +34,7 @@ It does not invent:
 - The canonical `P1_v2` wording should point to governed companion artifacts, not to an invented public archive route.
 - The statement should say what accompanies the paper and what can already be cited, while keeping unresolved archive facts unresolved.
 - The recommended manuscript block below is the preferred source for `P1_v2`.
+- The current availability route for submission is a pre-submission holding statement, not a selected public-access route.
 
 ## Companion Artifacts Covered By The Statement
 
@@ -58,16 +59,23 @@ Copy-ready text for `P1_v2`:
 
 > **Software companion, availability, and reproducibility.** This manuscript is accompanied by a governed research-software companion for *Myopia Digital Twin* (`version 0.1.0`). The companion materials include the software metadata surfaces (`CITATION.cff` and `codemeta.json`), the `P1 ancillary pack`, the credibility evidence pack, the current release-posture and context-of-use contracts, the frozen-prior lineage manifests, and the pilot/site/device and multimodal governance documents that bound interpretation. These materials are intended to make the scientific specification, reproducibility posture, and non-claim boundary auditable.
 >
-> This foundational manuscript does not report a new empirical dataset. The companion artifacts may already be cited as governed manuscript-supporting materials for *Myopia Digital Twin* and for this manuscript, but the repo does not yet freeze a canonical public repository URL, an explicit software license, or a DOI. The current archive-readiness status is `metadata_ready_not_archivable`, and the public software release-candidate status remains `release_candidate_blocked`.
+> This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository. The companion artifacts may already be cited as governed manuscript-supporting materials, but the repo does not yet freeze a canonical public repository URL, an explicit software license, or a DOI. The current archive-readiness status is `metadata_ready_not_archivable`, and the public software release-candidate status remains `release_candidate_blocked`. The final public URL, release tag, and access route will be supplied at submission after final author confirmation and are therefore not claimed in this manuscript.
 >
 > In this version, reproducibility means reproducible companion artifacts, synchronized metadata, machine-readable contracts, frozen prior lineage, governed schemas, and executable tests; it does not imply archive completion, validated software, clinical readiness, or universal transportability. The repo remains `internal_research_v1_non_clinical`. Clinical decision support remains blocked. Any multimodal translator surface referenced by this manuscript remains research-only and non-causal, and is bounded to restriction/canonicality hints rather than parameter inference, therapeutic ranking, or clinical recommendation.
+
+## Recommended Pre-Submission Availability Block
+
+Use this short form in submission disclosures when the exact access route is still pending:
+
+> **Code and materials availability.** This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface for *Myopia Digital Twin* (`version 0.1.0`) in a version-controlled repository. The final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, a frozen software license, or a completed public software release.
 
 ## Reading Notes For Editors
 
 - Correct reading:
   - the paper can point to governed companion artifacts now;
   - the software title and version can be cited now through `CITATION.cff` and `codemeta.json`;
-  - the companion surfaces are reproducible and auditable.
+  - the companion surfaces are reproducible and auditable;
+  - the exact public access route is not yet selected.
 - Incorrect reading:
   - the software already has a DOI-backed public archive record;
   - the repo already has a fixed public repository URL;
@@ -79,6 +87,8 @@ Copy-ready text for `P1_v2`:
 
 - `governed research-software companion`
 - `companion artifacts`
+- `version-controlled repository`
+- `final author confirmation at submission`
 - `research-only`
 - `non-causal`
 - `internal_research_v1_non_clinical`

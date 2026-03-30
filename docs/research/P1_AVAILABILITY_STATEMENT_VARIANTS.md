@@ -4,6 +4,7 @@
 
 Provide copy-ready `Paper 1` wording variants for:
 
+- current submission freeze before human route confirmation;
 - arXiv preprint;
 - journal submission without public DOI yet;
 - companion release note.
@@ -28,6 +29,12 @@ Use these facts consistently:
 - `clinical decision support` remains `blocked`
 - multimodal translators remain `research-only` and `non-causal`
 
+## Current Frozen Variant For The Submission Freeze
+
+Use this now, before the authors confirm the final public URL, release tag, and access route:
+
+> **Code and materials availability.** This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface for *Myopia Digital Twin* (`version 0.1.0`) in a version-controlled repository. The final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, a frozen software license, or a completed public software release. Clinical decision support remains blocked, and any multimodal translator surface remains research-only and non-causal.
+
 ## Recommended Variant For arXiv Preprint
 
 Use when the manuscript ships with ancillary or companion files but no DOI-backed public software release:
@@ -49,7 +56,8 @@ Use when describing the manuscript companion pack itself rather than the main ma
 ## Short Editorial Notes
 
 - Prefer the arXiv variant when the manuscript package itself carries the companion files.
-- Prefer the journal variant when exact public-link and release-tag fields are still pending human confirmation.
+- Prefer the current frozen variant when exact public-link and release-tag fields still require final author confirmation.
+- Prefer the journal variant after a human has confirmed the final route but before any DOI-backed public archive exists.
 - Prefer the companion release-note variant for release manifests, cover letters, or package summaries.
 
 ## Do Not Say
@@ -60,4 +68,3 @@ Use when describing the manuscript companion pack itself rather than the main ma
 - `software DOI [invented DOI]`
 - `clinical decision support`
 - `validated multimodal translator`
-

@@ -28,11 +28,14 @@ Operational checklist for moving the frozen `P1` package into an external portal
 
 ### 3. Confirm human-gated editorial fields
 
+- [ ] Use `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md` as the final human decision form.
 - [ ] Corresponding-author signature is finalized.
 - [ ] Funding wording is finalized.
 - [ ] COI wording is finalized.
 - [ ] AI-use route is finalized.
 - [ ] Data/code availability route is finalized.
+- [ ] Public repository URL disclosure decision is finalized.
+- [ ] Release-tag disclosure decision is finalized.
 - [ ] Any portal-only metadata field is confirmed manually rather than guessed.
 
 ### 4. Confirm portal-side upload choices
@@ -58,4 +61,6 @@ Stop and do not mark external submission ready if any of the following still hol
 - funding or COI wording is unresolved
 - AI-use route is unresolved
 - availability route is unresolved
+- public repository URL disclosure is unresolved
+- release-tag disclosure is unresolved
 - the portal requests a field that is not yet human-confirmed

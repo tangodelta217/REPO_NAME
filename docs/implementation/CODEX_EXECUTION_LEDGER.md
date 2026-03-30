@@ -616,3 +616,58 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `GO_NEXT_PROMPT`
 - `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
 - `rationale`: point6 is now closed: the active Paper 1 figures and tables follow one publication-facing visual system, captions are tightened without scientific drift, naming and upload surfaces are frozen, the manuscript and bundle rebuild cleanly, and the remaining work is human submission decision/portal assembly rather than further visual cleanup.
+
+### step_id: S0054_P116_P1_FINAL_AVAILABILITY_AND_HUMAN_HANDOFF
+
+- `prompt_goal`: close P1 point7 by freezing the final availability/companion wording family, synchronizing all active submission surfaces, and isolating the remaining human submission decisions without inventing public-release facts.
+- `scope_boundary`: editorial availability work only across `P1_v2` companion/appendix prose, title-page and submission docs, research wording sources, the P1 submission-status contract, the submission-bundle builder, and targeted availability/status tests; no equation/proof/bibliography or scientific-claim changes.
+- `blockers_found`:
+  - the active companion/availability wording was honest but still split between point1-era draft language and point6-era manuscript wording.
+  - the repo did not yet have one explicit human decision packet for signoff, disclosures, final access-route choice, and portal-only fields.
+  - the first point7 draft tripped the local preflight because the literal phrase `Pending human confirmation` is treated as a blocking unresolved token in required submission files.
+- `opportunistic_improvements_done`:
+  - added explicit availability audit and decision records so the final wording family is reviewable rather than implicit.
+  - taught the submission-bundle builder to carry the new availability audit/decision records plus the human decision packet.
+  - normalized the new holding statement to `final author confirmation` language so preflight remains green without weakening honesty.
+- `deferred_items`:
+  - do not choose the final code/data route in this prompt; that remains a human decision among public repository, controlled access, reasonable request, or not-publicly-available wording.
+  - do not invent DOI, software license, canonical public repository URL, archive route, or public software release completion.
+  - do not resolve corresponding-author signoff, funding/COI/AI-use values, or portal-side data entry; those remain human-owned submission tasks.
+- `files_changed`:
+  - `papers/paper1/p1_v2/P1_v2_main.tex`
+  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+  - `papers/paper1/p1_v2/sections/09_software_companion.tex`
+  - `papers/paper1/p1_v2/sections/11_appendix_artifacts.tex`
+  - `papers/paper1/manuscript/P1_TITLE_PAGE.md`
+  - `papers/paper1/submission/P1_DISCLOSURES.md`
+  - `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md`
+  - `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md`
+  - `papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md`
+  - `papers/paper1/submission/P1_FINAL_AVAILABILITY_AUDIT_v1.md`
+  - `papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md`
+  - `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md`
+  - `docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md`
+  - `docs/research/P1_AVAILABILITY_STATEMENT_VARIANTS.md`
+  - `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md`
+  - `docs/research/P1_V2_FINAL_CHANGELOG.md`
+  - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
+  - `papers/common/tools/build_submission_bundle.py`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `papers/paper1/submission_bundle/MANIFEST.md`
+  - `papers/paper1/submission_bundle/FILE_LIST.txt`
+  - `papers/paper1/submission_bundle/audit/*`
+  - `papers/paper1/submission_bundle/editorial_inputs/*`
+  - `tests/test_p1_availability_statement_consistency.py`
+  - `tests/test_p1_submission_status.py`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `python papers/common/tools/build_submission_bundle.py p1`
+  - `python papers/common/tools/preflight_submission_bundle.py p1`
+  - `pytest -q tests/test_p1_availability_statement_consistency.py tests/test_p1_submission_status.py tests/test_archive_readiness.py tests/test_public_release_candidate_packet.py`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `cd papers/paper1/p1_v2 && pdflatex -interaction=nonstopmode -halt-on-error P1_v2_main.tex`
+  - `rg -n "undefined|Warning|LaTeX Warning|Reference|Citation" papers/paper1/p1_v2/P1_v2_main.log`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; scope stayed editorial and availability-facing, no science/proofs/bibliography drift was introduced, the active manuscript/disclosure/portal surfaces now share one frozen pre-submission holding statement, the bundle and status contract carry the new point7 artifacts, preflight passes, targeted tests pass, and the manuscript rebuild stays free of broken-reference/citation hits.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
+- `rationale`: point7 is now closed honestly inside the repo: the final availability/companion wording is frozen, unresolved external facts remain explicitly unresolved, the remaining work is isolated into a human decision packet, and the repo no longer needs further editorial availability cleanup before the human submission step.

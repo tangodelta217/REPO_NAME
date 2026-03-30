@@ -12,7 +12,7 @@
     "submission_blocked"
   ],
   "status": "submission_freeze_candidate",
-  "status_reason": "Points 1 through 6 are now closed inside the repo: the live P1_v2 manuscript remains human-reviewed, bibliographically hardened, proof-status frozen, repo-facing language cleaned, submission-packaged, and visually frozen with a publication-ready figure/table surface. External submission still remains blocked because final corresponding-author signoff, final declaration values, final availability-route selection, and portal-entry confirmation remain human-gated tasks outside the repo-side scientific, packaging, and visual closure.",
+  "status_reason": "Points 1 through 7 are now closed inside the repo: the live P1_v2 manuscript remains human-reviewed, bibliographically hardened, proof-status frozen, repo-facing language cleaned, submission-packaged, visually frozen, and availability-wording-frozen with a final human decision packet. External submission still remains blocked because final corresponding-author signoff, final disclosure values, final AI-use and availability-route choices, final URL/tag disclosure decisions, and portal-entry confirmation remain human-gated tasks outside the repo-side scientific, packaging, visual, and editorial closure.",
   "human_review_completed": true,
   "submission_freeze_status": "candidate_frozen",
   "repo_local_human_review_ready": true,
@@ -37,21 +37,51 @@
   "figure_table_visual_freeze_completed": true,
   "residual_visual_blockers": [],
   "point6_ready": true,
+  "final_availability_wording_frozen": true,
+  "companion_statement_frozen": true,
+  "human_submission_decision_packet_ready": true,
+  "availability_route_current": "pre_submission_holding_statement_pending_human_route_confirmation",
+  "point7_ready": true,
   "external_submission_ready": false,
   "external_submission_blockers": [
     "final_corresponding_author_signature_pending",
-    "final_disclosure_values_pending",
+    "final_competing_interests_values_pending",
+    "final_funding_values_pending",
+    "final_ai_use_route_pending",
     "final_data_code_availability_route_pending",
+    "public_repository_url_disclosure_decision_pending",
+    "release_tag_disclosure_decision_pending",
     "portal_entry_confirmation_pending"
   ],
   "residual_external_blockers": [
     "final_corresponding_author_signature_pending",
-    "final_disclosure_values_pending",
+    "final_competing_interests_values_pending",
+    "final_funding_values_pending",
+    "final_ai_use_route_pending",
     "final_data_code_availability_route_pending",
+    "public_repository_url_disclosure_decision_pending",
+    "release_tag_disclosure_decision_pending",
     "portal_entry_confirmation_pending"
   ],
+  "residual_human_submission_blockers": [
+    "final_corresponding_author_signature_pending",
+    "final_competing_interests_values_pending",
+    "final_funding_values_pending",
+    "final_ai_use_route_pending",
+    "final_data_code_availability_route_pending",
+    "public_repository_url_disclosure_decision_pending",
+    "release_tag_disclosure_decision_pending",
+    "portal_entry_confirmation_pending"
+  ],
+  "residual_external_public_release_blockers": [
+    "missing_explicit_software_license",
+    "missing_canonical_repository_url",
+    "missing_doi_or_archive_identifier",
+    "missing_manual_archive_route",
+    "public_software_release_not_completed"
+  ],
   "manuscript_status_line_synced": true,
-  "current_source_status_line": "Manuscript status: final human review completed; bibliography hardened; proof-status and repo-facing-language decisions frozen; submission package, arXiv source bundle, and ancillary selection frozen; not yet for external submission pending final human declaration and portal-entry confirmation.",
+  "current_source_status_line": "Manuscript status: final human review completed; bibliography hardened; proof-status, repo-facing-language, packaging, visual, and availability-wording decisions frozen; not yet for external submission pending final human declarations and portal-entry confirmation.",
   "manuscript_surface": {
     "compiled_pdf_present": true,
     "compiled_pdf_path": "papers/paper1/p1_v2/P1_v2_main.pdf",
@@ -71,7 +101,10 @@
     "submission_bundle_present": true,
     "submission_bundle_manifest_path": "papers/paper1/submission_bundle/MANIFEST.md",
     "submission_bundle_file_list_path": "papers/paper1/submission_bundle/FILE_LIST.txt",
-    "submission_preflight_result": "pass_point6_scope"
+    "software_companion_statement_path": "docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md",
+    "availability_statement_variants_path": "docs/research/P1_AVAILABILITY_STATEMENT_VARIANTS.md",
+    "human_submission_decision_packet_path": "papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md",
+    "submission_preflight_result": "pass_point7_scope"
   },
   "machine_evidence": {
     "preflight_command": "python papers/common/tools/preflight_submission_bundle.py p1",
@@ -82,8 +115,12 @@
   },
   "open_blockers": [
     "final_corresponding_author_signature_pending",
-    "final_disclosure_values_pending",
+    "final_competing_interests_values_pending",
+    "final_funding_values_pending",
+    "final_ai_use_route_pending",
     "final_data_code_availability_route_pending",
+    "public_repository_url_disclosure_decision_pending",
+    "release_tag_disclosure_decision_pending",
     "portal_entry_confirmation_pending"
   ],
   "public_release_boundary_snapshot": {
@@ -104,13 +141,16 @@
     "A clean arXiv source bundle now exists and is frozen.",
     "A bounded ancillary companion pack now exists and is frozen.",
     "A publication-ready visual set now exists as four vector figure uploads plus three manuscript-facing tables.",
+    "A final pre-submission availability wording family now exists across manuscript, disclosures, and portal handoff surfaces.",
+    "A human submission decision packet now isolates the remaining non-repo decisions.",
     "Archive/public software release facts remain unresolved and must stay unclaimed."
   ],
   "working_hypothesis": [
-    "The current repo state can move to an external submission package after the remaining human declaration and portal-entry tasks are resolved, without reopening the scientific manuscript or the visual system."
+    "The current repo state can move to an external submission package after the remaining human declaration, route-selection, and portal-entry tasks are resolved, without reopening the scientific manuscript, the visual system, or the availability wording."
   ],
   "design_decision": [
     "Treat point5 as the package-freeze event and point6 as the figure/table visual-freeze event rather than as automatic external-submission readiness.",
+    "Treat point7 as an availability-wording and human-handoff freeze rather than as final public-route selection.",
     "Keep the target-neutral submission bundle, arXiv source bundle, ancillary pack, and journal-upload figure set as distinct frozen surfaces.",
     "Keep external submission blocked until human declarations and portal-entry confirmation are explicit."
   ],
@@ -120,6 +160,8 @@
   "supporting_artifacts": [
     "papers/paper1/p1_v2/P1_v2_main.tex",
     "papers/paper1/p1_v2/P1_v2_main.pdf",
+    "papers/paper1/p1_v2/sections/09_software_companion.tex",
+    "papers/paper1/p1_v2/sections/11_appendix_artifacts.tex",
     "figures/p1_v2/P1_v2_inventory.json",
     "figures/p1_v2/P1_v2_Fig01_Backbone_Model.svg",
     "figures/p1_v2/P1_v2_Fig02_Observation_Provenance_Control.svg",
@@ -127,9 +169,18 @@
     "figures/p1_v2/P1_v2_Fig04_Companion_And_Availability_Boundary.svg",
     "papers/paper1/submission/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md",
     "papers/paper1/submission/P1_VISUAL_EDITORIAL_DECISION_v1.md",
+    "papers/paper1/submission/P1_FINAL_AVAILABILITY_AUDIT_v1.md",
+    "papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md",
+    "papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md",
     "papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md",
     "papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md",
+    "papers/paper1/submission/P1_UPLOAD_ORDER_CHECKLIST.md",
+    "papers/paper1/submission/P1_DISCLOSURES.md",
+    "papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md",
+    "papers/paper1/manuscript/P1_TITLE_PAGE.md",
     "papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+    "docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md",
+    "docs/research/P1_AVAILABILITY_STATEMENT_VARIANTS.md",
     "docs/research/P1_CAPTIONS_v2.md",
     "docs/research/P1_FIGURE_TABLE_PLAN_v2.md",
     "docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md",
@@ -144,6 +195,6 @@
     "data/contracts/archive_readiness_status_v1.json",
     "data/contracts/public_release_candidate_status_v1.json"
   ],
-  "last_verified_by_prompt": "P115_P1_PUBLICATION_READY_VISUAL_FREEZE",
+  "last_verified_by_prompt": "P116_P1_FINAL_AVAILABILITY_AND_HUMAN_HANDOFF",
   "next_recommended_action": "P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY"
 }

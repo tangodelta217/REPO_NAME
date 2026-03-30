@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point6_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point7_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -38,6 +38,14 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point6_
     assert payload["figure_table_visual_freeze_completed"] is True
     assert payload["residual_visual_blockers"] == []
     assert payload["point6_ready"] is True
+    assert payload["final_availability_wording_frozen"] is True
+    assert payload["companion_statement_frozen"] is True
+    assert payload["human_submission_decision_packet_ready"] is True
+    assert (
+        payload["availability_route_current"]
+        == "pre_submission_holding_statement_pending_human_route_confirmation"
+    )
+    assert payload["point7_ready"] is True
     assert payload["main_text_repo_facing_residuals"] == [
         "Myopia Digital Twin",
         "version 0.1.0",
@@ -53,9 +61,20 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point6_
     )
     assert payload["open_blockers"] == [
         "final_corresponding_author_signature_pending",
-        "final_disclosure_values_pending",
+        "final_competing_interests_values_pending",
+        "final_funding_values_pending",
+        "final_ai_use_route_pending",
         "final_data_code_availability_route_pending",
+        "public_repository_url_disclosure_decision_pending",
+        "release_tag_disclosure_decision_pending",
         "portal_entry_confirmation_pending",
+    ]
+    assert payload["residual_external_public_release_blockers"] == [
+        "missing_explicit_software_license",
+        "missing_canonical_repository_url",
+        "missing_doi_or_archive_identifier",
+        "missing_manual_archive_route",
+        "public_software_release_not_completed",
     ]
 
 
@@ -107,7 +126,10 @@ def test_p1_submission_bundle_builder_emits_curated_package() -> None:
     assert "audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md" in manifest_text
     assert "audit/P1_PUBLICATION_READY_VISUAL_AUDIT_v1.md" in manifest_text
     assert "audit/P1_VISUAL_EDITORIAL_DECISION_v1.md" in manifest_text
+    assert "audit/P1_FINAL_AVAILABILITY_AUDIT_v1.md" in manifest_text
+    assert "audit/P1_FINAL_AVAILABILITY_DECISION_v1.md" in manifest_text
     assert "audit/P1_v2_inventory.json" in manifest_text
+    assert "editorial_inputs/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md" in manifest_text
     assert "journal_figures/P1_v2_Fig01_Backbone_Model.svg" in manifest_text
     assert "journal_figures/P1_v2_Fig04_Companion_And_Availability_Boundary.svg" in manifest_text
     assert "release_manifests/p1_v2_arxiv_manifest.json" in manifest_text

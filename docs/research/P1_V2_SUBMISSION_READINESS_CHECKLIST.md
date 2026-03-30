@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This checklist records repo-local readiness of `P1_v2` after points 1 through 6.
+This checklist records repo-local readiness of `P1_v2` after points 1 through 7.
 
 It does not claim journal acceptance readiness, archive closure, or public software release.
 
@@ -42,6 +42,15 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | ancillary pack selection is frozen and manifest-driven | `READY` | `release/p1_ancillary_pack/` remains frozen |
 | target-neutral submission bundle is synchronized | `READY` | bundle now carries the frozen journal-upload figures and updated visual audit surfaces |
 
+## Availability / Companion Wording
+
+| item | status | note |
+|---|---|---|
+| manuscript availability wording synchronized | `READY` | main text and appendix now use one pre-submission holding wording family |
+| disclosures and draft availability wording synchronized | `READY` | disclosures and draft now agree on the same frozen holding statement |
+| human submission decision packet present | `READY` | final signoff/disclosure/availability decisions are now isolated in one human packet |
+| external public-release facts remain unclaimed | `READY` | DOI, license, canonical public URL, and archive route still remain explicitly unresolved |
+
 ## Point Closeout Status
 
 | item | status | note |
@@ -52,8 +61,9 @@ It does not claim journal acceptance readiness, archive closure, or public softw
 | point4 repo-facing language cleanup | `READY` | preserved |
 | point5 final submission-package assembly | `READY` | preserved |
 | point6 publication-ready visuals | `READY` | figure/table visual freeze, captions, naming, and inventories are now closed |
+| point7 availability and companion wording freeze | `READY` | one consistent wording family now governs manuscript, disclosures, and portal handoff surfaces |
 | external submission portal completion | `OUT_OF_SCOPE_FOR_THIS_PASS` | final human declaration fields and portal-entry confirmation remain outside this pass |
 
 ## Decision
 
-`P1_v2` has completed points 1 through 6 inside the repo. `external_submission_ready` still remains false because the remaining blockers are human-gated submission actions rather than scientific, packaging, or visual-editing work.
+`P1_v2` has completed points 1 through 7 inside the repo. `external_submission_ready` still remains false because the remaining blockers are human-gated submission actions rather than scientific, packaging, visual, or availability-wording work.

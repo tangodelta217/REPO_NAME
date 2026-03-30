@@ -2,8 +2,8 @@
 
 ## Purpose
 
-This document freezes the final editorial, packaging, and visual work applied to `P1_v2`
-through point6 publication-ready visual freeze.
+This document freezes the final editorial, packaging, visual, and availability-wording work applied to `P1_v2`
+through point7 availability and companion freeze.
 
 It is not a scientific changelog for the model.
 It records manuscript-surface, package-surface, and figure/table-surface closure only.
@@ -31,6 +31,16 @@ It records manuscript-surface, package-surface, and figure/table-surface closure
 - Updated figure/table inventories, production specs, naming plan, and upload map so they describe the active asset set rather than the older planning-only surface.
 - Synced `papers/common/tools/build_submission_bundle.py` so the curated submission bundle now carries the frozen vector figure uploads.
 
+## Point7 Availability / Companion Freeze
+
+- Added `papers/paper1/submission/P1_FINAL_AVAILABILITY_AUDIT_v1.md`.
+- Added `papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md`.
+- Added `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md`.
+- Froze one pre-submission holding statement for code/materials availability instead of inventing a final public route.
+- Synchronized manuscript prose, appendix wording, title-page notes, disclosures, availability draft, and portal docs around that same holding statement.
+- Kept DOI, software license, canonical public repository URL, archive route, and completed public software release explicitly unresolved.
+- Narrowed the remaining work to human signoff, disclosure values, access-route selection, and portal entry.
+
 ## What Did Not Change
 
 - deterministic three-state backbone
@@ -45,14 +55,17 @@ It records manuscript-surface, package-surface, and figure/table-surface closure
 - local two-pass `pdflatex` rebuild of `P1_v2`
 - no broken figure references in the live manuscript
 - figure naming and inventories synchronized to the regenerated assets
+- availability wording synchronized across manuscript, submission docs, and status contract
 
 ## Human Review Boundary
 
-Points 1 through 6 are now closed inside the repo.
+Points 1 through 7 are now closed inside the repo.
 Human/external actions still remain for:
 
 - final corresponding-author signoff
-- final declaration values
+- final disclosure values
 - final availability-route choice
+- final public repository URL disclosure choice
+- final release-tag disclosure choice
 - portal-side field confirmation
 - actual external upload execution

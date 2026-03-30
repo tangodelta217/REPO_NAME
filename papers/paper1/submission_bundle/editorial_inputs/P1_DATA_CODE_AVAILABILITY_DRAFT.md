@@ -4,11 +4,27 @@
 
 Journal-facing draft material for `Paper 1` under the current primary target `Vision Research`.
 
-This file is fillable.
-Do not invent repository URLs, release tags, archive identifiers, or access posture.
+This file now freezes the current pre-submission holding wording for Paper 1.
+Do not invent repository URLs, release tags, archive identifiers, access posture, or public-release facts.
 
 `Paper 1` is a foundational and theoretical manuscript and does not itself report a new empirical dataset.
 That does not decide the final sharing route.
+
+## Current frozen pre-submission route
+
+- Route id: `pre_submission_holding_statement_pending_human_route_confirmation`
+- Editorial meaning:
+  - materials are maintained as a governed companion surface in a version-controlled repository;
+  - no final selection is yet made among `public repository`, `controlled access`, `reasonable request`, or `not publicly available due to governance constraints`;
+  - the final public URL, release tag, and access route still require final author confirmation.
+
+### Frozen code-availability holding statement
+
+`Code associated with this manuscript is maintained as a governed companion surface for Myopia Digital Twin (version 0.1.0) in a version-controlled repository. The final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, a frozen software license, or a completed public software release.`
+
+### Frozen research-materials / data-availability holding statement
+
+`This foundational manuscript does not report a new empirical dataset. Research materials relevant to the manuscript, including code, models, and supporting documentation, are maintained as a governed companion surface for Myopia Digital Twin (version 0.1.0) in a version-controlled repository. The final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, a frozen software license, or a completed public software release.`
 
 ## Human-supplied values still needed
 
@@ -20,7 +36,7 @@ That does not decide the final sharing route.
 - Exact restriction wording if any:
 - Contact route if a request-based path is used:
 
-## Choose one code-availability route only after confirmation
+## Choose one code-availability route only after explicit final author confirmation
 
 ### Route A: public repository
 
@@ -38,7 +54,7 @@ That does not decide the final sharing route.
 
 `Code associated with this manuscript is maintained in a version-controlled repository at [repository URL or repository name], release [release tag/version], but is not publicly available because [exact governance, legal, or institutional restriction wording].`
 
-## Choose one research-materials / data-availability route only after confirmation
+## Choose one research-materials / data-availability route only after explicit final author confirmation
 
 ### Route A: public repository
 
@@ -56,7 +72,7 @@ That does not decide the final sharing route.
 
 `This foundational manuscript does not report a new empirical dataset. Research materials relevant to the manuscript, including code, models, and supporting documentation, are maintained in [repository or archive name], release [release tag/version] [archive identifier if applicable], but are not publicly available because [exact governance, legal, or institutional restriction wording].`
 
-## Elsevier-facing short note if a tighter statement is needed
+## Elsevier-facing short note if a tighter statement is needed after confirmation
 
 `Research materials relevant to this manuscript, including code, models, and supporting documentation, are maintained in a version-controlled release. Repository details, release identifier, and access conditions are as follows: [insert confirmed final wording].`
 
@@ -67,6 +83,7 @@ That does not decide the final sharing route.
 - Do not replace `governance or institutional restrictions` with stronger or narrower wording unless confirmed.
 - Do not add DOI, URL, or release tag unless exact values are supplied.
 
-## Patch targets after human confirmation
+## Patch targets after final author confirmation
 
 - `papers/paper1/submission/P1_DISCLOSURES.md`
+- `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md`

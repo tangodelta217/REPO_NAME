@@ -76,9 +76,24 @@ PAPER_CONFIGS = {
                 "audit/P1_VISUAL_EDITORIAL_DECISION_v1.md",
             ),
             ArtifactSpec(
+                "papers/paper1/submission/P1_FINAL_AVAILABILITY_AUDIT_v1.md",
+                True,
+                "audit/P1_FINAL_AVAILABILITY_AUDIT_v1.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md",
+                True,
+                "audit/P1_FINAL_AVAILABILITY_DECISION_v1.md",
+            ),
+            ArtifactSpec(
                 "papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
                 True,
                 "audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md",
+            ),
+            ArtifactSpec(
+                "papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md",
+                True,
+                "editorial_inputs/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md",
             ),
             ArtifactSpec(
                 "figures/p1_v2/P1_v2_inventory.json",

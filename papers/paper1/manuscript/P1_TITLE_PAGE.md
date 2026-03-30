@@ -56,9 +56,9 @@
 
 - Funding statement: `Out of scope after point1 closeout; final submission wording belongs to editorial submission assembly.`
 - Conflicts of interest statement: `Out of scope after point1 closeout; final submission wording belongs to editorial submission assembly.`
-- Data availability statement: `Drafted in papers/paper1/submission/P1_DISCLOSURES.md; final repository/access values remain part of editorial submission assembly rather than point1 closeout.`
-- Code availability statement: `Drafted in papers/paper1/submission/P1_DISCLOSURES.md; final repository/access values remain part of editorial submission assembly rather than point1 closeout.`
-- AI use disclosure: `Drafted in papers/paper1/submission/P1_DISCLOSURES.md; final route selection remains part of editorial submission assembly rather than point1 closeout.`
+- Data availability statement: `Frozen as a pre-submission holding statement in papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md and papers/paper1/submission/P1_DISCLOSURES.md; final public URL, release tag, and access route still require human confirmation.`
+- Code availability statement: `Frozen as a pre-submission holding statement in papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md and papers/paper1/submission/P1_DISCLOSURES.md; final public URL, release tag, and access route still require human confirmation.`
+- AI use disclosure: `Drafted in papers/paper1/submission/P1_DISCLOSURES.md; final yes/no route selection still requires human confirmation.`
 
 ## Notes
 
@@ -67,3 +67,4 @@
 - Do not label the paper as a validation study, clinical trial report, or causal inference study.
 - Repo-local highlights now exist in `papers/paper1/manuscript/P1_HIGHLIGHTS.md`.
 - The active package is anchored to the `P1_v2` manuscript plus the frozen point6 figure-upload assets.
+- Final human submission decisions are collected in `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md`.

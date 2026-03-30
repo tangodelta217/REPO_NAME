@@ -1,7 +1,7 @@
 # Submission Bundle Manifest
 
 - Paper: `P1`
-- Built at (UTC): `2026-03-30T22:20:51+00:00`
+- Built at (UTC): `2026-03-30T22:49:34+00:00`
 - Bundle path: `papers/paper1/submission_bundle`
 - Primary target journal: `Vision Research`
 - Current final-audit status: `ready with minor human inputs`
@@ -14,6 +14,8 @@
 
 ## Copied required artifacts
 
+- `papers/paper1/submission/P1_FINAL_AVAILABILITY_AUDIT_v1.md` -> `audit/P1_FINAL_AVAILABILITY_AUDIT_v1.md`
+- `papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md` -> `audit/P1_FINAL_AVAILABILITY_DECISION_v1.md`
 - `papers/paper1/submission/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md` -> `audit/P1_FINAL_EDITORIAL_SUBMISSION_ASSEMBLY_v1.md`
 - `papers/paper1/submission/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md` -> `audit/P1_FINAL_SUBMISSION_PACKAGE_AUDIT_v1.md`
 - `papers/paper1/submission/P1_MANUSCRIPT_CHANGELOG_vfinal.md` -> `audit/P1_MANUSCRIPT_CHANGELOG_vfinal.md`
@@ -26,6 +28,7 @@
 - `papers/paper1/submission/P1_DATA_CODE_AVAILABILITY_DRAFT.md` -> `editorial_inputs/P1_DATA_CODE_AVAILABILITY_DRAFT.md`
 - `papers/paper1/submission/P1_DISCLOSURES.md` -> `editorial_inputs/P1_DISCLOSURES.md`
 - `papers/paper1/submission/P1_FINAL_FILE_NAMING_PLAN.md` -> `editorial_inputs/P1_FINAL_FILE_NAMING_PLAN.md`
+- `papers/paper1/submission/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md` -> `editorial_inputs/P1_HUMAN_SUBMISSION_DECISION_PACKET_v1.md`
 - `papers/paper1/submission/P1_JOURNAL_ADAPTATION.md` -> `editorial_inputs/P1_JOURNAL_ADAPTATION.md`
 - `papers/paper1/submission/P1_PORTAL_UPLOAD_MAP.md` -> `editorial_inputs/P1_PORTAL_UPLOAD_MAP.md`
 - `papers/paper1/manuscript/P1_TITLE_PAGE.md` -> `editorial_inputs/P1_TITLE_PAGE.md`
