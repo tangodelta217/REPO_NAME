@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Freeze the repo-local closeout checklist for `P1` point 1: final human review completed and submission-freeze candidate created, without claiming external submission readiness.
+Freeze the repo-local point1 human-review packet and keep it synchronized through point3 proof-status closeout, without claiming external submission readiness.
 
 ## Current Decision Snapshot
 
@@ -12,11 +12,15 @@ Freeze the repo-local closeout checklist for `P1` point 1: final human review co
 - `repo_local_human_review_ready`: `true`
 - `submission_freeze_status`: `candidate_frozen`
 - `external_submission_ready`: `false`
-- `current_source_status_line`: `Manuscript status: final human review completed; submission-freeze candidate created; not yet for external submission pending bibliography hardening and final editorial submission assembly.`
+- `proof_surface_editorially_frozen`: `true`
+- `proof_status_decision_closed`: `true`
+- `current_source_status_line`: `Manuscript status: final human review completed; bibliography hardened; submission-freeze candidate maintained; not yet for external submission pending final editorial submission assembly.`
 
 ## Evidence Established
 
 - [x] `papers/paper1/p1_v2/P1_v2_main.tex` now states that final human review is completed and that the manuscript is a submission-freeze candidate.
+- [x] `papers/paper1/p1_v2/sections/10_appendix_proofs.tex` now carries an explicit point3 editorial freeze note that keeps Proposition 3 and Proposition 5 as `proof sketch` and Proposition 6 as `operational conjecture`.
+- [x] `papers/paper1/submission/P1_PROOF_STATUS_EDITORIAL_DECISION_v1.md` records the final proposition-by-proposition proof-status decision.
 - [x] `papers/paper1/p1_v2/P1_v2_main.pdf` exists in the repo.
 - [x] `release/p1_v2_arxiv/` exists, including a source bundle and governed ancillary references.
 - [x] `docs/research/P1_V2_SUBMISSION_READINESS_CHECKLIST.md` now records point1 final human review as completed.
@@ -32,8 +36,9 @@ Freeze the repo-local closeout checklist for `P1` point 1: final human review co
 ## Design Decision
 
 - Treat point1 as closed once the manuscript surface is human-reviewed and the submission-freeze packet is coherent.
-- Keep bibliography hardening and final editorial submission assembly explicitly outside point1.
+- Keep final editorial submission assembly explicitly outside point1.
 - Separate manuscript-freeze completion from software archive/public-release readiness.
+- Freeze the mixed proof-status surface honestly rather than promoting sketches or conjectures to stronger theorem language.
 
 ## Speculation
 
@@ -47,10 +52,10 @@ Freeze the repo-local closeout checklist for `P1` point 1: final human review co
 - [x] The packet distinguishes point1 closeout from external submission readiness.
 - [x] The status contract, freeze record, and source line are synchronized.
 - [x] Out-of-scope blockers are preserved explicitly rather than left as in-scope unresolved checklist items.
+- [x] Proof-status surfaces are synchronized: Proposition 1/2/4 `proved`, Proposition 3/5 `proof sketch`, Proposition 6 `operational conjecture`.
 
 ## Out-of-Scope Blockers After Point1 Closeout
 
-- bibliography hardening
 - final editorial submission assembly
 - final exported figure assets
 - final exported table assets
@@ -70,4 +75,4 @@ Freeze the repo-local closeout checklist for `P1` point 1: final human review co
 
 ## Current Result
 
-Point1 is closed: final human review is completed and `P1` is frozen as a `candidate_frozen` submission-freeze packet, not as an externally submittable package.
+Point1 remains closed: final human review is completed and `P1` remains frozen as a `candidate_frozen` submission-freeze packet, not as an externally submittable package. Point3 is now also synchronized on this packet through the explicit proof-status editorial freeze.

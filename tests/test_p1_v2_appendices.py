@@ -28,8 +28,10 @@ def test_p1_v2_appendices_define_labels_and_short_vs_extended_boundaries() -> No
 
     assert "\\label{app:proofs}" in proofs
     assert "proposition 6 (operational conjecture)" in proofs
+    assert "the sketch labels are not shorthand for closed general theorems" in proofs
     assert "this appendix is the short manuscript version" in proofs
     assert "extended derivation surface remains" in proofs
+    assert "they may strengthen exposition, but they do not elevate any proposition above the frozen proof-status labels listed here" in proofs
 
     assert "\\label{app:artifacts}" in artifacts
     assert "short in-manuscript version" in artifacts
