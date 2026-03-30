@@ -3,6 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "Myopia Digital Twin",
   "version": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT.html",
   "description": "Research-only deterministic digital twin for pediatric myopia progression with provenance-aware observation, set-valued inference, synthetic benchmarking, and governed release artifacts.",
   "applicationCategory": "Research Software",
   "keywords": [

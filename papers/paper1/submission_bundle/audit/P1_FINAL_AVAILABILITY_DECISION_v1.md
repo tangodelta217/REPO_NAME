@@ -22,7 +22,7 @@ Use this family in `P1_v2`:
 
 Use this family in `P1_v2` and related submission prose:
 
-> This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository. The companion may be cited as manuscript-supporting governed material, but the project does not yet freeze a canonical public repository URL, an explicit software license, or a DOI. Accordingly, the current archive-readiness posture remains incomplete and public software release remains blocked. The final public URL, release tag, and access route remain pending human confirmation at submission and are therefore not claimed in this manuscript.
+> This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository. The companion may be cited as manuscript-supporting governed material, and the software license is now explicitly frozen as MIT, but the project does not yet freeze a canonical public repository URL or a DOI. Accordingly, the current archive-readiness posture remains incomplete and public software release remains blocked. The final public URL, release tag, and access route remain pending human confirmation at submission and are therefore not claimed in this manuscript.
 
 ## Allowed Phrasing For Disclosures
 
@@ -31,7 +31,8 @@ Allowed:
 - `This foundational manuscript does not report a new empirical dataset.`
 - `Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository.`
 - `The final public repository URL, release tag, and access route remain pending human confirmation at submission.`
-- `This statement does not imply a DOI-backed archive, a frozen public repository URL, a frozen software license, or a completed public software release.`
+- `The software license is explicitly frozen as MIT.`
+- `This statement does not imply a DOI-backed archive, a frozen public repository URL, or a completed public software release.`
 
 Not allowed:
 
@@ -45,6 +46,7 @@ Not allowed:
 
 - `Myopia Digital Twin` is the governed software companion name.
 - The current repo-frozen software version is `0.1.0`.
+- The software license is explicitly frozen as `MIT`.
 - The manuscript does not report a new empirical dataset.
 - Governed companion materials exist and are citable as manuscript-supporting materials.
 - Archive readiness remains incomplete.
@@ -57,7 +59,6 @@ Not allowed:
 - canonical public repository URL disclosure
 - release tag disclosure route
 - final code/data availability route
-- software license freeze
 - DOI or archive identifier
 - manual archive/deposition route
 - completed public software release

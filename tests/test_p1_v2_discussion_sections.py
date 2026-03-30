@@ -23,7 +23,7 @@ def test_p1_v2_discussion_section_tracks_truth_status_and_external_blockers() ->
         "pilot-facing data ingestion remains only partial",
         "the current archive-readiness posture remains incomplete",
         "the public software release posture remains blocked",
-        "absence of a frozen software license",
+        "software license is now explicitly frozen as mit",
         "canonical public repository url",
         "truth-status hierarchy for the main claims of this manuscript",
         "clinical decision support, causal treatment ranking, therapeutic superiority, universal transportability, doi-backed public software release, and validated multimodal translation remain outside the present paper",
@@ -38,7 +38,8 @@ def test_p1_v2_software_companion_section_keeps_availability_boundary_honest() -
     for required in (
         "governed research-software companion",
         "`version 0.1.0`",
-        "the project does not yet freeze a canonical public repository url, an explicit software license, or a doi",
+        "the software license is now explicitly frozen as mit",
+        "the project does not yet freeze a canonical public repository url or a doi",
         "the current archive-readiness posture remains incomplete",
         "public software release remains blocked",
         "clinical decision support remains blocked",

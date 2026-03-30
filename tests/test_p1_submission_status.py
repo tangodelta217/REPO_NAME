@@ -14,7 +14,7 @@ def _load_json(path: str) -> dict:
     return json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))
 
 
-def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point7_closeout() -> None:
+def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point8_closeout() -> None:
     payload = _load_json("data/contracts/p1_manuscript_submission_status_v1.json")
 
     assert payload["contract_version"] == "p1-manuscript-submission-status-v1"
@@ -46,6 +46,9 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point7_
         == "pre_submission_holding_statement_pending_human_route_confirmation"
     )
     assert payload["point7_ready"] is True
+    assert payload["explicit_software_license_frozen"] is True
+    assert payload["software_license_spdx_id"] == "MIT"
+    assert payload["point8_ready"] is True
     assert payload["main_text_repo_facing_residuals"] == [
         "Myopia Digital Twin",
         "version 0.1.0",
@@ -70,12 +73,12 @@ def test_p1_submission_status_contract_tracks_candidate_frozen_point1_to_point7_
         "portal_entry_confirmation_pending",
     ]
     assert payload["residual_external_public_release_blockers"] == [
-        "missing_explicit_software_license",
         "missing_canonical_repository_url",
         "missing_doi_or_archive_identifier",
         "missing_manual_archive_route",
         "public_software_release_not_completed",
     ]
+    assert payload["public_release_boundary_snapshot"]["license_frozen"] is True
 
 
 def test_p1_submission_status_contract_stays_aligned_with_current_source_and_artifacts() -> None:

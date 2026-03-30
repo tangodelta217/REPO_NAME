@@ -1,7 +1,7 @@
 # Submission Bundle Manifest
 
 - Paper: `P1`
-- Built at (UTC): `2026-03-30T22:49:34+00:00`
+- Built at (UTC): `2026-03-30T23:16:29+00:00`
 - Bundle path: `papers/paper1/submission_bundle`
 - Primary target journal: `Vision Research`
 - Current final-audit status: `ready with minor human inputs`

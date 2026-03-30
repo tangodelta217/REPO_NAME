@@ -72,10 +72,14 @@ def main() -> int:
         raise AssertionError("codemeta repository placeholder drift")
 
     license_present = _has_explicit_license()
-    if license_present:
-        raise AssertionError("archive readiness script expects no explicit license file yet")
-    if archive_status["license_status"]["present"] is not False:
+    if not license_present:
+        raise AssertionError("archive readiness script expects an explicit license file")
+    if archive_status["license_status"]["present"] is not True:
         raise AssertionError("archive status license presence drift")
+    if archive_status["license_status"]["spdx_id"] != "MIT":
+        raise AssertionError("archive status license SPDX drift")
+    if archive_status["license_status"]["blocks_archive_readiness"] is not False:
+        raise AssertionError("archive status license blocker drift")
     if archive_status["canonical_repo_url_status"]["present"] is not False:
         raise AssertionError("archive status repository URL presence drift")
     if archive_status["zenodo_json_status"]["supported_now"] is not False:
@@ -92,7 +96,7 @@ def main() -> int:
 
     semantic_doc_checks = {
         "metadata_ready_not_archivable": ["metadata_ready_not_archivable"],
-        "explicit_software_license": ["explicit software license"],
+        "mit_license": ["mit", "explicit software license"],
         "canonical_repository_url": ["canonical repository url"],
         "zenodo_creation_guard": ["do not create `.zenodo.json`"],
     }

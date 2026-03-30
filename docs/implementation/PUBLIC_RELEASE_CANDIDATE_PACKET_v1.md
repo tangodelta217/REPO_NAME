@@ -15,7 +15,6 @@ The machine-readable companion is:
 This packet does not invent:
 
 - DOI
-- software license
 - canonical public repository URL
 - archive publication route
 - clinical readiness
@@ -32,8 +31,8 @@ This packet does not invent:
 
 ## Working Hypothesis
 
-- The repo can assemble a coherent public-facing release-candidate packet before DOI assignment, but only if it does not hide missing legal/archive facts.
-- Missing `license` and missing `canonical_repo_url` are strong enough blockers to keep the current RC status blocked, even though most technical and governance surfaces are already packet-ready.
+- The repo can assemble a coherent public-facing release-candidate packet before DOI assignment, but only if it does not hide remaining archive/publication gaps.
+- Missing `canonical_repo_url` and missing final archive-route closure are still strong enough blockers to keep the current RC status blocked, even though most technical and governance surfaces are already packet-ready.
 
 ## Design Decision
 
@@ -44,7 +43,8 @@ This packet does not invent:
 - Current repo status: `release_candidate_blocked`
 - Reason:
   - the packet surface itself is mature enough to assemble;
-  - but the repo still lacks an explicit software license and a fixed canonical repository URL;
+  - the repo now has an explicit `MIT` software license;
+  - but the repo still lacks a fixed canonical repository URL and a fixed archive route;
   - therefore it must not present itself as an honest public software release candidate yet.
 
 ## Explicit Answers
@@ -53,7 +53,7 @@ This packet does not invent:
 
 Already publishable as bounded companion material:
 
-- research-software metadata with explicit placeholders and no invented DOI/license/URL;
+- research-software metadata with explicit `MIT` licensing and no invented DOI/URL;
 - credibility evidence pack and release posture;
 - Paper 2 bundle contract and minimal RO-Crate profile;
 - pilot/site/device policy docs;
@@ -68,7 +68,6 @@ Correct reading:
 
 Current blockers:
 
-- missing explicit software license
 - missing canonical repository URL
 - missing fixed manual archive route
 
@@ -81,7 +80,6 @@ Still blocked:
 - clinical decision support
 - clinical readiness / validation claims
 - DOI-already-assigned claims
-- license-already-fixed claims
 - canonical public repository URL claims
 - validated multimodal translator claims
 - causal or therapeutic claims from multimodal sidecars
@@ -144,7 +142,7 @@ The public RC packet must include or reference:
 | Paper 2 contract / RO-Crate | present and research-only | pass |
 | Pilot/site policy packet | present and governed | pass |
 | Multimodal translator boundary | present and research-only bounded | pass |
-| Explicit software license | absent | blocker |
+| Explicit software license | `MIT` frozen in repo root and metadata | pass |
 | Canonical repository URL | absent | blocker |
 | DOI / archive route | absent by design | pending_external |
 
@@ -165,7 +163,6 @@ Assembling this packet does not imply:
 
 - archive completion
 - DOI assignment
-- open-source licensing already granted
 - public distribution terms already settled
 - clinical decision support
 - validated multimodal sidecar use

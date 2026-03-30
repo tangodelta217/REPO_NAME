@@ -45,6 +45,7 @@ def main() -> int:
         'title: "Myopia Digital Twin"',
         'version: "0.1.0"',
         'type: "software"',
+        'license: "MIT"',
         'repository-code: "HUMAN_INPUT_REQUIRED_REPOSITORY_URL"',
         'family-names: "Picotti"',
         'family-names: "Millañanco"',
@@ -55,8 +56,9 @@ def main() -> int:
 
     if "doi:" in citation_text.lower():
         raise AssertionError("CITATION.cff must not invent a DOI")
-    if re.search(r"^license:", citation_text, flags=re.MULTILINE):
-        raise AssertionError("CITATION.cff must not invent a license")
+    license_text = _read_text(REPO_ROOT / "LICENSE")
+    if "MIT License" not in license_text:
+        raise AssertionError("LICENSE must contain the MIT License text")
 
     if pyproject_name != "myopia-digital-twin":
         raise AssertionError("pyproject package name drift")
@@ -68,8 +70,8 @@ def main() -> int:
         raise AssertionError("codemeta version drift")
     if codemeta["codeRepository"] != REPOSITORY_PLACEHOLDER:
         raise AssertionError("codemeta repository placeholder drift")
-    if "license" in codemeta:
-        raise AssertionError("codemeta must not invent a license")
+    if codemeta.get("license") != "https://spdx.org/licenses/MIT.html":
+        raise AssertionError("codemeta license drift")
     if any(key.lower() == "doi" for key in codemeta):
         raise AssertionError("codemeta must not invent a DOI")
 
@@ -81,7 +83,7 @@ def main() -> int:
         raise AssertionError("codemeta author list drift")
 
     required_doc_fragments = [
-        "No explicit top-level software license file is present",
+        "explicit `MIT` software license",
         "HUMAN_INPUT_REQUIRED_REPOSITORY_URL",
         "No DOI, accession, or archival identifier is frozen in the repo.",
     ]

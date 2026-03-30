@@ -42,6 +42,9 @@
   "human_submission_decision_packet_ready": true,
   "availability_route_current": "pre_submission_holding_statement_pending_human_route_confirmation",
   "point7_ready": true,
+  "explicit_software_license_frozen": true,
+  "software_license_spdx_id": "MIT",
+  "point8_ready": true,
   "external_submission_ready": false,
   "external_submission_blockers": [
     "final_corresponding_author_signature_pending",
@@ -74,7 +77,6 @@
     "portal_entry_confirmation_pending"
   ],
   "residual_external_public_release_blockers": [
-    "missing_explicit_software_license",
     "missing_canonical_repository_url",
     "missing_doi_or_archive_identifier",
     "missing_manual_archive_route",
@@ -126,7 +128,8 @@
   "public_release_boundary_snapshot": {
     "archive_readiness_status": "metadata_ready_not_archivable",
     "public_release_candidate_status": "release_candidate_blocked",
-    "license_frozen": false,
+    "license_frozen": true,
+    "software_license_spdx_id": "MIT",
     "canonical_public_repository_url_frozen": false,
     "doi_assigned": false,
     "archive_completion": false,
@@ -143,6 +146,7 @@
     "A publication-ready visual set now exists as four vector figure uploads plus three manuscript-facing tables.",
     "A final pre-submission availability wording family now exists across manuscript, disclosures, and portal handoff surfaces.",
     "A human submission decision packet now isolates the remaining non-repo decisions.",
+    "An explicit MIT software license is now frozen in the repo root and research-software metadata.",
     "Archive/public software release facts remain unresolved and must stay unclaimed."
   ],
   "working_hypothesis": [
@@ -151,6 +155,7 @@
   "design_decision": [
     "Treat point5 as the package-freeze event and point6 as the figure/table visual-freeze event rather than as automatic external-submission readiness.",
     "Treat point7 as an availability-wording and human-handoff freeze rather than as final public-route selection.",
+    "Treat point8 as explicit software-license closure without promoting DOI, canonical repository URL, or archive completion claims.",
     "Keep the target-neutral submission bundle, arXiv source bundle, ancillary pack, and journal-upload figure set as distinct frozen surfaces.",
     "Keep external submission blocked until human declarations and portal-entry confirmation are explicit."
   ],
@@ -160,6 +165,10 @@
   "supporting_artifacts": [
     "papers/paper1/p1_v2/P1_v2_main.tex",
     "papers/paper1/p1_v2/P1_v2_main.pdf",
+    "LICENSE",
+    "CITATION.cff",
+    "codemeta.json",
+    "README.md",
     "papers/paper1/p1_v2/sections/09_software_companion.tex",
     "papers/paper1/p1_v2/sections/11_appendix_artifacts.tex",
     "figures/p1_v2/P1_v2_inventory.json",
@@ -195,6 +204,6 @@
     "data/contracts/archive_readiness_status_v1.json",
     "data/contracts/public_release_candidate_status_v1.json"
   ],
-  "last_verified_by_prompt": "P116_P1_FINAL_AVAILABILITY_AND_HUMAN_HANDOFF",
-  "next_recommended_action": "P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY"
+  "last_verified_by_prompt": "P117_P8_MIT_LICENSE_FREEZE",
+  "next_recommended_action": "P118_P9_CANONICAL_PUBLIC_REPOSITORY_URL_FREEZE"
 }

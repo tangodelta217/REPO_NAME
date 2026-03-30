@@ -19,11 +19,13 @@ def test_public_release_candidate_contract_is_honestly_blocked_by_external_publi
     assert payload["contract_version"] == "public-release-candidate-status-v1"
     assert payload["status"] == "release_candidate_blocked"
     assert payload["archive_readiness_dependency"]["source_status"] == "metadata_ready_not_archivable"
-    assert payload["software_metadata_status"]["license_present"] is False
+    assert payload["software_metadata_status"]["license_present"] is True
+    assert payload["software_metadata_status"]["license_spdx_id"] == "MIT"
     assert payload["software_metadata_status"]["canonical_repo_url_present"] is False
     assert "clinical_decision_support" in payload["blocked_claims"]
     assert "validated_multimodal_raw_translator" in payload["blocked_claims"]
-    assert "missing_explicit_software_license" in payload["residual_blockers"]
+    assert "software_license_already_fixed" not in payload["blocked_claims"]
+    assert "missing_explicit_software_license" not in payload["residual_blockers"]
     assert "missing_canonical_repository_url" in payload["residual_blockers"]
 
 
@@ -35,6 +37,7 @@ def test_public_release_candidate_contract_references_required_packet_surfaces()
     )
 
     for required in (
+        "LICENSE",
         "CITATION.cff",
         "codemeta.json",
         "docs/implementation/CREDIBILITY_EVIDENCE_PACK_v1.md",
@@ -82,5 +85,6 @@ def test_public_release_candidate_doc_states_blocked_status_and_no_claim_boundar
     ).lower()
 
     assert "release_candidate_blocked" in text
+    assert "mit" in text
     assert "clinical decision support" in text
     assert "validated multimodal translator" in text

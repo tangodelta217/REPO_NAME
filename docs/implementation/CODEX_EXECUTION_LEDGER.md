@@ -671,3 +671,59 @@ If an external backup exists, restoring omitted historical middle entries would 
 - `go_no_go_status`: `GO_NEXT_PROMPT`
 - `next_prompt_id`: `P111_P1_HUMAN_SUBMISSION_DECISION_AND_PORTAL_ASSEMBLY`
 - `rationale`: point7 is now closed honestly inside the repo: the final availability/companion wording is frozen, unresolved external facts remain explicitly unresolved, the remaining work is isolated into a human decision packet, and the repo no longer needs further editorial availability cleanup before the human submission step.
+
+### step_id: S0055_P117_P8_MIT_LICENSE_FREEZE
+
+- `prompt_goal`: close P8 by freezing an explicit root software license as `MIT`, propagating that fact through research-software metadata and release contracts, and removing the now-closed license blocker without inventing DOI, canonical public repository URL, archive route, or public-release completion.
+- `scope_boundary`: release/metadata/compliance work only across root metadata, archive/public-release docs and contracts, the P1 manuscript submission-status contract, and targeted archive/public-release/research-metadata tests; no scientific claims, equations, proofs, or bibliography edits.
+- `blockers_found`:
+  - the repo previously had no explicit top-level software license file, and multiple contracts/docs still treated that as an unresolved blocker.
+  - the public-release candidate builder and metadata checkers were hard-coded to the old no-license posture.
+  - closing the license blocker created editorial drift in some P1 availability surfaces that still said the license was unresolved.
+- `opportunistic_improvements_done`:
+  - added explicit `MIT` encoding to `CITATION.cff` and `codemeta.json`, not just to the root `LICENSE`.
+  - propagated the resolved-license fact into P1 companion/availability wording so manuscript-facing surfaces stay coherent with the release contracts.
+  - removed the now-closed license blocker from archive/public-release contracts while leaving canonical repository URL, manual archive route, DOI, and public-release completion explicitly unresolved.
+- `deferred_items`:
+  - do not invent or freeze a canonical public repository URL in this prompt.
+  - do not invent DOI, archive identifier, or archive completion in this prompt.
+  - do not chase the unrelated full-suite failure in `tests/test_paper2_acceptance_snapshot.py`; it is outside the license-freeze scope and appears sensitive to current source-revision-state expectations rather than to the MIT metadata closure itself.
+- `files_changed`:
+  - `LICENSE`
+  - `CITATION.cff`
+  - `codemeta.json`
+  - `README.md`
+  - `docs/implementation/ARCHIVE_AND_DOI_READINESS_v1.md`
+  - `docs/implementation/RESEARCH_SOFTWARE_METADATA_PACK_v1.md`
+  - `docs/implementation/PUBLIC_RELEASE_CANDIDATE_PACKET_v1.md`
+  - `data/contracts/archive_readiness_status_v1.json`
+  - `data/contracts/public_release_candidate_status_v1.json`
+  - `data/contracts/p1_manuscript_submission_status_v1.json`
+  - `scripts/check_archive_readiness.py`
+  - `scripts/check_research_metadata.py`
+  - `scripts/build_public_release_candidate_packet.py`
+  - `papers/paper1/p1_v2/sections/08_discussion.tex`
+  - `papers/paper1/p1_v2/sections/09_software_companion.tex`
+  - `papers/paper1/p1_v2/sections/11_appendix_artifacts.tex`
+  - `papers/paper1/p1_v2/P1_v2_main.pdf`
+  - `docs/research/P1_SOFTWARE_COMPANION_STATEMENT_v1.md`
+  - `docs/research/P1_AVAILABILITY_STATEMENT_VARIANTS.md`
+  - `papers/paper1/submission/P1_FINAL_AVAILABILITY_DECISION_v1.md`
+  - `tests/test_archive_readiness.py`
+  - `tests/test_public_release_candidate_packet.py`
+  - `tests/test_research_software_metadata.py`
+  - `tests/test_p1_v2_discussion_sections.py`
+  - `tests/test_p1_submission_status.py`
+  - `docs/implementation/CODEX_EXECUTION_LEDGER.md`
+- `tests_run`:
+  - `pytest -q tests/test_archive_readiness.py tests/test_public_release_candidate_packet.py tests/test_research_software_metadata.py`
+  - `python scripts/check_archive_readiness.py`
+  - `python scripts/check_research_metadata.py`
+  - `python scripts/build_public_release_candidate_packet.py --output-dir /tmp/public_release_candidate_packet_p8`
+  - `pdflatex -interaction=nonstopmode -halt-on-error papers/paper1/p1_v2/P1_v2_main.tex`
+  - `pytest -q tests/test_p1_v2_discussion_sections.py tests/test_p1_submission_status.py tests/test_p1_availability_statement_consistency.py`
+  - `pytest -q --maxfail=1` -> unrelated failure at `tests/test_paper2_acceptance_snapshot.py::test_acceptance_snapshot_blocks_missing_thresholds_without_auto_pass`
+- `review_status`: self-reviewed against `CODE_REVIEW_CHECKLIST_v1.md`; scope stayed on metadata/compliance, no scientific claims changed, MIT is now explicit in root license and software metadata, the removed blocker was removed only where appropriate, canonical repository URL/DOI/archive-route/public-release completion remain explicitly unresolved, requested validations pass, and the only full-suite failure observed is outside this scope.
+- `go_no_go_status`: `GO_NEXT_PROMPT`
+- `next_prompt_id`: `P118_P9_CANONICAL_PUBLIC_REPOSITORY_URL_FREEZE`
+- `rationale`: P8 is now closed honestly: the explicit software license is frozen as MIT, metadata and contracts are synchronized, the old license blocker is removed, and the next real release blocker is the still-unresolved canonical public repository URL rather than further license work.

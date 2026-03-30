@@ -21,12 +21,14 @@ def test_archive_readiness_contract_reports_honest_pre_archive_state() -> None:
 
     assert payload["contract_version"] == "archive-readiness-status-v1"
     assert payload["status"] == "metadata_ready_not_archivable"
-    assert payload["license_status"]["present"] is False
+    assert payload["license_status"]["present"] is True
+    assert payload["license_status"]["spdx_id"] == "MIT"
+    assert payload["license_status"]["blocks_archive_readiness"] is False
     assert payload["canonical_repo_url_status"]["present"] is False
     assert payload["doi_status"]["present"] is False
     assert payload["zenodo_json_status"]["created"] is False
     assert payload["zenodo_json_status"]["supported_now"] is False
-    assert "missing_explicit_software_license" in payload["real_archive_blockers"]
+    assert "missing_explicit_software_license" not in payload["real_archive_blockers"]
     assert "missing_canonical_repository_url" in payload["real_archive_blockers"]
 
 
@@ -46,7 +48,9 @@ def test_archive_readiness_tracks_version_and_metadata_consistency() -> None:
     assert payload["metadata_consistency"]["citation_cff_consistent_with_package_version"] is True
     assert payload["metadata_consistency"]["codemeta_consistent_with_package_version"] is True
     assert f'version: "{myopia_twin.__version__}"' in citation_text
+    assert 'license: "MIT"' in citation_text
     assert codemeta["version"] == myopia_twin.__version__
+    assert codemeta["license"] == "https://spdx.org/licenses/MIT.html"
 
 
 def test_archive_readiness_confirms_archive_packaging_surfaces_exist_without_zenodo() -> None:

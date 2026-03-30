@@ -61,8 +61,9 @@ def build_public_release_candidate_status() -> dict[str, Any]:
     else:
         status = "release_candidate_blocked"
         reason = (
-            "The repo already has a coherent research-only public packet surface, but it still lacks an explicit "
-            "software license and a fixed canonical repository URL. Those external publication facts block an honest "
+            "The repo already has a coherent research-only public packet surface and now has an explicit MIT "
+            "software license, but it still lacks a fixed canonical repository URL and a fixed manual archive route. "
+            "Those remaining external publication facts still block an honest "
             "public software release candidate even though technical governance and companion artifacts are already packet-ready."
         )
 
@@ -92,6 +93,7 @@ def build_public_release_candidate_status() -> dict[str, Any]:
                 "citation_cff_consistent_with_codemeta"
             ],
             "license_present": license_present,
+            "license_spdx_id": "MIT" if license_present else None,
             "canonical_repo_url_present": canonical_repo_url_present,
         },
         "public_packet_surfaces_ready": {
@@ -121,7 +123,6 @@ def build_public_release_candidate_status() -> dict[str, Any]:
         },
         "blocked_claims": [
             "doi_already_assigned",
-            "software_license_already_fixed",
             "canonical_public_repository_url_already_fixed",
             "clinical_readiness_or_validation",
             "clinical_decision_support",
@@ -147,7 +148,7 @@ def build_public_release_candidate_status() -> dict[str, Any]:
             "doi_backed_software_record",
             "clinical_decision_support_positioning",
             "validated_multimodal_translator_positioning",
-            "license_or_repository_url_claims_not_frozen_in_repo",
+            "repository_url_or_archive_claims_not_frozen_in_repo",
         ],
         "release_checks": {
             "local_release_gate_runner_script_present": (REPO_ROOT / "scripts" / "run_release_gate_check.sh").exists(),
@@ -156,6 +157,7 @@ def build_public_release_candidate_status() -> dict[str, Any]:
             "paper2_surface_conformance_contract_present": conformance["contract_version"] == "paper2-release-surface-conformance-v1",
         },
         "supporting_artifacts": [
+            "LICENSE",
             "CITATION.cff",
             "codemeta.json",
             "docs/implementation/RESEARCH_SOFTWARE_METADATA_PACK_v1.md",
@@ -189,11 +191,11 @@ def build_public_release_candidate_status() -> dict[str, Any]:
             "tests/test_multimodal_translator_gate_status.py",
             "tests/test_multimodal_translator_eval.py",
         ],
-        "last_verified_by_prompt": "P030_PUBLIC_RELEASE_CANDIDATE_PACKET",
+        "last_verified_by_prompt": "P117_P8_MIT_LICENSE_FREEZE",
         "next_recommended_action": (
             "P031_OPTIONAL_MANUAL_ARCHIVE_DRY_RUN"
             if status != "release_candidate_blocked"
-            else "P026_OPTIONAL_ARCHIVE_AND_DOI_READINESS"
+            else "P118_P9_CANONICAL_PUBLIC_REPOSITORY_URL_FREEZE"
         ),
         "source_snapshot": {
             "credibility_contract_version": credibility["contract_version"],

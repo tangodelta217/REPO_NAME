@@ -28,17 +28,19 @@ def test_research_metadata_files_exist_and_versions_match_repo_package() -> None
 def test_research_metadata_keeps_unresolved_repository_doi_and_license_honest() -> None:
     codemeta = json.loads((REPO_ROOT / "codemeta.json").read_text(encoding="utf-8"))
     citation_text = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    license_text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
     metadata_doc = (
         REPO_ROOT / "docs" / "implementation" / "RESEARCH_SOFTWARE_METADATA_PACK_v1.md"
     ).read_text(encoding="utf-8")
 
     assert codemeta["codeRepository"] == "HUMAN_INPUT_REQUIRED_REPOSITORY_URL"
-    assert "license" not in codemeta
+    assert codemeta["license"] == "https://spdx.org/licenses/MIT.html"
     assert "doi" not in {key.lower() for key in codemeta}
     assert 'repository-code: "HUMAN_INPUT_REQUIRED_REPOSITORY_URL"' in citation_text
-    assert "license:" not in citation_text
+    assert 'license: "MIT"' in citation_text
     assert "doi:" not in citation_text.lower()
-    assert "No explicit top-level software license file is present" in metadata_doc
+    assert "MIT License" in license_text
+    assert "explicit `MIT` software license" in metadata_doc
     assert "No DOI, accession, or archival identifier is frozen in the repo." in metadata_doc
 
 

@@ -14,7 +14,6 @@ It does not invent:
 
 - DOI
 - canonical public repository URL
-- software license
 - archive completion
 - validated software status
 
@@ -25,6 +24,7 @@ It does not invent:
 - `CITATION.cff` and `codemeta.json` are synchronized.
 - `archive_readiness_status_v1.json` currently reads `metadata_ready_not_archivable`.
 - `public_release_candidate_status_v1.json` currently reads `release_candidate_blocked`.
+- The repo root now contains an explicit `MIT` software license in `LICENSE`.
 - The release scope remains `internal_research_v1_non_clinical`.
 - `COU_CLINICAL_DECISION_SUPPORT` remains `blocked`.
 - The multimodal translator gate is open only as `authorized_research_only`, with research-only and non-causal boundaries.
@@ -59,7 +59,7 @@ Copy-ready text for `P1_v2`:
 
 > **Software companion, availability, and reproducibility.** This manuscript is accompanied by a governed research-software companion for *Myopia Digital Twin* (`version 0.1.0`). The companion materials include the software metadata surfaces (`CITATION.cff` and `codemeta.json`), the `P1 ancillary pack`, the credibility evidence pack, the current release-posture and context-of-use contracts, the frozen-prior lineage manifests, and the pilot/site/device and multimodal governance documents that bound interpretation. These materials are intended to make the scientific specification, reproducibility posture, and non-claim boundary auditable.
 >
-> This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository. The companion artifacts may already be cited as governed manuscript-supporting materials, but the repo does not yet freeze a canonical public repository URL, an explicit software license, or a DOI. The current archive-readiness status is `metadata_ready_not_archivable`, and the public software release-candidate status remains `release_candidate_blocked`. The final public URL, release tag, and access route will be supplied at submission after final author confirmation and are therefore not claimed in this manuscript.
+> This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface in a version-controlled repository. The companion artifacts may already be cited as governed manuscript-supporting materials, and the software license is now explicitly frozen as MIT, but the repo does not yet freeze a canonical public repository URL or a DOI. The current archive-readiness status is `metadata_ready_not_archivable`, and the public software release-candidate status remains `release_candidate_blocked`. The final public URL, release tag, and access route will be supplied at submission after final author confirmation and are therefore not claimed in this manuscript.
 >
 > In this version, reproducibility means reproducible companion artifacts, synchronized metadata, machine-readable contracts, frozen prior lineage, governed schemas, and executable tests; it does not imply archive completion, validated software, clinical readiness, or universal transportability. The repo remains `internal_research_v1_non_clinical`. Clinical decision support remains blocked. Any multimodal translator surface referenced by this manuscript remains research-only and non-causal, and is bounded to restriction/canonicality hints rather than parameter inference, therapeutic ranking, or clinical recommendation.
 
@@ -67,7 +67,7 @@ Copy-ready text for `P1_v2`:
 
 Use this short form in submission disclosures when the exact access route is still pending:
 
-> **Code and materials availability.** This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface for *Myopia Digital Twin* (`version 0.1.0`) in a version-controlled repository. The final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, a frozen software license, or a completed public software release.
+> **Code and materials availability.** This foundational manuscript does not report a new empirical dataset. Research materials associated with the manuscript are maintained as a governed companion surface for *Myopia Digital Twin* (`version 0.1.0`) in a version-controlled repository. The software license is explicitly frozen as MIT, but the final public repository URL, release tag, and access route will be supplied at submission after final author confirmation; accordingly, this statement does not claim a DOI-backed archive, a frozen canonical public repository URL, or a completed public software release.
 
 ## Reading Notes For Editors
 
@@ -79,7 +79,6 @@ Use this short form in submission disclosures when the exact access route is sti
 - Incorrect reading:
   - the software already has a DOI-backed public archive record;
   - the repo already has a fixed public repository URL;
-  - the software is licensed for reuse in a way frozen by the repo;
   - the software is validated for clinical decision support;
   - the multimodal translator is validated or causal.
 

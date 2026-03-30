@@ -85,6 +85,16 @@ make smoke-report
 make smoke-paper2
 ```
 
+## Licencia
+
+Este repositorio incluye una licencia explícita `MIT` en [`LICENSE`](LICENSE).
+
+Lectura correcta:
+
+- la licencia del software ya está congelada como `MIT`;
+- esto no fija todavía una URL pública canónica del repositorio;
+- esto no implica DOI, archive completion ni public software release completion.
+
 ## Pipeline clínico mínimo
 
 Fit individual:

@@ -3,6 +3,7 @@ message: "If you use this research software, cite the software record below and 
 title: "Myopia Digital Twin"
 type: "software"
 version: "0.1.0"
+license: "MIT"
 abstract: "Research-only deterministic digital twin for pediatric myopia progression with provenance-aware observation, set-valued inference, synthetic benchmarking, and governed release artifacts."
 authors:
   - family-names: "Picotti"

@@ -7,7 +7,6 @@ Provide one bounded metadata pack for research-software citation, discovery, and
 This pack does not invent:
 
 - DOI
-- license
 - repository URL
 - archive identifier
 - affiliation or ORCID not already present in the repo
@@ -16,6 +15,7 @@ This pack does not invent:
 
 - The canonical software name in repo prose is `Myopia Digital Twin`.
 - The packaged software version is `0.1.0` in `pyproject.toml`.
+- The repo root now contains an explicit `MIT` software license in `LICENSE`.
 - The repo boundary remains `internal_research_v1_non_clinical`.
 - The repo is explicitly research-only and not clinical decision support.
 - Two human authors are already verifiable in the repo-local `Paper 1` preprint materials:
@@ -27,6 +27,7 @@ This pack does not invent:
 - The metadata pack for this repo version is:
   - `CITATION.cff`
   - `codemeta.json`
+  - `LICENSE`
   - this document
 - `src/myopia_twin.__version__` is normalized to `0.1.0` so runtime-imported package metadata does not drift from `pyproject.toml`.
 - The pack is allowed to keep unresolved archive fields as explicit placeholders when the repo itself does not freeze them yet.
@@ -93,11 +94,11 @@ This metadata pack describes software that governs:
 
 ### License
 
-No explicit top-level software license file is present in the repo root at the time of this pack.
+An explicit top-level `MIT` software license file is present in the repo root.
 
 Correct reading:
 
-- do not invent a software license in `CITATION.cff` or `codemeta.json`
+- `CITATION.cff` and `codemeta.json` should encode the explicit `MIT` license
 - do not infer reuse rights from repository visibility or manuscript plans
 
 ### Repository URL
@@ -126,8 +127,7 @@ The following are still needed before archive-ready deposition metadata can be c
 1. canonical repository URL
 2. release tag or externally cited version identifier if it will differ from package version
 3. archive route and identifier if the citation path will be archive-backed
-4. explicit software license decision
-5. any additional validated author metadata such as ORCID, if humans want it exposed
+4. any additional validated author metadata such as ORCID, if humans want it exposed
 
 ## Validation Surface
 
@@ -139,8 +139,9 @@ This pack is checked by:
 The checks enforce:
 
 - version consistency across `pyproject.toml`, `src/myopia_twin.__version__`, `CITATION.cff`, and `codemeta.json`
+- explicit `MIT` license presence in `LICENSE`, `CITATION.cff`, and `codemeta.json`
 - explicit placeholder handling for unresolved repository URL
-- absence of invented DOI and license
+- absence of invented DOI
 - presence of core research-boundary wording
 
 ## Boundary
@@ -150,5 +151,4 @@ This metadata pack does not imply:
 - public release already completed
 - archive deposition already completed
 - DOI already assigned
-- open-source licensing already granted
 - clinical validation or deployment readiness

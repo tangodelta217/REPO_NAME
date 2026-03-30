@@ -1,13 +1,13 @@
 {
   "contract_version": "public-release-candidate-status-v1",
-  "evaluated_on": "2026-03-29",
+  "evaluated_on": "2026-03-31",
   "status_vocabulary": [
     "release_candidate_blocked",
     "release_candidate_ready_no_doi",
     "release_candidate_ready_pending_manual_archive_step"
   ],
   "status": "release_candidate_blocked",
-  "status_reason": "The repo already has a coherent research-only public packet surface, but it still lacks an explicit software license and a fixed canonical repository URL. Those external publication facts block an honest public software release candidate even though technical governance and companion artifacts are already packet-ready.",
+  "status_reason": "The repo already has a coherent research-only public packet surface and now has an explicit MIT software license, but it still lacks a fixed canonical repository URL and a fixed manual archive route. Those remaining external publication facts still block an honest public software release candidate even though technical governance and companion artifacts are already packet-ready.",
   "release_scope": "internal_research_v1_non_clinical",
   "archive_readiness_dependency": {
     "source_contract_version": "archive-readiness-status-v1",
@@ -17,7 +17,8 @@
   "software_metadata_status": {
     "version_consistent": true,
     "citation_cff_consistent_with_codemeta": true,
-    "license_present": false,
+    "license_present": true,
+    "license_spdx_id": "MIT",
     "canonical_repo_url_present": false
   },
   "public_packet_surfaces_ready": {
@@ -32,7 +33,6 @@
   },
   "blocked_claims": [
     "doi_already_assigned",
-    "software_license_already_fixed",
     "canonical_public_repository_url_already_fixed",
     "clinical_readiness_or_validation",
     "clinical_decision_support",
@@ -40,7 +40,6 @@
     "causal_or_therapeutic_sidecar_claims"
   ],
   "residual_blockers": [
-    "missing_explicit_software_license",
     "missing_canonical_repository_url",
     "missing_fixed_manual_archive_route",
     "B02_legacy_release_doc_language_still_needs_isolation",
@@ -60,7 +59,7 @@
     "doi_backed_software_record",
     "clinical_decision_support_positioning",
     "validated_multimodal_translator_positioning",
-    "license_or_repository_url_claims_not_frozen_in_repo"
+    "repository_url_or_archive_claims_not_frozen_in_repo"
   ],
   "release_checks": {
     "local_release_gate_runner_script_present": true,
@@ -69,6 +68,7 @@
     "paper2_surface_conformance_contract_present": true
   },
   "supporting_artifacts": [
+    "LICENSE",
     "CITATION.cff",
     "codemeta.json",
     "docs/implementation/RESEARCH_SOFTWARE_METADATA_PACK_v1.md",
@@ -107,6 +107,6 @@
     "multimodal_gate_status": "authorized_research_only",
     "clinical_decision_support_status": "blocked"
   },
-  "last_verified_by_prompt": "P030_PUBLIC_RELEASE_CANDIDATE_PACKET",
-  "next_recommended_action": "P026_OPTIONAL_ARCHIVE_AND_DOI_READINESS"
+  "last_verified_by_prompt": "P117_P8_MIT_LICENSE_FREEZE",
+  "next_recommended_action": "P118_P9_CANONICAL_PUBLIC_REPOSITORY_URL_FREEZE"
 }
